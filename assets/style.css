@@ -289,7 +289,7 @@ ol.bib li:target { background: #e0f2fe; }
 
 /* 장별 간지: 사용자 제공 올리브 그레이 참고 디자인, B5 비율 */
 .chapter-divider { box-sizing:border-box; display:block; position:relative; width:100%; max-width:182mm; aspect-ratio:182/257; min-height:0; margin:0 auto 3rem; padding:1.72%; border:0; background:#fff; container-type:inline-size; }
-.chapter-divider-panel { position:relative; width:100%; height:100%; background-color:#666953; background-image:url("chapter-divider-texture.svg"); background-size:160px 160px; color:#f6f3e7; font-family:"Noto Serif KR","KoPub Batang","Batang","바탕","AppleMyungjo",serif; text-align:center; }
+.chapter-divider-panel { position:relative; width:100%; height:100%; background-color:#666953; background-image:url("chapter-divider-texture.svg"); background-size:160px 160px; color:#f6f3e7; font-family:var(--font); text-align:center; }
 .chapter-divider .chapter-divider-number { position:absolute; top:9.4%; left:0; width:100%; display:flex; align-items:center; flex-direction:column; gap:2.2cqw; margin:0; color:#f6f3e7; }
 .chapter-divider .chapter-divider-number span { display:block; width:1.2cqw; height:1.2cqw; background:#0c0e0a; }
 .chapter-divider .chapter-divider-number p { font-family:inherit; font-size:2.8cqw; font-weight:400; letter-spacing:.12em; line-height:1.5; margin:0; }
