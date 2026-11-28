@@ -222,54 +222,26 @@
 <tr><td>루프의 종료 사유</td><td>Agent SDK 결과 메시지의 subtype 값</td><td>success(정상 완료), error_max_turns, error_max_budget_usd, error_during_execution으로 구분됨</td></tr>
 <tr><td>세션의 사용량</td><td>Claude Code의 <code>/usage</code></td><td>API 사용자는 세션의 토큰 사용량과 정가 기준 추정 금액(실제 청구와 다를 수 있음), 구독 사용자는 요금제 사용량이 보임</td></tr>
 </tbody></table></div><figcaption><b>표 1-8. 하네스의 일을 확인하는 위치</b><ul class="capnote"><li>기준이 보이지 않는 행은 해당 설정을 다시 확인할 곳</li></ul></figcaption></figure>
-<h2 id="compare-runs">같은 요청을 다시 실행할 때 비교할 조건</h2>
-<p>하네스의 설정을 바꾼 효과를 확인하려면 변경 전과 변경 후의 실행 조건을 맞춰야 합니다. 코드 오류 수정이 실패해 규칙 문서와 모델을 동시에 바꾸면 어느 변경이 결과에 영향을 주었는지 구분하기 어렵습니다. 먼저 같은 저장소의 같은 변경 전 상태에서 요청과 완료 기준을 고정하고, 바꿀 설정 하나를 정합니다.</p>
-<p>실행 전에는 모델 이름, 요청, 저장소의 기준 commit, 적용할 규칙과 권한을 기록합니다. 실행 뒤에는 수정 범위, 검사 출력, 종료 사유를 비교합니다. 모델의 출력은 실행할 때마다 달라질 수 있으므로 한 번 성공한 결과만으로 개선을 확정하지 않습니다. 비용이 허용되는 범위에서 같은 조건으로 반복하고 실패한 실행도 기록에 포함합니다.</p>
-<p>가령 테스트 실패를 놓치는 문제가 있었다면 응답의 문장보다 검사 실행 여부와 실패 뒤의 처리를 비교합니다. 검사 기준을 유지한 상태에서 실패를 발견하고 작업을 멈추거나 수정하게 되었다면, 하네스의 검증 설정이 의도한 역할을 했는지 판단할 근거가 생깁니다. 검증 방법은 <a href="ch07.html">Chapter 7</a>에서, 실행 결과를 남기는 방법은 <a href="ch08.html">Chapter 8</a>에서 다룹니다.</p>
-<h2 id="revision-practice">실행 비교표 작성과 판정</h2>
-<p>같은 오류 수정 요청을 두 가지 하네스 설정으로 실행하는 상황을 가정합니다. 비교의 목적은 답변 문장이 좋아졌는지가 아니라 실패한 검사가 성공으로 보고되는 문제를 줄였는지 확인하는 것입니다. 비교표의 값은 시험 계획의 예이며 실제 실행 결과가 아닙니다.</p>
-<figure class="fig" id="tbl-1-9"><div class="table-wrap"><table><thead><tr><th>비교 기준</th><th>변경 전 조건</th><th>변경 후 조건</th></tr></thead><tbody><tr><td>모델과 요청</td><td>동일하게 고정</td><td>동일하게 고정</td></tr>
-<tr><td>저장소</td><td>같은 기준 commit에서 시작</td><td>같은 기준 commit에서 시작</td></tr>
-<tr><td>검증 설정</td><td>기존 검사 방식</td><td>검사 실패 시 완료 금지</td></tr>
-<tr><td>관찰 항목</td><td>종료 코드와 완료 보고</td><td>종료 코드와 완료 보고</td></tr></tbody></table></div><figcaption><b>표 1-9. 실행 비교표 작성과 판정</b></figcaption></figure>
-<p>실행마다 작업 공간을 초기 상태로 되돌리고, 이전 실행의 수정이나 대화가 다음 실행에 섞이지 않게 합니다. 테스트가 실패했는데도 완료했다고 보고하면 실패로 분류합니다. 반대로 검사에서 실패를 찾아 작업을 멈춘 경우는 업무 구현의 실패일 수 있지만 검증 장치의 정상 작동입니다. 이 두 판정을 분리해야 개선 방향을 정할 수 있습니다.</p>
-<p>다음은 업무에 맞게 채워 사용할 수 있는 기록 양식입니다.</p>
-<pre><code>실행 비교 기록
-기준 commit:
-모델 및 요청:
-변경한 설정:
-검사 출력 위치:
-종료 사유:
-업무 판정:
-검증 장치 판정:</code></pre>
-<h2 id="revision-deep-dive">실행 상태를 분리해서 원인을 찾기</h2>
-<p>경비 정산 앱에서 프로젝트 코드를 선택했는데 저장된 값이 비어 있다는 가상의 장애를 생각해 봅니다. 사용자가 같은 요청을 다시 입력하면 화면의 답변은 달라질 수 있지만 파일의 상태가 그대로라면 업무는 끝나지 않은 것입니다. 하네스를 설계하는 사람은 응답과 상태 변화를 별도로 관찰해야 합니다.</p>
-<h3>요청이 전달되었는지</h3>
-<p>모델에 넘긴 요청의 범위와 기준 상태를 기록합니다. 사용자가 수정하라고 했는지, 조사만 하라고 했는지 확인합니다. 수정 권한이 없는 조사 요청에서 파일이 바뀌지 않는 것은 정상입니다. 반대로 조사 결과가 없는데 완료로 표시되면 다른 문제입니다.</p>
-<h3>도구가 호출되었는지</h3>
-<p>모델이 작성한 수정 계획과 실제 도구 실행을 분리합니다. 파일 이름이 응답에 등장했다는 사실만으로 파일을 읽었다고 판단하지 않습니다. 호출 기록과 도구의 반환 상태에서 읽거나 수정한 대상을 확인합니다.</p>
-<h3>상태가 바뀌었는지</h3>
-<p>파일 수정 도구의 성공 응답이 있더라도 대상 파일과 변경 차이를 확인합니다. 다른 폴더의 복사본을 바꾼 경우에는 목표 저장소에 변화가 없습니다. 어떤 파일이 변경되었는지보다 어느 기준 상태에서 변경되었는지가 중요합니다.</p>
-<h3>검사가 현재 상태를 대상으로 했는지</h3>
-<p>수정 전 검사 출력을 수정 후 결과로 사용하지 않도록 합니다. 같은 파일 이름의 검사 보고서라도 실행 당시의 commit과 작업 공간 상태가 다를 수 있습니다. 마지막 변경 이후에 검사가 실행되었는지 확인합니다.</p>
-<figure class="fig" id="tbl-1-10"><div class="table-wrap"><table><thead><tr><th>관찰된 현상</th><th>확인할 상태</th><th>다음 조치</th></tr></thead><tbody><tr><td>계획만 보고</td><td>도구 호출 없음</td><td>실행 허용 여부 확인</td></tr>
-<tr><td>도구 요청 거부</td><td>권한 판정</td><td>규칙 및 승인 범위 확인</td></tr>
-<tr><td>실행 성공·변경 없음</td><td>작업 공간과 경로</td><td>대상 파일 대조</td></tr>
-<tr><td>변경 완료·검사 없음</td><td>검증 기록</td><td>현재 상태 검사</td></tr>
-<tr><td>검사 실패·완료 보고</td><td>종료 조건</td><td>완료 판정 장치 확인</td></tr></tbody></table></div><figcaption><b>표 1-10. 실행 상태를 분리해서 원인을 찾기</b></figcaption></figure>
-<h3>사례에 적용하기</h3>
-<p>예를 들어 파일 수정이 허용되었으나 대상 폴더가 다른 경우, 요청에 파일 이름을 더 구체적으로 적는 것만으로는 문제가 해결되지 않을 수 있습니다. 실행 장치가 실제로 사용하는 작업 폴더와 기준 commit을 확인한 다음, 설정에서 허용 경로와 검증 대상을 함께 정해야 합니다. 이때 모델을 교체하는 시험은 별도의 변경으로 분리합니다.</p>
-<h3>설계 기록 양식</h3>
-<pre><code>요청 번호:
-작업 공간 및 기준 commit:
-모델에 전달한 요청:
-도구 실행 대상과 결과:
-파일 변경 차이:
-검사 실행 기준 및 출력:
-종료 사유:
-확인된 실패 지점:</code></pre>
-<h3>검수할 항목</h3>
-<p>기록에서 실제로 실행된 일과 모델이 설명한 일을 구분할 수 있습니까? 변경한 파일의 상태와 검사의 기준 상태가 다르면 완료를 보류할 수 있어야 합니다.</p>
+<h2 id="compare-runs">코드로 살펴보는 에이전트 루프</h2>
+<span id="revision-practice"></span><span id="revision-deep-dive"></span>
+<p>그림 1-1의 실행 흐름을 작은 프로그램으로 구현합니다. 다음 예제는 실제 언어 모델 대신 정해진 호출을 반환하는 모의 모델을 사용합니다. 외부 API나 설치 패키지가 없어도 실행할 수 있으며, 모델의 판단과 하네스의 실행 제어를 분리해 보는 것이 목적입니다.</p><figure class="fig diagram" id="fig-1-3"><div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 614" font-family="Pretendard, Malgun Gothic, sans-serif" role="img" aria-label="모델 호출과 하네스의 실행 제어"><rect x="20" y="16" width="920" height="96" rx="14" fill="#fff" stroke="#0284c7" stroke-width="1.6"/><text x="40" y="55" font-size="26" font-weight="700" fill="#2B2A26">모델 호출과 하네스의 실행 제어</text><text x="40" y="87" font-size="20" fill="#625D52">독립 실행 예제의 제어 흐름</text><rect x="110" y="132" width="740" height="88" rx="8" fill="#E0F2FE" stroke="#0284c7" stroke-width="1.6"/><text x="140" y="164" font-size="22" font-weight="700" fill="#2B2A26">1. 모델 호출</text><text x="140" y="194" font-size="20" fill="#625D52">현재 기록을 전달하고 다음 행동을 받음</text><path d="M480 220 V244 M473 237 L480 244 L487 237" fill="none" stroke="#0284c7" stroke-width="2"/><rect x="110" y="248" width="740" height="88" rx="8" fill="#F8F8F6" stroke="#0284c7" stroke-width="1.6"/><text x="140" y="280" font-size="22" font-weight="700" fill="#2B2A26">2. 도구 요청 검사</text><text x="140" y="310" font-size="20" fill="#625D52">허용 목록과 입력 형식을 확인함</text><path d="M480 336 V360 M473 353 L480 360 L487 353" fill="none" stroke="#0284c7" stroke-width="2"/><rect x="110" y="364" width="740" height="88" rx="8" fill="#E0F2FE" stroke="#0284c7" stroke-width="1.6"/><text x="140" y="396" font-size="22" font-weight="700" fill="#2B2A26">3. 실행 및 결과 기록</text><text x="140" y="426" font-size="20" fill="#625D52">정해진 조회 기능의 결과를 다음 호출에 전달함</text><path d="M480 452 V476 M473 469 L480 476 L487 469" fill="none" stroke="#0284c7" stroke-width="2"/><rect x="110" y="480" width="740" height="88" rx="8" fill="#F8F8F6" stroke="#0284c7" stroke-width="1.6"/><text x="140" y="512" font-size="22" font-weight="700" fill="#2B2A26">4. 종료 판단</text><text x="140" y="542" font-size="20" fill="#625D52">요구한 코드의 조회 증거가 있을 때만 완료</text></svg></div><figcaption><b>그림 1-3. 모델 호출과 하네스의 실행 제어</b></figcaption></figure><p>전체 코드는 <a href="../examples/revision-labs/harness_loop.py" download>harness_loop.py</a>에서 내려받습니다. 다음은 실행 장치가 담당하는 핵심 부분입니다.</p><pre><code>def run(model, expected, allowed, max_steps=4):
+    history = []
+    evidence = None
+    for _ in range(max_steps):
+        action = model(tuple(history))
+        if isinstance(action, Call):
+            result = dispatch(action, allowed)
+            history.append(result)
+            if result["status"] == "ok" and result["code"] == expected:
+                evidence = result
+        elif action == "finish":
+            return ("complete" if evidence else "unverified", history)
+        else:
+            return ("invalid_action", history)
+    return ("step_limit", history)</code></pre><p>모델이 finish를 반환해도 조회 증거가 없다면 unverified가 반환됩니다. 허용되지 않은 도구, 다른 프로젝트 코드의 조회, 반복 횟수 초과도 정상 완료와 구분합니다. 이 예제는 텍스트 응답의 품질이나 실제 모델의 판단을 시험하지 않습니다. 실제 제품에서는 모델 API의 응답을 Call 또는 종료 요청으로 변환하는 어댑터와 오류 처리, 기록 보존을 추가해야 합니다.</p><figure class="fig" id="tbl-1-9"><div class="table-wrap"><table><thead><tr><th>상태</th><th>발생 조건</th><th>판정</th></tr></thead><tbody><tr><td>complete</td><td>요청한 코드의 조회 증거 확보 후 종료 요청</td><td>예제의 완료 기준 충족</td></tr>
+<tr><td>unverified</td><td>증거 없이 종료 요청</td><td>완료 보류</td></tr>
+<tr><td>invalid_action</td><td>정해진 형식 밖의 행동</td><td>실행하지 않음</td></tr>
+<tr><td>step_limit</td><td>허용된 반복 횟수 소진</td><td>완료로 처리하지 않음</td></tr></tbody></table></div><figcaption><b>표 1-9. 루프의 종료 상태와 설계 의미</b></figcaption></figure><p>터미널에서 <code>python harness_loop.py</code>를 실행하면 여덟 가지 조건을 확인합니다. 같은 모델이라도 실행 장치와 설정의 변경에 따라 결과가 달라지는 이유를 이 작은 루프에서 확인할 수 있습니다.</p>
 <h2 id="principle">설계 원칙과 점검 질문</h2>
 <p class="principle">에이전트의 결과가 기대와 다르면, 모델을 교체하기 전에 프롬프트, 컨텍스트, 하네스의 설정에서 원인을 먼저 찾습니다.</p>
 <p>자기 업무에 적용할 때는 다음 세 질문으로 점검합니다.</p>
@@ -290,9 +262,7 @@
 <li><a href="#software-engineering">소프트웨어 엔지니어링과의 접점</a></li>
 <li><a href="#manager">결과를 개선할 수 있는 설계 층</a></li>
 <li><a href="#check">설정과 결과의 확인 방법</a></li>
-<li><a href="#compare-runs">같은 요청을 다시 실행할 때 비교할 조건</a></li>
-<li><a href="#revision-practice">실행 비교표 작성과 판정</a></li>
-<li><a href="#revision-deep-dive">실행 상태를 분리해서 원인을 찾기</a></li>
+<li><a href="#compare-runs">코드로 살펴보는 에이전트 루프</a></li>
 <li><a href="#principle">설계 원칙과 점검 질문</a></li>
 </ol></aside>
 </div>
