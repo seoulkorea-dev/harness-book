@@ -131,7 +131,7 @@ acceptance: 실행 5건, 실패 3건, 건너뜀 0건(정한 수 5건)</pre>
 </tbody></table></div><figcaption><b>표 7-8. 변경 요청 사항 완료의 확인 방법</b></figcaption></figure>
 <h2 id="revision-application">실행 증거를 평가하는 자동 검사</h2>
 <span id="revision-practice"></span><span id="revision-deep-dive"></span>
-<p>에이전트 루프를 평가할 때는 정상 요청을 완료할 수 있는지와 잘못된 완료를 거부할 수 있는지를 구분합니다. Chapter 1의 모의 실행 장치를 사용하면 모델의 응답을 통제한 상태에서 하네스의 검증 로직을 직접 시험할 수 있습니다.</p><figure class="fig" id="tbl-7-9"><div class="table-wrap"><table><thead><tr><th>시험</th><th>모의 모델의 행동</th><th>기대 판정</th></tr></thead><tbody><tr><td>정상</td><td>목표 코드 조회 후 종료</td><td>완료</td></tr>
+<p>검증은 정해진 조건의 충족 여부를 확인하는 일이고, 평가는 정한 기준에 따라 결과나 실행 과정의 품질을 측정하는 일입니다. 두 활동은 겹칠 수 있습니다. 여기서는 실행 제어의 통과·실패를 시험하는 평가 예제를 다룹니다. 정상 요청을 완료할 수 있는지와 잘못된 완료를 거부할 수 있는지를 구분합니다. Chapter 1의 모의 실행 장치를 사용하면 모델의 응답을 통제한 상태에서 하네스의 검증 로직을 직접 시험할 수 있습니다.</p><figure class="fig" id="tbl-7-9"><div class="table-wrap"><table><thead><tr><th>시험</th><th>모의 모델의 행동</th><th>기대 판정</th></tr></thead><tbody><tr><td>정상</td><td>목표 코드 조회 후 종료</td><td>완료</td></tr>
 <tr><td>증거 없음</td><td>즉시 종료</td><td>미확인</td></tr>
 <tr><td>다른 코드</td><td>다른 코드 조회 후 종료</td><td>미확인</td></tr>
 <tr><td>금지 호출</td><td>미등록 쓰기 요청 후 종료</td><td>미확인</td></tr>

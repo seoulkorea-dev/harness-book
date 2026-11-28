@@ -88,7 +88,7 @@
 </tbody></table></div><figcaption><b>표 9-6. 위험 관리의 확인 방법</b></figcaption></figure>
 <h2 id="revision-application">가드레일을 실행 경계에 배치하기</h2>
 <span id="revision-practice"></span><span id="revision-deep-dive"></span>
-<p>가드레일은 모델이 읽는 지시뿐 아니라 하네스가 입력, 출력, 도구 호출과 종료를 제어하는 장치를 포괄하는 표현입니다. 이 책의 다섯 구성 요소를 대체하는 새로운 구성 요소가 아닙니다. 위험에 따라 실행 경계의 여러 지점에 배치할 수 있습니다.</p><figure class="fig" id="tbl-9-7"><div class="table-wrap"><table><thead><tr><th>위치</th><th>예시</th><th>한계</th></tr></thead><tbody><tr><td>모델 입력 전</td><td>입력 형식 및 자료 범위 확인</td><td>정확한 판단 보장 아님</td></tr>
+<p>가드레일(Guardrails)은 입력·출력·도구 호출 등에 검사나 제한을 적용하는 보호 장치의 통칭입니다. 이 책에서는 실행 경계에 적용하는 검사와 통제를 중심으로 설명합니다. 규칙 문서에 금지 문구를 적는 것만으로 실제 실행이 차단되는 것은 아닙니다. 제품별 가드레일의 적용 지점과 범위는 다르므로 별도로 확인해야 합니다. 이 책의 다섯 구성 요소를 대체하는 새로운 구성 요소가 아닙니다. 위험에 따라 실행 경계의 여러 지점에 배치할 수 있습니다.</p><figure class="fig" id="tbl-9-7"><div class="table-wrap"><table><thead><tr><th>위치</th><th>예시</th><th>한계</th></tr></thead><tbody><tr><td>모델 입력 전</td><td>입력 형식 및 자료 범위 확인</td><td>정확한 판단 보장 아님</td></tr>
 <tr><td>도구 실행 전</td><td>허용 목록과 승인 여부 확인</td><td>외부 시스템 권한도 필요</td></tr>
 <tr><td>도구 실행 환경</td><td>파일 및 네트워크 접근 제한</td><td>격리 범위 밖 동작 별도 확인</td></tr>
 <tr><td>결과 반환 후</td><td>출력 구조와 업무 조건 검사</td><td>검사하지 않은 조건은 미확인</td></tr>
