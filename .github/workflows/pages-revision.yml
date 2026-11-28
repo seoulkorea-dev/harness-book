@@ -1,0 +1,57 @@
+name: Publish book and revision preview
+on:
+  push:
+    branches:
+      - book-revision-20261128
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout published book
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: published
+          persist-credentials: false
+      - name: Checkout revision
+        uses: actions/checkout@v4
+        with:
+          ref: book-revision-20261128
+          path: revised
+          persist-credentials: false
+      - name: Assemble website
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site/revision
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='revision/' published/ site/
+          for item in index.html chapters appendix assets examples; do
+            cp -a "revised/$item" site/revision/
+          done
+          touch site/.nojekyll
+          test -s site/index.html
+          test -s site/revision/index.html
+          grep -q 'id="revision-application"' site/revision/chapters/ch03.html
+          test -s site/revision/assets/style.css
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy both editions
+        id: deployment
+        uses: actions/deploy-pages@v4
