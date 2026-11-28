@@ -80,6 +80,8 @@ jobs:
           (target / 'revision-status.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
           print(json.dumps(manifest, ensure_ascii=False, indent=2))
           PY
+      - name: Run independent revision exercise
+        run: python3 revised/examples/revision-labs/verify_count.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
