@@ -287,14 +287,18 @@ ol.bib li:target { background: #e0f2fe; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 900px) { .book-cover-body { padding: 10px 22px 18px; } .book-cover-kicker, .book-cover-series { font-size: 10px; letter-spacing: 0.1em; } .book-cover-meta { gap: 0.5rem; } .book-cover h1 .h-title { font-size: 30px; } .book-cover-sub { font-size: 14px; } }
 
-/* 개정 검토본: 장별 간지 및 도식 가독성 */
-.chapter-divider { display:flex; flex-direction:column; justify-content:center; min-height: 380px; margin:0 0 3rem; padding: clamp(1.5rem, 5vw, 3.5rem); background:#F8F8F6; color:#2B2A26; border:1px solid #EAEAE6; }
-.chapter-divider .chapter-divider-number { color:#716D5F; font-size:1.05rem; letter-spacing:.14em; font-weight:600; margin:0 0 1.5rem; }
-.chapter-divider .chapter-divider-title { font-size:clamp(1.8rem,4vw,2.5rem); font-weight:700; line-height:1.35; margin:0 0 1.2rem; }
-.chapter-divider .chapter-divider-subtitle { color:#625D52; font-size:1.05rem; line-height:1.65; margin:0 0 1.5rem; }
-.chapter-divider-rule { width:100%; height:1px; background:#8A8272; }
+/* 장별 간지: 사용자 제공 올리브 그레이 참고 디자인, B5 비율 */
+.chapter-divider { box-sizing:border-box; display:block; position:relative; width:100%; max-width:182mm; aspect-ratio:182/257; min-height:0; margin:0 auto 3rem; padding:1.72%; border:0; background:#fff; container-type:inline-size; }
+.chapter-divider-panel { position:relative; width:100%; height:100%; background-color:#666953; background-image:url("chapter-divider-texture.svg"); background-size:160px 160px; color:#f6f3e7; font-family:"Noto Serif KR","KoPub Batang","Batang","바탕","AppleMyungjo",serif; text-align:center; }
+.chapter-divider .chapter-divider-number { position:absolute; top:9.4%; left:0; width:100%; display:flex; align-items:center; flex-direction:column; gap:2.2cqw; margin:0; color:#f6f3e7; }
+.chapter-divider .chapter-divider-number span { display:block; width:1.2cqw; height:1.2cqw; background:#0c0e0a; }
+.chapter-divider .chapter-divider-number p { font-family:inherit; font-size:2.8cqw; font-weight:400; letter-spacing:.12em; line-height:1.5; margin:0; }
+.chapter-divider .chapter-divider-heading { box-sizing:border-box; position:absolute; top:36.6%; left:12.35%; right:12.35%; padding:3.8cqw 1cqw 4.2cqw; border-top:.49cqw solid #0c0e0a; border-bottom:.49cqw solid #0c0e0a; }
+.chapter-divider .chapter-divider-title { color:#f6f3e7; font-family:inherit; font-size:5.55cqw; font-weight:400; line-height:1.38; letter-spacing:-.04em; word-break:keep-all; overflow-wrap:break-word; margin:0 0 1.5cqw; }
+.chapter-divider .chapter-divider-subtitle { color:#d2d0c0; font-family:inherit; font-size:3.55cqw; font-weight:400; line-height:1.45; letter-spacing:-.035em; word-break:keep-all; overflow-wrap:break-word; margin:0; }
 .diagram .svg-wrap { background:#FFFFFF; }
 @media print {
-  .chapter-divider { break-before:page; break-after:page; min-height:175mm; background:#FFFFFF; border:0; padding:12mm; }
+  .chapter-divider { break-before:page; break-after:page; page-break-after:always; width:100%; max-width:none; aspect-ratio:182/257; min-height:0; margin:0; padding:1.72%; border:0; background:#fff; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .chapter-divider-panel { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   .diagram svg { min-width:0; max-width:100%; }
 }
