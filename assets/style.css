@@ -286,3 +286,15 @@ ol.bib li:target { background: #e0f2fe; }
 .book-cover-band { display: block; width: 100%; height: 28px; flex-shrink: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 900px) { .book-cover-body { padding: 10px 22px 18px; } .book-cover-kicker, .book-cover-series { font-size: 10px; letter-spacing: 0.1em; } .book-cover-meta { gap: 0.5rem; } .book-cover h1 .h-title { font-size: 30px; } .book-cover-sub { font-size: 14px; } }
+
+/* 개정 검토본: 장별 간지 및 도식 가독성 */
+.chapter-divider { display:flex; flex-direction:column; justify-content:center; min-height: 380px; margin:0 0 3rem; padding: clamp(1.5rem, 5vw, 3.5rem); background:#F8F8F6; color:#2B2A26; border:1px solid #EAEAE6; }
+.chapter-divider .chapter-divider-number { color:#716D5F; font-size:1.05rem; letter-spacing:.14em; font-weight:600; margin:0 0 1.5rem; }
+.chapter-divider .chapter-divider-title { font-size:clamp(1.8rem,4vw,2.5rem); font-weight:700; line-height:1.35; margin:0 0 1.2rem; }
+.chapter-divider .chapter-divider-subtitle { color:#625D52; font-size:1.05rem; line-height:1.65; margin:0 0 1.5rem; }
+.chapter-divider-rule { width:100%; height:1px; background:#8A8272; }
+.diagram .svg-wrap { background:#FFFFFF; }
+@media print {
+  .chapter-divider { break-before:page; break-after:page; min-height:175mm; background:#FFFFFF; border:0; padding:12mm; }
+  .diagram svg { min-width:0; max-width:100%; }
+}
