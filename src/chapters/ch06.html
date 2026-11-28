@@ -105,53 +105,21 @@
 <tr><td>작업 단위별 기록</td><td>git log --oneline</td><td>작업 단위마다 commit이 하나씩 있음</td></tr>
 <tr><td>통과 값의 변경</td><td>commit 전 git diff HEAD -- tasks.json</td><td>마친 단위의 통과 값만 true로 변경되고, 완료 기준과 확인 방법은 그대로임</td></tr>
 </tbody></table></div><figcaption><b>표 6-6. 작업 단위의 확인 방법</b><ul class="capnote"><li>완료는 확인 방법의 근거로, 상태 변경은 목록의 변경 차이로 확인함</li></ul></figcaption></figure>
-<h2 id="revision-application">작업 단위 사이의 의존 관계 확인</h2>
-<p>작업 단위를 여러 에이전트에게 나눠 맡길 수 있는지는 작업 개수보다 의존 관계에 달려 있습니다. 두 작업이 같은 파일을 수정하거나 한 작업의 결과가 다른 작업의 입력이 되면 동시에 수행한 변경이 충돌할 수 있습니다.</p>
-<p>작업을 나누기 전에 각 단위의 입력 자료, 수정 대상, 생성할 산출물, 선행 작업을 적어 봅니다. 변경 요청 사항에서는 조회 방식의 합의가 구현의 선행 조건입니다. 합의가 끝나지 않은 상태에서 데이터 모델과 화면을 따로 구현하면 서로 다른 조회 방식을 가정할 수 있습니다. 이미 합의된 조건으로 독립적으로 수행할 수 있는 조사와 검토는 수정 권한을 주지 않고 나눠 맡길 수 있습니다.</p>
-<p>독립된 작업 공간에서 수정한 결과를 모을 때도 각 단위의 통과만으로 전체 통과를 판단하지 않습니다. 변경 차이를 검토하고 공통 시험을 다시 실행합니다. 단위별 검사와 통합 후 검사의 결과는 구별하여 기록합니다.</p>
-<h2 id="revision-practice">의존 관계를 작업 목록에 표현하기</h2>
-<p>조회 방식 변경이라는 가상의 업무를 작업 단위로 나눈 예입니다. 기존 실습의 작업 번호와 통과 값은 변경하지 않습니다. 각 단위는 선행 작업의 결과를 확인한 뒤 시작합니다.</p>
-<figure class="fig" id="tbl-6-7"><div class="table-wrap"><table><thead><tr><th>작업</th><th>선행 작업</th><th>산출물 및 검사</th></tr></thead><tbody><tr><td>A 조회 방식 확정</td><td>없음</td><td>승인된 결정 기록</td></tr>
-<tr><td>B 조회 기능 구현</td><td>A</td><td>조회 기능 및 단위 검사</td></tr>
-<tr><td>C 화면 처리 구현</td><td>A·B</td><td>정상·빈 결과·오류 표시 검사</td></tr>
-<tr><td>D 통합 검증</td><td>B·C</td><td>통합 검사 결과</td></tr></tbody></table></div><figcaption><b>표 6-7. 의존 관계를 작업 목록에 표현하기</b></figcaption></figure>
-<p>A가 확정되기 전에는 B와 C를 시작하지 않습니다. 조사와 영향 검토는 읽기 전용으로 나누어 수행할 수 있지만 동일한 파일을 수정하는 작업은 수정 범위를 먼저 분리합니다. 작업을 합친 뒤에는 통합 검사를 다시 실행합니다.</p>
-<p>다음은 업무에 맞게 채울 기록 양식입니다.</p>
-<pre><code>작업 ID:
-선행 작업 ID:
-입력과 수정 허용 범위:
-예상 산출물:
-완료 검사:
-통합 검사 대상:</code></pre>
-<h2 id="revision-deep-dive">작업 단위의 경계와 통합 시점 설계하기</h2>
-<p>프로젝트 코드 조회 기능과 화면 기능을 여러 작업자가 나누어 구현하는 가상의 사례입니다. 각자 맡은 파일의 검사가 통과하더라도 두 기능을 연결하는 조건이 일치하지 않으면 전체 업무는 완료되지 않습니다. 작업 분할은 작업량의 분배가 아니라 산출물과 의존 관계를 정하는 일입니다.</p>
-<h3>입력과 산출물의 경계</h3>
-<p>조회 기능을 구현하는 단위는 입력 조건과 반환 형식을 확정해야 합니다. 화면 단위는 그 형식에 맞춰 정상·빈 결과·실패 상태를 표시합니다. 반환 형식을 양쪽 작업자가 각각 정하지 않도록 선행 결정으로 둡니다.</p>
-<h3>동시 작업의 허용 조건</h3>
-<p>서로 다른 파일을 수정하더라도 같은 자료 구조나 함수의 계약을 변경하면 충돌할 수 있습니다. 동시 수행 전에 수정 범위와 공유 계약을 정합니다. 계약 변경이 필요하면 영향받는 작업을 보류하고 변경을 승인받습니다.</p>
-<h3>통합 시점과 검사</h3>
-<p>조회 기능만 검사하는 시험과 화면까지 연결한 시험은 목적이 다릅니다. 각 단위의 검사를 통과한 뒤 산출물을 합치고, 연결 경로 전체를 대상으로 시험합니다. 통합 후 변경이 생기면 영향받는 단위의 검사도 다시 실행합니다.</p>
-<h3>작업을 재분할할 때</h3>
-<p>한 세션에서 끝내기 어려운 단위는 더 작은 단위로 나눌 수 있습니다. 그러나 단순히 파일 수를 기준으로 나누면 독립적으로 판정할 수 없는 결과가 생깁니다. 분할 전후의 완료 기준을 연결해 업무 요구가 누락되지 않게 합니다.</p>
-<figure class="fig" id="tbl-6-8"><div class="table-wrap"><table><thead><tr><th>단위</th><th>착수 조건</th><th>완료 근거</th></tr></thead><tbody><tr><td>조회 계약 결정</td><td>업무 조건 확인</td><td>승인된 반환 형식</td></tr>
-<tr><td>조회 구현</td><td>계약 확정</td><td>정상·실패 단위 검사</td></tr>
-<tr><td>화면 구현</td><td>계약 및 시험 자료 준비</td><td>화면 상태 검사</td></tr>
-<tr><td>통합 검증</td><td>두 구현 결과 확보</td><td>연결 경로의 검사 결과</td></tr>
-<tr><td>완료 승인</td><td>미해결 실패 없음</td><td>승인 기록</td></tr></tbody></table></div><figcaption><b>표 6-8. 작업 단위의 경계와 통합 시점 설계하기</b></figcaption></figure>
-<h3>사례에 적용하기</h3>
-<p>조회 기능을 먼저 구현할 필요가 없도록 승인된 반환 형식의 시험 자료를 준비할 수 있습니다. 화면 작업은 그 자료를 사용해 진행하지만 실제 연결이 검증되었다고 보고하지 않습니다. 실제 기능을 합친 뒤 동일한 조건으로 통합 검사를 실행합니다.</p>
-<h3>설계 기록 양식</h3>
-<pre><code>작업 ID:
-입력 계약 및 승인 상태:
-수정 대상:
-산출물:
-공유 계약:
-선행 작업:
-단위 검사:
-통합 검사:
-보류 조건:</code></pre>
-<h3>검수할 항목</h3>
-<p>선행 작업의 완료를 확인할 수 있습니까? 단위 검사만으로 통합 완료를 승인하는 경로가 남아 있습니까?</p>
+<h2 id="revision-application">멀티 에이전트의 위임과 결과 취합</h2>
+<span id="revision-practice"></span><span id="revision-deep-dive"></span>
+<p>하위 에이전트에게 일을 맡긴다는 것은 단순히 같은 요청을 여러 번 보내는 것이 아닙니다. 주 에이전트 또는 조율자는 업무의 일부를 특정 역할에 전달하고 결과를 받아 다음 작업을 정합니다. 전달할 컨텍스트와 실행 권한이 역할마다 다를 수 있습니다.</p><figure class="fig" id="tbl-6-7"><div class="table-wrap"><table><thead><tr><th>패턴</th><th>적합한 작업</th><th>주의할 점</th></tr></thead><tbody><tr><td>순차 실행</td><td>앞 단계의 결과가 다음 단계 입력</td><td>이전 결과 오류의 전파</td></tr>
+<tr><td>병렬 실행</td><td>독립된 조사와 분류</td><td>공유 파일 수정 충돌</td></tr>
+<tr><td>조율자와 작업자</td><td>하위 작업을 판단해 위임</td><td>결과 계약과 취합 기준</td></tr>
+<tr><td>평가와 개선 반복</td><td>판정 결과로 수정 방향 결정</td><td>반복 한도와 종료 기준</td></tr></tbody></table></div><figcaption><b>표 6-7. 에이전트 실행 패턴의 선택</b></figcaption></figure><p>아래 그림은 주 에이전트가 조회와 검토를 순차적으로 맡기는 경우입니다. 조회 작업자에게는 코드만 전달하고, 검토 작업자에게는 결과의 선택된 필드와 기대 코드를 넘깁니다. 실제 에이전트의 권한은 각 역할에 연결된 실행 장치에서 제한해야 합니다.</p><figure class="fig diagram" id="fig-6-3"><div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 780" font-family="Pretendard, Malgun Gothic, sans-serif" role="img" aria-label="조율자가 조회 작업자에게 코드만 전달하고 반환된 결과의 일부를 검토 작업자에게 전달한다. 조율자는 검토 판정과 증거를 함께 확인한다."><rect x="20" y="16" width="920" height="96" rx="14" fill="#fff" stroke="#0284c7" stroke-width="1.6"/><text x="40" y="54" font-size="26" font-weight="700" fill="#2B2A26">조율자와 역할별 작업자의 위임 구조</text><text x="40" y="86" font-size="20" fill="#625D52">컨텍스트 선택 · 실행 범위 제한 · 증거 취합</text><defs><marker id="deleg-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0284c7"/></marker></defs><rect x="45" y="142" width="350" height="555" rx="10" fill="#E0F2FE" stroke="#0284c7" stroke-width="2"/><text x="220" y="181" text-anchor="middle" font-size="24" font-weight="700">조율자</text><text x="220" y="215" text-anchor="middle" font-size="20">목표 및 실행 정책</text><rect x="70" y="250" width="300" height="80" rx="8" fill="#fff" stroke="#0284c7"/><text x="220" y="281" text-anchor="middle" font-size="22">조회 위임</text><text x="220" y="309" text-anchor="middle" font-size="20">코드 선택</text><rect x="70" y="407" width="300" height="80" rx="8" fill="#fff" stroke="#0284c7"/><text x="220" y="438" text-anchor="middle" font-size="22">검토 위임</text><text x="220" y="466" text-anchor="middle" font-size="20">결과 필드 선택</text><rect x="70" y="565" width="300" height="105" rx="8" fill="#fff" stroke="#0284c7"/><text x="220" y="598" text-anchor="middle" font-size="22" font-weight="700">최종 판정</text><text x="220" y="629" text-anchor="middle" font-size="20">판정 및 증거 대조</text><text x="220" y="655" text-anchor="middle" font-size="20">완료 / 미확인</text><rect x="650" y="240" width="270" height="136" rx="8" fill="#F8F8F6" stroke="#C9C7BE" stroke-width="1.6"/><text x="785" y="277" text-anchor="middle" font-size="24" font-weight="700">조회 작업자</text><text x="785" y="311" text-anchor="middle" font-size="20">입력: 코드</text><text x="785" y="342" text-anchor="middle" font-size="20">권한: 조회만</text><rect x="650" y="424" width="270" height="136" rx="8" fill="#F8F8F6" stroke="#C9C7BE" stroke-width="1.6"/><text x="785" y="461" text-anchor="middle" font-size="24" font-weight="700">검토 작업자</text><text x="785" y="495" text-anchor="middle" font-size="20">입력: 기대값과 결과</text><text x="785" y="526" text-anchor="middle" font-size="20">권한: 읽기만</text><g fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#deleg-arrow)"><path d="M370 277 H650"/><path d="M650 350 H420 V380 H220 V407"/><path d="M370 439 H650"/><path d="M650 535 H420 V541 H220 V565"/></g><text x="430" y="266" font-size="20" fill="#625D52">① 코드 전달</text><text x="455" y="339" font-size="20" fill="#625D52">② 결과 반환</text><text x="422" y="428" font-size="20" fill="#625D52">③ 선택한 필드</text><text x="455" y="524" font-size="20" fill="#625D52">④ 검토 판정</text><text x="45" y="743" font-size="20" fill="#625D52">이 그림은 논리적 역할 분리를 나타내며 실제 프로세스 격리를 의미하지 않음</text></svg></div><figcaption><b>그림 6-3. 조율자와 역할별 작업자의 위임 구조</b></figcaption></figure><p>다음 코드는 역할별 작업자를 함수로 모의 구현한 것입니다. 실제 언어 모델이나 별도 프로세스를 실행하지 않으며, 이 코드만으로 보안 격리가 이루어지는 것은 아닙니다.</p><pre><code>def coordinator(code, lookup=lookup_worker, review=review_worker):
+    result = lookup({"code": code})
+    if not isinstance(result, dict):
+        return "unverified"
+    # Pass only the selected fields, never the whole parent context.
+    selected = {k: result[k] for k in ("status", "code", "value") if k in result}
+    verdict = review({"expected": code, "lookup": selected})
+    # The coordinator checks the evidence in addition to the worker verdict.
+    return "complete" if verdict is True and review_worker(
+        {"expected": code, "lookup": selected}) else "unverified"</code></pre><p><a href="../examples/revision-labs/delegation.py" download>delegation.py</a>와 Chapter 1의 harness_loop.py를 같은 폴더에 저장하고 <code>python delegation.py</code>를 실행합니다. 정상 조회, 없는 코드, 검토 거부, 잘못된 코드에 대한 허위 통과의 네 조건을 확인합니다. 실제 멀티 에이전트를 구현할 때는 각 작업자를 모델 호출과 도구 권한을 갖는 실행 단위로 교체하고, 반환 계약 및 실행 기록을 별도로 관리합니다.</p><p>독립적인 조사라면 병렬 실행을 고려할 수 있지만 결과를 합친 뒤 공통 검사를 해야 합니다. 선행 결과가 필요한 작업은 순서대로 실행합니다. 어느 패턴이든 완료 기준은 작업자의 완료 보고와 별개로 유지합니다.</p>
 <h2 id="principle">설계 원칙과 점검 질문</h2>
 <p class="principle">맡길 업무는 한 세션 안에 끝내는 것을 목표로 하고 완료 여부를 확인할 수 있는 작업 단위로 나누어 맡깁니다.</p>
 <p>자기 업무에 적용할 때는 다음 세 질문으로 점검합니다.</p>

@@ -81,7 +81,11 @@ jobs:
           print(json.dumps(manifest, ensure_ascii=False, indent=2))
           PY
       - name: Run independent revision exercise
-        run: python3 revised/examples/revision-labs/verify_count.py
+        run: |
+          python3 revised/examples/revision-labs/verify_count.py
+          python3 revised/examples/revision-labs/harness_loop.py
+          python3 revised/examples/revision-labs/delegation.py
+          python3 revised/examples/revision-labs/evaluate_harness.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
