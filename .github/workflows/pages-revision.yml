@@ -71,6 +71,7 @@ jobs:
           sha = subprocess.check_output(['git', '-C', 'revised', 'rev-parse', 'HEAD'], text=True).strip()
           for page in target.rglob('*.html'):
               content = page.read_text(encoding='utf-8')
+              content = re.sub(r'(href="(?:\.\./)?assets/style\.css)(?:\?[^" ]*)?(")', lambda m: m.group(1) + '?v=' + sha[:12] + m.group(2), content)
               if '<header class="topbar">' not in content:
                   continue
               banner = '<div role="note" style="padding:7px 14px;background:#e0f2fe;color:#075985;text-align:center;font-size:12px;font-weight:600">개정 검토본 · ' + html.escape(sha[:7]) + ' · 출판 확정 전</div>'
