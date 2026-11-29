@@ -1,4 +1,4 @@
-"""Offline teaching harness; no real model, network or file writes."""
+"""도서의 독립 교육용 모의 실행 샘플. 실제 모델, 외부 API 및 파일 쓰기 없음."""
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -9,49 +9,50 @@ class Call:
 PROJECTS = {"P01": "개발", "P02": "검증"}
 
 def dispatch(call, allowed):
-    if call.name not in allowed or call.name != "lookup":
+    if call.name != "lookup" or call.name not in allowed:
         return {"status": "denied"}
-    if not isinstance(call.code, str) or len(call.code) != 3:
+    code = call.code
+    if not isinstance(code, str) or len(code) != 3:
         return {"status": "invalid"}
-    if call.code not in PROJECTS:
+    if code not in PROJECTS:
         return {"status": "not_found"}
-    return {"status": "ok", "code": call.code,
-            "value": PROJECTS[call.code]}
+    return {"status": "ok", "code": code, "value": PROJECTS[code]}
 
 def run(model, expected, allowed, max_steps=4):
     history = []
-    evidence = None
     for _ in range(max_steps):
-        action = model(tuple(history))
-        if isinstance(action, Call):
-            result = dispatch(action, allowed)
-            history.append(result)
-            if result["status"] == "ok" and result["code"] == expected:
-                evidence = result
-        elif action == "finish":
-            return ("complete" if evidence else "unverified", history)
-        else:
+        action = model(tuple(dict(item) for item in history))
+        if action == "finish":
+            verified = any(
+                item["status"] == "ok" and item.get("code") == expected
+                for item in history
+            )
+            return ("complete" if verified else "unverified", history)
+        if not isinstance(action, Call):
             return ("invalid_action", history)
+        history.append(dispatch(action, allowed))
     return ("step_limit", history)
 
 def scripted(*actions):
-    items = iter(actions)
-    return lambda history: next(items, "finish")
+    pending = iter(actions)
+    return lambda history: next(pending, "finish")
 
 def test():
-    assert run(scripted(Call("lookup", "P01"), "finish"),
-               "P01", {"lookup"})[0] == "complete"
-    assert run(scripted("finish"), "P01", {"lookup"})[0] == "unverified"
-    assert run(scripted(Call("write", "P01"), "finish"),
-               "P01", {"lookup"})[0] == "unverified"
-    assert run(scripted(Call("lookup", "P02"), "finish"),
-               "P01", {"lookup"})[0] == "unverified"
-    assert run(scripted(Call("lookup", "P01"), "finish"),
-               "P01", set())[0] == "unverified"
-    assert run(scripted(Call("lookup", "P01")),
-               "P01", {"lookup"}, 1)[0] == "step_limit"
-    assert dispatch(Call("lookup", "P99"), {"lookup"})["status"] == "not_found"
-    assert dispatch(Call("lookup", "long"), {"lookup"})["status"] == "invalid"
+    cases = [
+        ([Call("lookup", "P01"), "finish"], {"lookup"}, 4, "complete"),
+        (["finish"], {"lookup"}, 4, "unverified"),
+        ([Call("write", "P01"), "finish"], {"lookup"}, 4, "unverified"),
+        ([Call("lookup", "P02"), "finish"], {"lookup"}, 4, "unverified"),
+        ([Call("lookup", "P01"), "finish"], set(), 4, "unverified"),
+        ([Call("lookup", "P01")], {"lookup"}, 1, "step_limit"),
+    ]
+    for actions, allowed, limit, expected_status in cases:
+        status, _ = run(scripted(*actions), "P01", allowed, limit)
+        if status != expected_status:
+            raise AssertionError((expected_status, status))
+    for code, expected_status in [("P99", "not_found"), ("long", "invalid")]:
+        if dispatch(Call("lookup", code), {"lookup"})["status"] != expected_status:
+            raise AssertionError(code)
     print("harness_loop: 8 checks passed")
 
 if __name__ == "__main__":

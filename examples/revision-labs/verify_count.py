@@ -1,12 +1,8 @@
-def check_count(expected, executed):
-    return expected > 0 and expected == executed
-
-
+"""검사 건수와 실패 건수를 확인하는 교육용 샘플."""
 def verify(expected, executed, failures):
-    return check_count(expected, executed) and failures == 0
+    return expected > 0 and executed == expected and failures == 0
 
-
-def main():
+if __name__ == "__main__":
     cases = [
         (3, 3, 0, True),
         (3, 0, 0, False),
@@ -15,10 +11,6 @@ def main():
         (3, 3, 1, False),
     ]
     for expected, executed, failures, wanted in cases:
-        actual = verify(expected, executed, failures)
-        assert actual == wanted, (expected, executed, failures, actual)
-    print(f"검증 조건 {len(cases)}건 통과")
-
-
-if __name__ == "__main__":
-    main()
+        if verify(expected, executed, failures) != wanted:
+            raise AssertionError((expected, executed, failures))
+    print("검증 조건 5건 통과")

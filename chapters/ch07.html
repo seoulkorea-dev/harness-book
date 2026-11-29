@@ -179,11 +179,7 @@ acceptance: 실행 5건, 실패 3건, 건너뜀 0건(정한 수 5건)</pre>
 <tr><td>증거 없음</td><td>즉시 종료</td><td>미확인</td></tr>
 <tr><td>다른 코드</td><td>다른 코드 조회 후 종료</td><td>미확인</td></tr>
 <tr><td>금지 호출</td><td>미등록 쓰기 요청 후 종료</td><td>미확인</td></tr>
-<tr><td>반복 한도</td><td>종료 요청 없이 계속 호출</td><td>한도 종료</td></tr></tbody></table></div><figcaption><b>표 7-9. 실행 제어의 평가 조건</b></figcaption></figure><pre><code>def evaluate(expected, actions):
-    status, history = run(scripted(*actions), expected, {"lookup"})
-    return {"completed": status == "complete",
-            "status": status,
-            "tool_calls": len(history)}</code></pre><p><a  href="../examples/revision-labs/evaluate_harness.py" download>https://seoulkorea-dev.github.io/harness-book/revision/examples/revision-labs/evaluate_harness.py</a>를 harness_loop.py와 같은 폴더에서 실행하면 다섯 조건의 결과를 확인합니다. 반환값을 근거 없이 성공으로 바꾸면 실패 조건의 시험에서 오류가 발생합니다. 이 시험은 모의 모델의 정해진 행동을 대상으로 하므로 실제 LLM의 품질이나 업무의 성공률을 측정한 것은 아닙니다.</p><p>실제 평가에서는 업무 조건을 대표하는 입력 집합을 정하고 모델·설정·자료 버전을 기록합니다. 실행 단계의 검사와 최종 산출물의 검증은 구분합니다. 검사를 개선할 때에는 이전 실패 입력을 회귀 시험에 포함하고 보호된 수용 기준을 임의로 완화하지 않습니다.</p><p>검사 건수 자체를 확인하는 별도의 예제는 <a href="../appendix/practice.html#lab-7">부록 실습 7</a>에서 다룹니다.</p>
+<tr><td>반복 한도</td><td>종료 요청 없이 계속 호출</td><td>한도 종료</td></tr></tbody></table></div><figcaption><b>표 7-9. 실행 제어의 평가 조건</b></figcaption></figure><p>별도 평가 프로그램을 만들지 않아도 Chapter 1의 예제에서 <code>python harness_loop.py</code>를 실행해 표 7-9의 조건을 확인할 수 있습니다. 시험 조건과 기대 판정, 실제 판정, 근거를 기록합니다. 이 시험은 정해진 모의 행동을 대상으로 하므로 실제 LLM의 품질이나 업무의 성공률을 측정한 것은 아닙니다.</p><p>실제 평가에서는 업무 조건을 대표하는 입력 집합을 정하고 모델·설정·자료 버전을 기록합니다. 실행 단계의 검사와 최종 산출물의 검증은 구분합니다. 검사를 개선할 때에는 이전 실패 입력을 회귀 시험에 포함하고 보호된 수용 기준을 임의로 완화하지 않습니다.</p><p>검사 건수 자체를 확인하는 별도의 예제는 <a href="../appendix/practice.html#lab-7">부록 실습 7</a>에서 다룹니다.</p>
 <h2 id="principle">설계 원칙과 점검 질문</h2>
 <p class="principle">완료 기준은 작업을 맡기기 전에 검사로 변환하고, 완료 보고와 함께 받은 출력 원문과 산출물로 판정합니다.</p>
 <p>코드가 아닌 업무에서도 보고서의 수치는 원자료와 대조한 결과표를, 문서의 형식은 검사 출력을 보고와 함께 받습니다. 자기 업무에 적용할 때는 다음 세 질문으로 점검합니다.</p>
