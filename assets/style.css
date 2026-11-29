@@ -318,3 +318,16 @@ a.book-ref, a.book-ref:hover, a.book-ref:visited { color: inherit; text-decorati
 .chapter-divider[aria-label="제 1 장 간지"] .chapter-divider-heading { border-top:.35cqw solid #8d9ca8; border-bottom:.35cqw solid #8d9ca8; }
 .chapter-divider[aria-label="제 1 장 간지"] .chapter-divider-title { color:#e5e3da; font-weight:700; }
 .chapter-divider[aria-label="제 1 장 간지"] .chapter-divider-subtitle { color:#bac4cc; }
+
+/* Chapter 2 divider pilot — 2026-11-29 */
+.chapter-divider[aria-label="제 2 장 간지"] .chapter-divider-panel {
+  background-color:#182330;
+  background-image:url("chapter-divider-texture.svg"), radial-gradient(ellipse at 50% 44%, #23303d 0%, #182330 62%, #141d29 100%);
+  background-size:160px 160px, 100% 100%;
+  background-blend-mode:soft-light, normal;
+}
+.chapter-divider[aria-label="제 2 장 간지"] .chapter-divider-number { top:12%; gap:1.65cqw; color:#e5e3da; }
+.chapter-divider[aria-label="제 2 장 간지"] .chapter-divider-number span { width:.85cqw; height:.85cqw; background:#8d9ca8; }
+.chapter-divider[aria-label="제 2 장 간지"] .chapter-divider-heading { border-top:.35cqw solid #8d9ca8; border-bottom:.35cqw solid #8d9ca8; }
+.chapter-divider[aria-label="제 2 장 간지"] .chapter-divider-title { color:#e5e3da; font-weight:700; }
+.chapter-divider[aria-label="제 2 장 간지"] .chapter-divider-subtitle { color:#bac4cc; }
