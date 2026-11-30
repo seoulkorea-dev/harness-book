@@ -1,0 +1,51 @@
+name: Review rendered figures and B5 proof
+on:
+  workflow_dispatch:
+  push:
+    branches: [book-revision-20261128]
+    paths:
+      - 'chapters/**'
+      - 'appendix/**'
+      - 'index.html'
+      - 'assets/**'
+      - 'docs/revision/render-review.mjs'
+      - '.github/workflows/render-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: revision-render-review
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install review renderer
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          command -v pdfinfo || sudo apt-get install -y poppler-utils
+      - name: Render book preview and inspect SVG text
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/book-review-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break
+            sleep 1
+          done
+          node docs/revision/render-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: book-render-review-${{ github.sha }}
+          path: review-output/
+          if-no-files-found: warn
+          retention-days: 14
