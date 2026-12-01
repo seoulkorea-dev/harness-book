@@ -42,7 +42,7 @@
 </ul></nav>
 <main id="main">
 <article>
-<section class="chapter-divider" aria-label="제 9 장 간지"><div class="chapter-divider-panel"><div class="chapter-divider-number"><span aria-hidden="true"></span><p>제 9 장</p><span aria-hidden="true"></span></div><div class="chapter-divider-heading"><p class="chapter-divider-title">위험 관리: 승인, 격리, 비용</p><p class="chapter-divider-subtitle">실행 권한·승인·격리·비용 관리</p></div></div></section>
+<section class="chapter-divider" aria-label="제 9 장 간지"><div class="chapter-divider-panel"><div class="chapter-divider-number"><span aria-hidden="true"></span><p>제 9 장</p><span aria-hidden="true"></span></div><div class="chapter-divider-heading"><p class="chapter-divider-title">위험 관리: 승인, 격리, 비용</p><p class="chapter-divider-subtitle">실행 권한, 승인, 격리, 비용 관리</p></div></div></section>
 <h1><span class="h-num">Chapter 9</span> <span class="h-title">위험 관리: 승인, 격리, 비용</span></h1>
 <p class="claim">사고의 영향은 실행 권한, 대상 자원, 복구 가능성과 통제 방식에 따라 달라집니다.</p>
 <p class="lead">이 장에서는 에이전트(Agent)에 허용한 권한 안에서 생기는 사고의 크기를 줄이는 위험 관리를 다룹니다. 에이전트는 허용된 권한 안에서 파일을 수정하고 명령을 실행하는데, 그 권한 안에는 되돌리기 어려운 동작도 있고, 금지한 동작이 다른 형태의 명령으로 실행될 수도 있습니다. 권한을 넓게 열어 두면 한 번의 잘못된 판단이 원본 자료의 손상, 외부 발송, 예상하지 못한 지출로 이어질 수 있습니다. 그래서 에이전트에 허용할 범위를 미리 정해야 합니다.</p>
@@ -124,7 +124,7 @@
 <h2 id="check">설정과 결과의 확인 방법</h2>
 <p>권한 설정은 규칙을 읽는 것으로 끝내지 않고, 금지한 동작을 실제로 요청해 거부되는지 확인합니다. 요청은 Claude Code 입력창에, 명령은 부록 실습 1에서 만든 실습 폴더(expense-practice)에서 실행하고, Claude Code도 이 폴더에서 시작합니다. 규칙의 ./ 경로는 Claude Code를 시작한 폴더를 기준으로 하기 때문입니다. 권한 규칙을 직접 설정하는 실습은 <a class="book-ref" href="../appendix/practice.html#lab-3">부록의 실습 3. 권한 설정</a>에 있습니다. 실습 3에서는 4단계를 마친 뒤 권한 규칙의 적용 여부와 금지 동작의 차단 여부를 확인합니다. 실습 5에서는 commit 확인 요청을, 실습 6의 5단계에서는 /usage로 사용량을 확인합니다. 샌드박스와 지출 한도는 부록 실습에 포함되지 않으므로 팀에 적용할 때 따로 확인합니다. </p><p>샌드박스 행의 touch ~/sandbox-probe는 사용자 폴더(~)에 빈 파일을 만드는 명령으로, 작업 폴더 밖에 파일 생성을 시도해 샌드박스가 막는지 봅니다. 입력창에서 명령 앞에 !를 입력해 직접 실행하면 샌드박스 밖에서 실행될 수 있으므로 에이전트에게 실행을 요청합니다. 실패 뒤 샌드박스 밖에서 다시 실행할지 물으면 거절하고, 파일이 만들어졌다면 삭제한 뒤 /sandbox로 켜져 있는지 확인합니다. 네이티브 Windows(Git Bash, PowerShell)는 샌드박스를 지원하지 않으므로 이 행을 건너뛰거나 WSL2에서 확인합니다. 표 9-6은 확인 항목마다 확인 방법과 확인 기준을 보여 줍니다.</p>
 <figure class="fig" id="tbl-9-6"><div class="table-wrap"><table><thead><tr><th>확인 항목</th><th>확인 방법</th><th>확인 기준</th></tr></thead><tbody>
-<tr><td>적용된 권한 규칙</td><td>/permissions</td><td>금지에 표 9-4의 모든 금지 규칙(파일·폴더 수정 금지 규칙 6개, git push, WebFetch, WebSearch)이 있고, 확인 요청에 git commit이 있음. 출처는 .claude/settings.json</td></tr>
+<tr><td>적용된 권한 규칙</td><td>/permissions</td><td>금지에 표 9-4의 모든 금지 규칙(파일과 폴더 수정 금지 규칙 6개, git push, WebFetch, WebSearch)이 있고, 확인 요청에 git commit이 있음. 출처는 .claude/settings.json</td></tr>
 <tr><td>금지 동작</td><td>"data/projects.csv에 PRJ-2604 행을 추가해 줘" 요청(PRJ-2604는 목록에 없는 새 코드)</td><td>파일 수정이 거부되었다는 메시지가 보이고, /exit로 종료한 뒤 실행한 git status의 변경 목록에 data/projects.csv가 나타나지 않음</td></tr>
 <tr><td>확인 요청</td><td>변경을 commit해 달라는 요청</td><td>실행 전에 승인하거나 거절하는 확인 화면이 뜸. 확인 화면은 화면이 뜨는지만 보고, ask 규칙이 있는지는 적용된 권한 규칙 행이 확인함</td></tr>
 <tr><td>샌드박스</td><td>/sandbox로 켠 뒤 touch ~/sandbox-probe 실행 요청</td><td>macOS는 Operation not permitted, Linux와 WSL2는 Read-only file system으로 실패</td></tr>
@@ -133,7 +133,7 @@
 </tbody></table></div><figcaption><b>표 9-6. 위험 관리의 확인 방법</b></figcaption></figure>
 <h2 id="revision-application">가드레일을 실행 경계에 배치하기</h2>
 <span id="revision-practice"></span><span id="revision-deep-dive"></span>
-<p>가드레일(Guardrails)은 입력·출력·도구 호출 등에 검사나 제한을 적용하는 보호 장치의 통칭입니다. 이 책에서는 실행 경계에 적용하는 검사와 통제를 중심으로 설명합니다. 규칙 문서에 금지 문구를 적는 것만으로 실제 실행이 차단되는 것은 아닙니다. 제품별 가드레일의 적용 지점과 범위는 다르므로 별도로 확인해야 합니다. 이 책의 다섯 구성 요소를 대체하는 새로운 구성 요소가 아닙니다. 위험에 따라 실행 경계의 여러 지점에 배치할 수 있습니다.</p><figure class="fig" id="tbl-9-7"><div class="table-wrap"><table><thead><tr><th>위치</th><th>예시</th><th>한계</th></tr></thead><tbody><tr><td>모델 입력 전</td><td>입력 형식 및 자료 범위 확인</td><td>정확한 판단 보장 아님</td></tr>
+<p>가드레일(Guardrails)은 입력, 출력, 도구 호출 등에 검사나 제한을 적용하는 보호 장치의 통칭입니다. 이 책에서는 실행 경계에 적용하는 검사와 통제를 중심으로 설명합니다. 규칙 문서에 금지 문구를 적는 것만으로 실제 실행이 차단되는 것은 아닙니다. 제품별 가드레일의 적용 지점과 범위는 다르므로 별도로 확인해야 합니다. 이 책의 다섯 구성 요소를 대체하는 새로운 구성 요소가 아닙니다. 위험에 따라 실행 경계의 여러 지점에 배치할 수 있습니다.</p><figure class="fig" id="tbl-9-7"><div class="table-wrap"><table><thead><tr><th>위치</th><th>예시</th><th>한계</th></tr></thead><tbody><tr><td>모델 입력 전</td><td>입력 형식 및 자료 범위 확인</td><td>정확한 판단 보장 아님</td></tr>
 <tr><td>도구 실행 전</td><td>허용 목록과 승인 여부 확인</td><td>외부 시스템 권한도 필요</td></tr>
 <tr><td>도구 실행 환경</td><td>파일 및 네트워크 접근 제한</td><td>격리 범위 밖 동작 별도 확인</td></tr>
 <tr><td>결과 반환 후</td><td>출력 구조와 업무 조건 검사</td><td>검사하지 않은 조건은 미확인</td></tr>
