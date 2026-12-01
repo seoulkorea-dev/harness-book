@@ -85,9 +85,9 @@ a:hover { color: var(--link-hover); }
 .sidenav a:hover, .pagetoc a:hover { color: var(--ink); text-decoration: underline; }
 .sidenav .group { color: var(--nav-gray-dark); }
 .sidenav .group a { color: var(--nav-gray-dark); }
-/* 목차 항목: 모두 같은 여백과 투명한 막대를 두고, 선택된 항목은 막대 색과 배경만 바꿈(목차 영역 밖으로 나가지 않음) */
-.sidenav li > a { display: block; padding: 0.1rem 0.5rem; border-left: 3px solid transparent; }
-.sidenav a[aria-current="page"] { font-weight: 700; color: var(--ink); background: var(--panel); border-left-color: var(--nav-gray-dark); }
+/* 목차 항목: 선택 상태는 배경과 글자 굵기로 표시하며 세로 강조선을 사용하지 않음 */
+.sidenav li > a { display: block; padding: 0.1rem 0.5rem; border-left: 0; }
+.sidenav a[aria-current="page"] { font-weight: 700; color: var(--ink); background: var(--panel); border-left: 0; }
 .sidenav .nav-num, .sidenav .nav-title { display: block; }
 .sidenav .nav-num { font-size: 0.85em; }
 .pagetoc li { margin: 0.3rem 0; }
@@ -107,7 +107,7 @@ h1 + .lead { margin-top: 0; }
 /* 장 틀(D-104): h1 아래 주장 한 줄, 장 끝 원칙 한 문장 */
 .claim { font-size: 23px; font-weight: 700; line-height: 1.5; margin: 0 0 1.1rem; word-break: keep-all; }
 h1 + .claim { margin-top: 0; }
-p.principle { background: var(--panel); border-left: 4px solid var(--accent); padding: 0.9rem 1.2rem; font-weight: 700; }
+p.principle { background: var(--panel); border-left: 0; padding: 0.9rem 1.2rem; font-weight: 700; }
 .eyebrow-part { color: var(--muted); font-size: 17px; margin: 0 0 0.3rem; }
 
 p, ul, ol, dl { margin: 0 0 1.1rem; }
@@ -235,7 +235,7 @@ figcaption ul.capnote li { margin: 0.1rem 0; }
 /* 표지 부제 */
 .subtitle { margin: -0.4rem 0 1.4rem; font-size: 1.15rem; color: var(--muted); font-weight: 600; }
 /* 부록 머리의 한 줄 안내 상자(요점 상자와 구분) */
-.tip { margin: 0 0 1.6rem; padding: 0.6rem 0.9rem; background: var(--panel); border-left: 3px solid var(--accent); border-radius: 4px; color: var(--ink); }
+.tip { margin: 0 0 1.6rem; padding: 0.6rem 0.9rem; background: var(--panel); border-left: 0; border-radius: 4px; color: var(--ink); }
 
 /* 문단 아래 각주(D-123) */
 sup.fnref { font-size: 0.7em; line-height: 0; margin-left: 1px; color: var(--muted, #625D52); }
@@ -244,7 +244,7 @@ ol.fn li { margin: 0.1rem 0; word-break: keep-all; }
 @media (max-width: 600px) { ol.fn { font-size: 0.86em; padding-left: 1.2rem; } }
 
 /* 버전 주석(STYLE 5절): 각주와 구분되는 상자. 장 정비 전 aside.footnote와 같은 모양 */
-aside.version-note { margin: 1rem 0; padding: 0.7rem 0.9rem; border-left: 3px solid #0284c7; background: #F8F8F6; font-size: 0.92em; }
+aside.version-note { margin: 1rem 0; padding: 0.7rem 0.9rem; border-left: 0; background: #F8F8F6; font-size: 0.92em; }
 /* 인용 번호와 참고 문헌(D-131) */
 sup.cite { font-size: 0.7em; line-height: 0; margin-left: 1px; }
 sup.cite a { text-decoration: none; }
