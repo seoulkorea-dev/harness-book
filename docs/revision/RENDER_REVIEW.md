@@ -6,3 +6,7 @@
 - GitHub Actions의 Review rendered figures and B5 proof 실행 결과와 첨부 산출물(report.json, SVG별 PNG, 절별 PDF)을 기준으로 검토한다.
 - PDF 및 PNG 실제 확인 전에는 출판 검수를 완료로 표시하지 않는다.
 - main 또는 정식 출판본을 변경하지 않는다.
+
+## 2026-12-01 실행 환경 오류 수정
+- 실행 46537104558의 로그에서 ubuntu-latest가 Ubuntu 26.04를 사용하며 Playwright 1.56.1이 해당 OS의 Chromium 설치를 지원하지 않아 실패한 것을 확인했다. 원고 및 SVG 오류 여부는 이 실행에서 판정되지 않았다.
+- 렌더링 검수 전용 워크플로의 실행 환경을 ubuntu-24.04로 고정한다. 브라우저 설치 및 실제 검수 성공 여부는 후속 실행으로 판단한다.
