@@ -35,6 +35,21 @@ try {
         }
         texts.push(t);
       }
+      // Header boundary candidates: a text box crossing a compact blue header's lower edge.
+      result.headerCrossingCandidates=[];
+      for(const el of svg.querySelectorAll('rect, path')){
+        if(el.closest('defs')||!el.getScreenCTM())continue;
+        const color=(el.getAttribute('fill')||'').toLowerCase();
+        if(!['#e0f2fe','#0284c7'].includes(color))continue;
+        const q=el.getBBox(),m=inverse.multiply(el.getScreenCTM());
+        const corners=[[q.x,q.y],[q.x+q.width,q.y],[q.x,q.y+q.height],[q.x+q.width,q.y+q.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(m));
+        const x0=Math.min(...corners.map(p=>p.x)),x1=Math.max(...corners.map(p=>p.x)),y0=Math.min(...corners.map(p=>p.y)),y1=Math.max(...corners.map(p=>p.y));
+        if(x1-x0<80||y1-y0<18||y1-y0>65)continue;
+        for(const t of texts){
+          const dx=Math.min(x1,t.x1)-Math.max(x0,t.x0);
+          if(dx>8&&t.y0<y1-1&&t.y1>y1+1&&t.y0>y0)result.headerCrossingCandidates.push({text:t.text,header:[x0,y0,x1,y1]});
+        }
+      }
       return result;
     }));
     const prefix=path.replaceAll('/','-').replace('.html','');
@@ -54,11 +69,13 @@ try {
   report.totalPages=report.pages.reduce((n,p)=>n+p.pdfPages,0);
   report.totalFigures=report.pages.reduce((n,p)=>n+p.figures.length,0);
   report.overlapCandidates=report.pages.reduce((n,p)=>n+p.figures.reduce((m,f)=>m+f.overlapCandidates.length,0),0);
+  report.headerCrossingCandidates=report.pages.reduce((n,p)=>n+p.figures.reduce((m,f)=>m+(f.headerCrossingCandidates||[]).length,0),0);
   await writeFile(out+'/report.json',JSON.stringify(report,null,2));
-  const summary='B5 browser proof: '+report.totalPages+' pages; '+report.totalFigures+' SVGs; '+report.issues.length+' text boundary violations; '+report.overlapCandidates+' text overlap candidates (manual review required).';
+  const summary='B5 browser proof: '+report.totalPages+' pages; '+report.totalFigures+' SVGs; '+report.issues.length+' text boundary violations; '+report.overlapCandidates+' text overlap candidates; '+report.headerCrossingCandidates+' header crossing candidates (manual review required).';
   console.log(summary);
   console.log('::notice title=Review metrics::'+summary);
   for(const issue of report.issues)console.log('::warning title=SVG text outside viewBox::'+issue.path+' '+issue.figure+' '+issue.text.replaceAll('\n',' '));
+  for(const p of report.pages)for(const f of p.figures)for(const c of f.headerCrossingCandidates||[])console.log('::warning title=SVG header crossing candidate::'+p.path+' '+f.id+' '+c.text.replaceAll('\n',' '));
   if(process.env.GITHUB_STEP_SUMMARY){
     await writeFile(process.env.GITHUB_STEP_SUMMARY,'# Browser and B5 proof review\n\n'+summary+'\n\n| Page | PDF pages | SVGs |\n|---|---:|---:|\n'+report.pages.map(p=>'| '+p.path+' | '+p.pdfPages+' | '+p.figures.length+' |').join('\n')+'\n\nArtifacts contain screenshot previews and per-section proof PDFs. Final typesetting and visual/rights review are separate.\n');
   }
