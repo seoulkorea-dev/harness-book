@@ -104,3 +104,6 @@
 - unittest 출력 스트림, 실행 확인 2026-10-24(fact-checker, Python 3.13.16, Linux): examples/expense-app에서 `python3 -m unittest discover tests -q 2>/dev/null | wc -c` → 0, 실패하는 시험(복사본의 acceptance) 실행 시 stdout 0바이트·stderr 2802바이트. docs.python.org는 ENOTFOUND로 열지 못해 공식 문서 확인은 미확인
 - 예제 대조(2026-10-24): 3장 코드 상자 2개는 settings.example.json(python3 허용 두 줄 제외)·reviewer.example.md와 글자까지 일치. python3 check.py(구현 전) 출력은 tests 실행 3건·실패 0건·project_code 시험 0건, acceptance 실행 5건·실패 3건, exit=1. 표 3-2 권한·도구 칸은 허용 중 git status·git diff를 적지 않음(example-facts 대비 누락, 권고)
 - 미확인: PowerShell에서 훅 명령(cd "$CLAUDE_PROJECT_DIR" && … || exit 2)의 동작, /hooks 목록의 matcher 표시, memory 문서의 "no guarantee of strict compliance" 재열람, Python 공식 문서의 TextTestRunner 기본 stream
+
+
+- 2026-12-01 저자 검토 반영: Anthropic 공식 Permission modes 문서(https://code.claude.com/docs/en/permission-modes)의 Which mode a session starts in 및 Tool calls denied in claude -p and Agent SDK runs를 재확인했다. v2.1.283은 오타가 아니며, auto 사용 불가 시 Manual(default)로 시작하는 예외와 v2.1.302 이상 비대화형 실행의 기본 모드를 주석에 명시했다. 3장 JSON은 실행 프로그램이 읽지 않는 설계 예시이므로 required_evidence를 required_verification으로 변경했다. 작업 2와 5는 사람이 통과 값을 직접 변경한다는 실습 템플릿의 기준을 유지했다.
