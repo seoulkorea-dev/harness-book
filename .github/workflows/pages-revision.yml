@@ -69,6 +69,24 @@ jobs:
                   if f'href="#{anchor}"' not in published:
                       raise SystemExit(f'Missing page contents entry: {rel}#{anchor}')
               records.append({'path': str(rel), 'figures': len(figures), 'tables': len(tables)})
+          # Verify practice 7/8 cross-references point to the intended sections.
+          practice = (target / 'appendix/practice.html').read_text(encoding='utf-8')
+          expected_practice = {'ch07': '실행 결과를 검증하는 자동 검사', 'ch08': '상태 관리와 체크포인트', 'ch09': '가드레일을 실행 경계에 배치하기'}
+          for chapter, heading in expected_practice.items():
+              href = f'../chapters/{chapter}.html#revision-practice'
+              if practice.count(f'href="{href}"') != 1:
+                  raise SystemExit(f'Missing or duplicate practice reference: {href}')
+              page = (target / f'chapters/{chapter}.html').read_text(encoding='utf-8')
+              if page.count('id="revision-practice"') != 1:
+                  raise SystemExit(f'Missing or duplicate practice anchor: {chapter}')
+              if not re.search(r'<h2 id="revision-application">' + re.escape(heading) + r'</h2>\s*<span id="revision-practice"></span>', page):
+                  raise SystemExit(f'Wrong practice anchor location: {chapter}')
+          print('Practice 7/8: all three cross-reference anchors verified.')
+          bibliography = (target / 'appendix/references.html').read_text(encoding='utf-8')
+          bib_ids = [int(n) for n in re.findall(r'id="bib-(\d+)"', bibliography)]
+          if len(bib_ids) != 46 or bib_ids != list(range(1, 47)):
+              raise SystemExit('Bibliography IDs do not match the approved sequence 1–46.')
+          print('Bibliography IDs: 1–46 verified in sequence.')
           sha = subprocess.check_output(['git', '-C', 'revised', 'rev-parse', 'HEAD'], text=True).strip()
           for page in target.rglob('*.html'):
               content = page.read_text(encoding='utf-8')
