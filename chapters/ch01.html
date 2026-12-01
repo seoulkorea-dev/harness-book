@@ -148,7 +148,7 @@
 <tr><td>Claude Code 장기 실행 글</td><td>여러 세션에 걸쳐 긴 작업을 이어 가게 하는 주변 체계</td></tr>
 <tr><td>Codex 에이전트 루프 글</td><td>에이전트 루프와 실행 로직을 맡는 모델 바깥의 장치</td></tr>
 </tbody></table></div><figcaption><b>표 1-4. 하네스라는 명칭의 쓰임</b><ul class="capnote"><li>범위는 자료마다 에이전트 루프에서 제품 전체까지 다름</li></ul></figcaption></figure>
-<p>하네스라는 용어는 Anthropic에만 한정되지 않습니다. OpenAI의 <a href="https://openai.com/index/unrolling-the-codex-agent-loop/">Codex 에이전트 루프</a>는 모델 호출과 도구 실행을 연결하는 실행 구조를 설명합니다. Anthropic의 <a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a>는 코드가 정하는 워크플로와 모델이 동적으로 정하는 에이전트 실행을 구분합니다. 기업별 표현의 차이를 고려해 이 책은 특정 제품의 내부 구현과 일반적인 설계 원칙을 구분합니다.</p>
+<p>하네스라는 용어는 Anthropic에만 한정되지 않습니다. OpenAI는 Codex 에이전트 루프를 다룬 기술 문서에서 모델 호출과 도구 실행을 연결하는 실행 구조를 설명합니다<sup class="cite"><a href="../appendix/references.html#bib-14">14</a></sup>. Anthropic은 「Building Effective Agents」에서 코드가 정하는 워크플로와 모델이 동적으로 정하는 에이전트 실행을 구분합니다<sup class="cite"><a href="../appendix/references.html#bib-17">17</a></sup>. 기업별 표현의 차이를 고려해 이 책은 특정 제품의 내부 구현과 일반적인 설계 원칙을 구분합니다.</p>
 <p>이 장의 정의는 Claude Code 용어집처럼 제품이 제공하는 부분 전체를 하네스로 보고, 여기에 팀이 정하는 설정을 더합니다. 팀이 정하는 설정까지 하네스에 포함해야 그 설정을 설계 대상으로 다룰 수 있기 때문입니다. 모델은 용어집과 달리 하네스 바깥에 둡니다. 이 책의 범위에서는 모델 자체의 개발이나 학습이 아니라 모델의 실행을 설계하기 때문입니다. 이 정의로 옮기면 Claude Code는 실행 장치를 제공하고, 모델 Claude는 하네스가 넘긴 입력으로 판단합니다. 장기 실행 글이 강조한 진행 기록과 기능 목록, 검사는 이 정의에서 설정의 기록과 검증에, Codex의 에이전트 루프 글이 강조한 루프 실행은 실행 장치에 해당합니다.</p>
 
 <h2 id="harness">하네스 엔지니어링의 정의와 등장</h2>
