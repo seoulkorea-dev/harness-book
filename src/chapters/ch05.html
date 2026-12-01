@@ -50,10 +50,10 @@
 <tr><td>혼합</td><td>규칙 문서는 작업 전에 컨텍스트에 두고, 파일은 검색 도구로 필요할 때 찾음</td><td>미리 둘 자료와 찾을 자료의 경계를 사람이 정해야 함</td></tr>
 <tr><td>컨텍스트 윈도를 넘는 긴 작업</td><td>압축, 구조화된 노트, 하위 에이전트로 컨텍스트에 남는 정보를 줄임</td><td>덜어 낸 정보 가운데 무엇을 남길지는 요약 지시, 노트 형식, 위임 지시로 사람이 안내해야 함</td></tr>
 </tbody></table></div><figcaption><b>표 5-3. 그림 5-2의 구성 요소</b></figcaption></figure>
-<figure class="fig" id="tbl-5-4"><div class="table-wrap"><table><thead><tr><th>구성 요소</th><th>주요 역할</th><th>기능적 제약</th></tr></thead><tbody>
-<tr><td>압축</td><td>한도에 가까운 대화를 요약하고 요약으로 새 컨텍스트를 이어 감</td><td>지나치게 압축하면 나중에 필요한 세부 맥락을 잃을 수 있음</td></tr>
-<tr><td>구조화된 노트</td><td>에이전트가 컨텍스트 밖에 노트를 남기고 나중에 다시 읽음</td><td>노트에 적지 않은 내용은 다음 컨텍스트로 이어지지 않음</td></tr>
-<tr><td>하위 에이전트</td><td>분리된 컨텍스트에서 탐색하고 요약(컨텍스트 엔지니어링 글 기준 흔히 1,000~2,000 토큰)만 돌려줌<sup class="cite" data-ref="context-engineering"></sup></td><td>주 대화에는 요약만 남아 탐색의 세부 내용은 보이지 않음</td></tr>
+<figure class="fig" id="tbl-5-4"><div class="table-wrap"><table><thead><tr><th style="width:25%;white-space:nowrap">구성 요소</th><th style="width:38%;white-space:nowrap">주요 역할</th><th style="width:37%;white-space:nowrap">기능적 제약</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">압축</td><td>한도에 가까운 대화를 요약하고 요약으로 새 컨텍스트를 이어 감</td><td>지나치게 압축하면 나중에 필요한 세부 맥락을 잃을 수 있음</td></tr>
+<tr><td style="white-space:nowrap">구조화된 노트</td><td>에이전트가 컨텍스트 밖에 노트를 남기고 나중에 다시 읽음</td><td>노트에 적지 않은 내용은 다음 컨텍스트로 이어지지 않음</td></tr>
+<tr><td style="white-space:nowrap">하위 에이전트</td><td>분리된 컨텍스트에서 탐색하고 요약(컨텍스트 엔지니어링 글 기준 흔히 1,000~2,000 토큰)만 돌려줌<sup class="cite" data-ref="context-engineering"></sup></td><td>주 대화에는 요약만 남아 탐색의 세부 내용은 보이지 않음</td></tr>
 </tbody></table></div><figcaption><b>표 5-4. 긴 작업의 컨텍스트 관리 기법</b></figcaption></figure>
 <p>지나치게 압축하면 미묘하지만 중요한 맥락을 잃을 수 있습니다. 구조화된 노트의 예로, Claude Code는 작업 중에 할 일 목록을 만들어 두고 다시 봅니다<sup class="cite" data-ref="context-engineering"></sup>.</p>
 <p>압축 뒤에 무엇이 남는지는 제품마다 다르므로 사용하는 제품의 문서로 확인합니다. Claude Code 문서에 따르면 대화로 준 지시는 압축 뒤 요약에서 누락될 수 있지만, 프로젝트 루트(프로젝트의 맨 위 폴더)의 규칙 문서(CLAUDE.md)는 압축 뒤에 디스크에서 다시 읽혀 들어갑니다. 반면 경로별 규칙과 하위 폴더의 규칙 문서는 압축 직후에는 다시 읽히지 않고, 그 경로나 폴더의 파일을 다시 열 때 읽힙니다<sup class="cite" data-ref="memory"></sup>. 그래서 세션 내내 지켜야 할 지시는 대화로 주기보다 프로젝트 루트의 규칙 문서에 둡니다.</p>
