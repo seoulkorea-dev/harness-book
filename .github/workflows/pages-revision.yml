@@ -41,6 +41,7 @@ jobs:
           test -s site/revision/index.html
           grep -q 'id="revision-application"' site/revision/chapters/ch03.html
           test -s site/revision/assets/style.css
+          test ! -e site/revision/chapters/ch11.html
       - name: Verify complete revision and identify preview build
         shell: bash
         run: |
