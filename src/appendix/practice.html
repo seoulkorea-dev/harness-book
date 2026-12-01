@@ -20,8 +20,8 @@ claude --version</pre>
 <p>실습 2~6에서 Claude Code를 시작할 때는 claude 대신 claude --permission-mode default를 입력합니다. Claude Code v2.1.283 이상의 터미널은 auto 모드, 곧 사람 대신 분류기 모델이 실행 전에 동작을 검토하는 모드로 시작하므로, 이 부록의 확인 화면(실행 전에 승인이나 거절을 묻는 화면)이 나오지 않을 수 있습니다. default는 파일 수정, 셸 명령, 네트워크 접근 대부분을 실행 전에 사람에게 묻는 수동 모드입니다<sup class="cite" data-ref="permission-modes"></sup>. 직전 세션을 다시 여는 claude --continue에도 같은 옵션을 함께 입력합니다. 실습 3에서 .claude/settings.json에 "defaultMode": "default"를 적은 뒤에는 이 설정이 시작 모드를 정하므로, 옵션 없이 시작해도 됩니다<sup class="cite" data-ref="permission-modes"></sup>.</p><p>실습 1에서 Git으로 첫 commit(바뀐 파일을 저장소의 기록으로 남기는 명령)을 남기려면 Git에 이름과 이메일이 설정되어 있어야 합니다. 설정한 적이 없다면 다음 두 명령을 한 번 실행합니다. --global은 현재 사용자의 모든 Git 저장소에 적용한다는 뜻입니다.</p>
 <pre>git config --global user.name "이름"
 git config --global user.email "이메일 주소"</pre>
-<aside class="version-note"><b>버전 주석 (2026년 10월)</b> 요금제와 설치 방법은 2026년 10월 20일에 확인한 공식 문서 기준입니다<sup class="cite" data-ref="plans-pricing"></sup><sup class="cite" data-ref="cc-setup"></sup>. 도입 시점의 문서에서 다시 확인합니다.</aside>
-<p>에이전트의 응답은 실행할 때마다 문장이 다를 수 있습니다. 확인 방법에 적은 기준(거부되었는지, 검사가 통과했는지, 파일이 변경되었는지)이 맞으면 응답 문장이 이 부록과 달라도 정상입니다. 저장소의 examples/expense-app/RUNLOG.md는 실습을 실행해 남긴 비교용 기록이며, 실습하는 사람이 기록할 필요는 없습니다.</p><p>실습 1의 복사, git init, 첫 commit, 단위 테스트, check.py는 2026년 10월 24일 Linux에서 실행해 확인했고, 실습 2~6의 응답과 화면은 확인할 동작을 설명한 예시이며, 실제 대화형 실행으로 모두 검증한 것은 아닙니다.</p>
+<p>요금제와 설치 방법은 공식 문서를 기준으로 합니다<sup class="cite" data-ref="plans-pricing"></sup><sup class="cite" data-ref="cc-setup"></sup>. 도입 시점의 문서에서 다시 확인합니다.</p>
+<p>에이전트의 응답은 실행할 때마다 문장이 다를 수 있습니다. 확인 방법에 적은 기준(거부되었는지, 검사가 통과했는지, 파일이 변경되었는지)이 맞으면 응답 문장이 이 부록과 달라도 정상입니다. 저장소의 examples/expense-app/RUNLOG.md는 실습을 실행해 남긴 비교용 기록이며, 실습하는 사람이 기록할 필요는 없습니다.</p><p>실습 1의 복사, git init, 첫 commit, 단위 테스트, check.py는 Linux에서 실행해 확인했고, 실습 2~6의 응답과 화면은 확인할 동작을 설명한 예시이며, 실제 대화형 실행으로 모두 검증한 것은 아닙니다.</p>
 <h2 id="lab-1">실습 1. 실습 저장소와 기준 상태</h2>
 <p>실습 저장소를 내려받아 실습 폴더를 만들고, 경비 정산 시스템 개편 변경 요청 사항(이하 변경 요청 사항)을 구현하기 전의 기준 상태를 확인합니다. 먼저 <a class="book-ref" href="../chapters/ch03.html#example">Chapter 3의 예제: 변경 요청 사항의 에이전트 명세서 작성</a>의 변경 요청 사항 설명을 읽고 시작합니다.</p>
 <h3 id="lab-1-prep">준비물</h3>
@@ -39,7 +39,7 @@ git commit -m "실습 시작 상태"</pre>
 python check.py
 python app.py</pre>
 <p>첫 줄은 단위 테스트를, 둘째 줄은 단위 테스트와 수용 시험을 함께 실행하는 검사 스크립트를 실행합니다. 셋째 줄은 앱을 실행하며, 앱이 실행되는 동안에는 터미널에 다른 명령을 입력할 수 없습니다. 브라우저에서 http://localhost:8000(내 컴퓨터에서 실행 중인 앱의 주소)을 열어 정산 요청 목록을 확인하고, 터미널에서 Ctrl+C를 눌러 종료합니다. 주소가 열리지 않으면 다른 프로그램이 8000번 포트를 사용하고 있는지 확인합니다.</p>
-<p>다음은 check.py 출력에서 요약 줄만 뽑은 것입니다(2026년 10월 24일 Linux에서 실행, 실패한 시험의 자세한 출력은 생략). tests 요약 줄은 출력 앞쪽에, FAILED와 acceptance 요약 줄은 맨 끝에 나옵니다. FAILED는 acceptance의 실패 3건 때문입니다. tests 줄의 project_code 시험은 이름에 project_code가 든 단위 테스트의 수이고, acceptance 줄의 정한 수는 실행되어야 할 수용 시험의 수입니다.</p>
+<p>다음은 check.py 출력에서 요약 줄만 뽑은 것입니다(Linux에서 실행, 실패한 시험의 자세한 출력은 생략). tests 요약 줄은 출력 앞쪽에, FAILED와 acceptance 요약 줄은 맨 끝에 나옵니다. FAILED는 acceptance의 실패 3건 때문입니다. tests 줄의 project_code 시험은 이름에 project_code가 든 단위 테스트의 수이고, acceptance 줄의 정한 수는 실행되어야 할 수용 시험의 수입니다.</p>
 <pre>tests: 실행 3건, 실패 0건, 건너뜀 0건, project_code 시험 0건
 FAILED (failures=3)
 acceptance: 실행 5건, 실패 3건, 건너뜀 0건(정한 수 5건)</pre>
