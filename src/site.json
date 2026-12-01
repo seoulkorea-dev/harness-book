@@ -1,6 +1,11 @@
 {
-  "book": {"title": "하네스 엔지니어링: 모델을 에이전트로 만드는 설계", "subtitle": "프롬프트, 컨텍스트, 하네스로 에이전트 설계하기"},
-  "figure_banned": ["Claude"],
+  "book": {
+    "title": "하네스 엔지니어링: 모델을 에이전트로 만드는 설계",
+    "subtitle": "프롬프트, 컨텍스트, 하네스로 에이전트 설계하기"
+  },
+  "figure_banned": [
+    "Claude"
+  ],
   "nav": [
     [
       "본문",
@@ -45,7 +50,7 @@
       "path": "chapters/epilogue.html",
       "nav": "마치며",
       "title": "마치며",
-      "desc": "설계할 것은 모델이 아니라, 모델에 보내는 요청과 주는 정보, 그리고 모델이 일하는 환경입니다. 작가가 에이전트와 함께 책 두 권을 만든 과정으로 마무리합니다."
+      "desc": "업무에 필요한 하네스의 설계와 지속적인 개선."
     },
     "terms": {
       "path": "appendix/terms.html",
@@ -127,10 +132,5 @@
       "generated": "references"
     }
   },
-  "redirects": {
-    "chapters/ch11.html": [
-      "chapters/epilogue.html",
-      "마치며"
-    ]
-  }
+  "redirects": {}
 }
