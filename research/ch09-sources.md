@@ -161,3 +161,6 @@ OpenAI Codex 문서(developers.openai.com, learn.chatgpt.com)는 이 환경에�
 
 ### R8 실행 확인 기록
 - cd examples/expense-app && python3 check.py: 실행 5건, 실패 3건(CR 구현 전 정상 상태). reference/settings.example.json의 allow/ask/deny를 표 9-4와 대조해 일치. data/projects.csv에 PRJ-2604가 없음을 확인(표 9-6 요청 문장이 유효).
+
+## 2026-12-01 재확인
+- https://code.claude.com/docs/en/permission-modes 원문 확인: bypassPermissions에서도 deny 및 명시적인 ask 규칙, 중요 경로 삭제 등 일부 안전 확인과 차단이 남는다. 9장 본문에 범위와 확인일 반영. Opus 4.6 프롬프트 지침은 2026-10-20 당시 조사 기록으로 명시하며 이번에 해당 모델 문서 전체를 다시 확인한 것은 아니다.
