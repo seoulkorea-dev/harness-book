@@ -1,5 +1,0 @@
-.claude/settings.local.json
-.claude/last_check_failed.txt
-logs/
-__pycache__/
-*.pyc
