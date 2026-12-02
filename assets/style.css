@@ -135,8 +135,10 @@ thead th { background: var(--panel); }
   table.fit-3 :is(th, td):nth-child(3),
   table.fit-4 :is(th, td):nth-child(4) { white-space: nowrap; width: 1%; }
 }
-/* 표 6-1: 첫 번째 열의 구분 값은 웹 및 인쇄에서 한 줄로 유지 */
-#tbl-6-1 table.fit-1 :is(th, td):first-child { white-space: nowrap; width: 1%; }
+/* 모든 본문 표: 구분 값은 웹 및 인쇄에서 한 줄로 유지 */
+figure[id^="tbl-"] table :is(th, td):first-child { white-space: nowrap; width: 1%; overflow-wrap: normal; word-break: normal; }
+figure[id^="tbl-"] table :is(th, td):not(:first-child) { overflow-wrap: anywhere; }
+.table-detail { font-weight: 500; }
 /* 주소(URL)가 든 표: 긴 주소를 칸 폭에서 줄바꿈 */
 table.wrap-url td { overflow-wrap: anywhere; }
 /* 표 열 폭 비율 (colgroup) */

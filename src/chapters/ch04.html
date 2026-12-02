@@ -11,7 +11,7 @@
 <p>요청에는 목적, 입력, 출력 형식, 완료 기준을 적습니다. 모델은 학습한 일반 지식에 컨텍스트를 더해 결과를 생성합니다. 컨텍스트는 요청 문장과 첨부한 자료처럼 모델에 입력되는 정보 전체입니다. 이번 일의 목적, 판단 자료, 결과의 형식, 받아들일 조건은 사용자가 정합니다. 규칙 문서처럼 에이전트가 미리 읽는 자료에 없는 내용은 요청에 적어야 모델에 전달됩니다.</p>
 <ul><li><b>목적</b>: 결과를 누가 어떤 의사결정이나 후속 업무에 사용하는지 밝히는 항목입니다.</li><li><b>입력</b>: 판단에 필요한 자료와 그 범위입니다. 자료는 요청에 첨부하고, 모델이 도구로 파일을 읽을 수 있는 환경이면 자료가 있는 위치를 적습니다.</li><li><b>출력 형식</b>: 결과의 항목, 표 구성, 분량입니다.</li><li><b>완료 기준</b>: 결과를 받아들여도 되는지, 곧 일이 끝났는지를 판정하는 조건입니다.</li></ul>
 <p>네 요소 중 하나가 빠지면 그 요소가 맡는 기준이 없어 결과와 기대 사이에 어긋남이 생길 수 있습니다. 예를 들어 입력이 비면 결과가 실제 자료가 아닌 일반 지식과 추측에 근거할 수 있습니다(표 4-1).</p>
-<figure class="fig" id="tbl-4-1"><div class="table-wrap"><table><thead><tr><th style="width:20%;white-space:nowrap">항목</th><th style="width:37%;white-space:nowrap">정의</th><th style="width:43%;white-space:nowrap">비었을 때 생기는 실패</th></tr></thead><tbody>
+<figure class="fig" id="tbl-4-1"><div class="table-wrap"><table class="fit-1"><thead><tr><th style="width:20%;white-space:nowrap">항목</th><th style="width:37%;white-space:nowrap">정의</th><th style="width:43%;white-space:nowrap">누락 시 문제</th></tr></thead><tbody>
 <tr><td style="white-space:nowrap">목적</td><td>결과를 누가 어떤 결정이나 일에 사용하는지</td><td>결과의 깊이와 관점이 사용 목적과 어긋남</td></tr>
 <tr><td style="white-space:nowrap">입력</td><td>판단에 필요한 자료와 그 범위</td><td>실제 자료가 아닌 일반 지식과 추측에 근거한 결과</td></tr>
 <tr><td style="white-space:nowrap">출력 형식</td><td>항목, 표 구성, 분량</td><td>요청할 때마다 형식이 달라 비교와 재사용이 어려움</td></tr>
@@ -36,7 +36,7 @@
 <li><b>행동 동사</b>: 제안을 원하는지 실행을 원하는지 동사로 구분합니다. 도구를 사용할 수 있는 작업에서 "변경 사항을 제안해 줄 수 있어?"라고 물으면, 수정을 원했더라도 모델이 제안만 할 때가 있다고 같은 문서는 설명합니다<sup class="cite" data-ref="prompting-best-practices"></sup>. 실행을 원하면 "수정해 줘"처럼 실행을 뜻하는 동사로 요청합니다.</li>
 </ul>
 <p>여섯 방법을 적용하면 날짜 범위, 열 이름, 글자 수처럼 모델이 추측하던 부분이 요청에 드러납니다. 표 4-2는 적용 전과 뒤의 업무 요청을 나란히 놓은 것입니다.</p>
-<figure class="fig" id="tbl-4-2"><div class="table-wrap"><table><thead><tr><th>구분</th><th>덜 명확한 요청</th><th>더 명확한 요청</th></tr></thead><tbody>
+<figure class="fig" id="tbl-4-2"><div class="table-wrap"><table class="fit-1"><thead><tr><th>구분</th><th>덜 명확한 요청</th><th>더 명확한 요청</th></tr></thead><tbody>
 <tr><td>구체적 지시</td><td>일정 정리해 줘.</td><td>이번 달 주요 일정을 날짜순 표로 정리해 줘. 열은 일정 이름, 날짜, 담당자로 해 줘.</td></tr>
 <tr><td>이유 제공</td><td>문장을 짧게 작성해 줘.</td><td>임원 보고 화면에 그대로 띄울 문장이라 한 문장을 40자 이내로 작성해 줘.</td></tr>
 <tr><td>예시 제공</td><td>위험 목록을 작성해 줘.</td><td>&lt;예시&gt; 태그 안의 세 건과 같은 형식으로 위험 목록을 작성해 줘.</td></tr>
@@ -45,8 +45,8 @@
 <tr><td>행동 동사</td><td>이 계획서의 일정 절을 개선할 방법을 제안해 줄 수 있어?</td><td>이 계획서의 일정 절을 수정해 줘.</td></tr>
 </tbody></table></div><figcaption><b>표 4-2. 여섯 방법의 업무 요청 적용 예</b><ul class="capnote"><li>방법을 적용한 요청은 모델이 추측할 부분이 줄어듦</li></ul></figcaption></figure>
 <p>여섯 방법은 요청 문장의 표현만 변경하므로 한계가 있습니다. 해야 할 일을 명시하는 방법은 응답 형식처럼 결과에 나타나는 모습을 정하는 데 사용합니다. 에이전트가 파일을 직접 변경할 수 있는 작업에서 원본 자료 수정 같은 동작은 요청 문장의 금지만으로 확실히 막을 수 없습니다. 요청 문장은 에이전트가 읽고 따르도록 요청하는 지시이기 때문입니다. 이런 동작은 에이전트의 판단과 관계없이 제품이 적용하는 권한 규칙(Permission Rule)으로 제한합니다. 권한 규칙은 도구 사용을 허용, 확인 요청, 금지로 나누어 정한 규칙입니다. 행동 동사로 실행을 요청해도 실제로 실행되는지는 연결된 도구, 권한 규칙, 권한 모드(Permission Mode), 승인 절차에 따라 결정됩니다(<a class="book-ref" href="ch02.html#permissions">Chapter 2의 에이전트에게 허용하는 실행 범위를 정하는 권한</a>). 권한 모드는 도구 호출을 승인하는 방식을 정하는 설정입니다. 표 4-3은 방법마다 그 방법만으로 해결되지 않는 한계를 모은 것입니다.</p>
-<figure class="fig" id="tbl-4-3"><div class="table-wrap"><table><thead><tr><th>표현 방법</th><th>기능적 제약</th></tr></thead><tbody>
-<tr><td>구체적 지시</td><td>요청에 없는 요소를 채우지 못함</td></tr>
+<figure class="fig" id="tbl-4-3"><div class="table-wrap"><table class="fit-1"><thead><tr><th>표현 방법</th><th>기능적 제약</th></tr></thead><tbody>
+<tr><td>구체적 지시</td><td>요청에 없는 요소는 모델의 추측에 의존할 수 있음</td></tr>
 <tr><td>이유 제공</td><td>결과 전체의 쓰임(목적)을 대신하지 못함</td></tr>
 <tr><td>예시 제공</td><td>비슷한 예시만 담으면 의도하지 않은 공통점까지 결과에 옮겨짐</td></tr>
 <tr><td>구획 구분</td><td>자료의 내용이 맞는지는 확인하지 않음</td></tr>
@@ -96,7 +96,7 @@
 <p>요청문의 지시는 실패 가능성을 줄일 수 있지만, 모델이 지시를 반드시 따른다는 보장은 없습니다. 실제로 지켜졌는지는 뒤의 확인 방법 절에서 대조합니다. 운영 위원회가 변경 요청 사항을 조건부로 수용하고, 프로젝트 코드는 인사 시스템이 하루 한 번 갱신하는 자료(data/projects.csv)를 사용하기로 결정했다고 가정합니다(<a class="book-ref" href="ch08.html#decisions">Chapter 8의 결정 기록의 형식</a>에 있는 D-012). 이 장에서는 모델이 돌려준 결과를 싣지 않습니다.</p>
 <h2 id="check">설정과 결과의 확인 방법</h2>
 <p>요청을 갖춰도 모델이 완료 기준을 지켰는지는 결과를 받아야 알 수 있습니다. 영향 검토는 결정 한 번에 사용하는 결과라서, Chapter 3처럼 검사 스크립트를 만들어 자동으로 판정하지 않습니다. 사용자가 결과를 완료 기준과 하나씩 대조합니다. 영향 검토를 위한 프롬프트 설계 절의 두 번째 요청을 생성형 AI 채팅에 직접 보내고, 받은 결과를 표 4-4의 확인 항목으로 대조해 볼 수 있습니다. 예를 들어 결과의 예상 공수에 수치가 적혀 있으면 그 근거가 &lt;변경 요청 사항&gt;이나 &lt;현재 상황&gt;에 있는지 찾고, 없으면 "확인 필요"가 표기되었는지 봅니다. 기준에 못 미치는 항목이 있으면, 그 항목의 조건이 요청에 없을 때는 더하고, 있을 때는 더 구체적으로 적어 다시 보냅니다.</p><p>같은 요청을 여러 차례 실행하고, 결과가 의도한 조건을 일관되게 충족하는지 확인해야 합니다. Anthropic의 용어집은 프로그램이 모델을 호출하는 방식인 API로 같은 입력을 보내도 호출할 때마다 출력이 다를 수 있다고 설명합니다<sup class="cite" data-ref="platform-glossary"></sup>. 이 설명을 채팅에 적용하면 같은 요청의 결과도 매번 같다고 보기 어렵습니다.</p>
-<figure class="fig" id="tbl-4-4"><div class="table-wrap"><table><thead><tr><th>확인 항목</th><th>확인 방법</th><th>확인 기준</th></tr></thead><tbody>
+<figure class="fig" id="tbl-4-4"><div class="table-wrap"><table class="fit-1"><thead><tr><th>확인 항목</th><th>확인 방법</th><th>확인 기준</th></tr></thead><tbody>
 <tr><td>검토 범위</td><td>영향 범위 칸과 나머지 칸에서 구현 세부 사항을 찾음</td><td>데이터 항목 이름, 코드 수정 방식 같은 구현 세부 사항이 영향 범위 칸에만 있고, 그 칸에서 한 문장을 넘지 않음</td></tr>
 <tr><td>현재 상황 반영</td><td>영향 범위, 예상 공수, 일정 영향 칸의 전제를 &lt;현재 상황&gt;과 대조</td><td>실시간 연동 규격이 없다는 전제가 밝혀져 있고, 실시간 연동을 포함한다면 규격 마련이 작업이나 위험으로 적혀 있음</td></tr>
 <tr><td>출력 형식</td><td>결과 표의 항목 이름과 공수 단위를 요청의 출력 형식과 대조</td><td>표 형태이고 다섯 항목이 모두 있으며 예상 공수가 인일 단위임</td></tr>

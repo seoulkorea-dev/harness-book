@@ -10,10 +10,32 @@ const paths = ['index.html','chapters/prologue.html', ...Array.from({length:10},
 const browser = await chromium.launch({headless:true});
 const page = await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
 const report = {commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),proof:{size:'182 x 257 mm (JIS B5)',margin:'12 mm top, 15 mm sides and bottom',note:'Browser proof only; not a final POD interior.'},pages:[],issues:[]};
+
+// Check the rendered first-column text fragments, not only the CSS declaration.
+// Print viewport approximates the B5 content width: 182 - 15 - 15 mm.
+async function inspectTables(page, mode){
+  return await page.locator('article figure[id^="tbl-"] table').evaluateAll((tables,mode)=>tables.map(table=>{
+    const id=table.closest('figure').id;
+    const wrap=table.closest('.table-wrap')||table.parentElement;
+    const labels=[];
+    for(const row of table.rows){
+      const cell=row.cells[0];
+      if(!cell)continue;
+      const range=document.createRange();range.selectNodeContents(cell);
+      const rects=Array.from(range.getClientRects()).filter(r=>r.width>0.5&&r.height>0.5);
+      const lines=[];
+      for(const r of rects){if(!lines.some(y=>Math.abs(y-r.top)<Math.max(3,r.height*0.35)))lines.push(r.top);}
+      labels.push({text:cell.innerText.trim(),lines:lines.length,nowrap:getComputedStyle(cell).whiteSpace==='nowrap'});
+    }
+    return {id,mode,labels,overflowPx:Math.max(0,table.getBoundingClientRect().width-wrap.clientWidth)};
+  }),mode);
+}
+
 try {
   for(const path of paths){
     await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'networkidle'});
     await page.evaluate(async()=>{await document.fonts.ready;});
+    const webTables=await inspectTables(page,'web');
     const figures=await page.locator('article svg').evaluateAll(nodes=>nodes.map((svg,i)=>{
       const b=svg.viewBox.baseVal, root=svg.getScreenCTM();
       const id=svg.closest('figure')?.id || 'svg-'+(i+1);
@@ -59,22 +81,37 @@ try {
       for(const item of figures[i].overflow)report.issues.push({type:'SVG_TEXT_OUTSIDE_VIEWBOX',path,figure:figures[i].id,text:item.text});
     }
     await page.addStyleTag({content:'@page { size: 182mm 257mm; margin: 12mm 15mm 15mm; }'});
+    await page.setViewportSize({width:Math.floor(152*96/25.4),height:1000});
+    await page.emulateMedia({media:'print'});
+    await page.evaluate(async()=>{await document.fonts.ready;});
+    const b5Tables=await inspectTables(page,'b5-print-width-preview');
+    await page.emulateMedia({media:'screen'});
+    await page.setViewportSize({width:1440,height:1000});
+    for(const table of [...webTables,...b5Tables]){
+      for(const label of table.labels){
+        if(label.lines>1||!label.nowrap)report.issues.push({type:'TABLE_FIRST_COLUMN_WRAP',path,table:table.id,mode:table.mode,text:label.text,lines:label.lines,nowrap:label.nowrap});
+      }
+      if(table.overflowPx>2)report.issues.push({type:'TABLE_HORIZONTAL_OVERFLOW',path,table:table.id,mode:table.mode,text:'overflow '+table.overflowPx.toFixed(1)+'px'});
+    }
     const pdf=out+'/'+prefix+'-B5-proof.pdf';
     await page.pdf({path:pdf,preferCSSPageSize:true,printBackground:true});
     const info=execFileSync('pdfinfo',[pdf],{encoding:'utf8'});
     const count=Number(info.match(/^Pages:\s+(\d+)/m)?.[1]);
     if(!count)throw new Error('PDF page count unavailable: '+path);
-    report.pages.push({path,pdfPages:count,figures});
+    report.pages.push({path,pdfPages:count,figures,tables:[...webTables,...b5Tables]});
   }
+  report.totalTables=report.pages.reduce((n,p)=>n+p.tables.filter(t=>t.mode==='web').length,0);
+  report.tableWrapIssues=report.issues.filter(i=>i.type==='TABLE_FIRST_COLUMN_WRAP').length;
+  report.tableOverflowIssues=report.issues.filter(i=>i.type==='TABLE_HORIZONTAL_OVERFLOW').length;
   report.totalPages=report.pages.reduce((n,p)=>n+p.pdfPages,0);
   report.totalFigures=report.pages.reduce((n,p)=>n+p.figures.length,0);
   report.overlapCandidates=report.pages.reduce((n,p)=>n+p.figures.reduce((m,f)=>m+f.overlapCandidates.length,0),0);
   report.headerCrossingCandidates=report.pages.reduce((n,p)=>n+p.figures.reduce((m,f)=>m+(f.headerCrossingCandidates||[]).length,0),0);
   await writeFile(out+'/report.json',JSON.stringify(report,null,2));
-  const summary='B5 browser proof: '+report.totalPages+' pages; '+report.totalFigures+' SVGs; '+report.issues.length+' text boundary violations; '+report.overlapCandidates+' text overlap candidates; '+report.headerCrossingCandidates+' header crossing candidates (manual review required).';
+  const summary='B5 browser proof: '+report.totalPages+' pages; '+report.totalFigures+' SVGs; '+report.issues.filter(i=>i.type==='SVG_TEXT_OUTSIDE_VIEWBOX').length+' SVG text boundary violations; '+report.totalTables+' tables; '+report.tableWrapIssues+' first-column wrapping issues; '+report.tableOverflowIssues+' table width warnings; '+report.overlapCandidates+' text overlap candidates; '+report.headerCrossingCandidates+' header crossing candidates (manual review required).';
   console.log(summary);
   console.log('::notice title=Review metrics::'+summary);
-  for(const issue of report.issues)console.log('::warning title=SVG text outside viewBox::'+issue.path+' '+issue.figure+' '+issue.text.replaceAll('\n',' '));
+  for(const issue of report.issues)console.log('::warning title='+issue.type+'::'+issue.path+' '+(issue.figure||issue.table)+' '+(issue.mode||'')+' '+issue.text.replaceAll('\n',' '));
   for(const p of report.pages)for(const f of p.figures)for(const c of f.headerCrossingCandidates||[])console.log('::warning title=SVG header crossing candidate::'+p.path+' '+f.id+' '+c.text.replaceAll('\n',' '));
   if(process.env.GITHUB_STEP_SUMMARY){
     await writeFile(process.env.GITHUB_STEP_SUMMARY,'# Browser and B5 proof review\n\n'+summary+'\n\n| Page | PDF pages | SVGs |\n|---|---:|---:|\n'+report.pages.map(p=>'| '+p.path+' | '+p.pdfPages+' | '+p.figures.length+' |').join('\n')+'\n\nArtifacts contain screenshot previews and per-section proof PDFs. Final typesetting and visual/rights review are separate.\n');
