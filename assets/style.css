@@ -318,3 +318,12 @@ a.book-ref, a.book-ref:hover, a.book-ref:visited { color: inherit; text-decorati
 .chapter-divider .chapter-divider-heading { border-top:.35cqw solid #8d9ca8; border-bottom:.35cqw solid #8d9ca8; }
 .chapter-divider .chapter-divider-title { color:#e5e3da; font-weight:700; }
 .chapter-divider .chapter-divider-subtitle { color:#bac4cc; }
+
+/* Chapter title hierarchy: separate title, subtitle and optional detail. */
+h1 .h-subtitle { display:block; font-size:24px; font-weight:500; line-height:1.45; margin-top:.6rem; letter-spacing:-.015em; word-break:keep-all; }
+h1 .h-detail { display:block; font-size:18px; font-weight:400; line-height:1.5; margin-top:.3rem; word-break:keep-all; }
+.sidenav .nav-subtitle { display:block; font-size:.82em; font-weight:400; line-height:1.45; word-break:keep-all; }
+.toc-subtitle { display:block; font-size:.88em; font-weight:400; line-height:1.45; word-break:keep-all; }
+.chapter-divider .chapter-divider-detail { color:#bac4cc; font-family:inherit; font-size:2.65cqw; font-weight:400; line-height:1.5; margin:1.25cqw 0 0; word-break:keep-all; overflow-wrap:break-word; }
+@media (max-width:900px) { h1 .h-subtitle { font-size:20px; } h1 .h-detail { font-size:16px; } }
+@media print { h1 .h-subtitle { font-size:15pt; } h1 .h-detail { font-size:11pt; } }

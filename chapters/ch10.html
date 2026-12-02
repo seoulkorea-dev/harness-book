@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Chapter 10 제품 단위 비교: Codex와 Claude Code의 하네스 | 하네스 엔지니어링: 모델을 에이전트로 만드는 설계</title>
+<title>Chapter 10 제품 단위 비교 Codex와 Claude Code의 하네스 | 하네스 엔지니어링: 모델을 에이전트로 만드는 설계</title>
 <meta name="description" content="제품을 고를 때는 모델 성능뿐 아니라 조직이 운영하려는 하네스를 각 제품이 어떻게 구현하는지도 살펴봅니다.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -27,13 +27,13 @@
 <li><a href="../chapters/ch01.html"><span class="nav-num">Chapter 1</span><span class="nav-title">하네스란 무엇인가</span></a></li>
 <li><a href="../chapters/ch02.html"><span class="nav-num">Chapter 2</span><span class="nav-title">하네스의 구성 요소</span></a></li>
 <li><a href="../chapters/ch03.html"><span class="nav-num">Chapter 3</span><span class="nav-title">하네스로 에이전트 설계하기</span></a></li>
-<li><a href="../chapters/ch04.html"><span class="nav-num">Chapter 4</span><span class="nav-title">프롬프트 엔지니어링: 한 번의 요청 설계와 4가지 핵심 요소</span></a></li>
-<li><a href="../chapters/ch05.html"><span class="nav-num">Chapter 5</span><span class="nav-title">컨텍스트 엔지니어링: 에이전트가 읽는 정보 설계</span></a></li>
-<li><a href="../chapters/ch06.html"><span class="nav-num">Chapter 6</span><span class="nav-title">착수: 맡길 업무 선정과 작업 단위 분할</span></a></li>
-<li><a href="../chapters/ch07.html"><span class="nav-num">Chapter 7</span><span class="nav-title">검증 설계: 완료 보고 대신 직접 검증하기</span></a></li>
-<li><a href="../chapters/ch08.html"><span class="nav-num">Chapter 8</span><span class="nav-title">기록과 인계: 결정, 진행, 규칙의 문서화</span></a></li>
-<li><a href="../chapters/ch09.html"><span class="nav-num">Chapter 9</span><span class="nav-title">위험 관리: 승인, 격리, 비용</span></a></li>
-<li><a href="../chapters/ch10.html" aria-current="page"><span class="nav-num">Chapter 10</span><span class="nav-title">제품 단위 비교: Codex와 Claude Code의 하네스</span></a></li>
+<li><a href="../chapters/ch04.html"><span class="nav-num">Chapter 4</span><span class="nav-title">프롬프트 엔지니어링</span><span class="nav-subtitle">한 번의 요청 설계와 4가지 핵심 요소</span></a></li>
+<li><a href="../chapters/ch05.html"><span class="nav-num">Chapter 5</span><span class="nav-title">컨텍스트 엔지니어링</span><span class="nav-subtitle">에이전트가 읽는 정보 설계</span></a></li>
+<li><a href="../chapters/ch06.html"><span class="nav-num">Chapter 6</span><span class="nav-title">착수</span><span class="nav-subtitle">맡길 업무 선정과 작업 단위 분할</span></a></li>
+<li><a href="../chapters/ch07.html"><span class="nav-num">Chapter 7</span><span class="nav-title">검증 설계</span><span class="nav-subtitle">완료 보고 대신 직접 검증하기</span></a></li>
+<li><a href="../chapters/ch08.html"><span class="nav-num">Chapter 8</span><span class="nav-title">기록과 인계</span><span class="nav-subtitle">결정, 진행, 규칙의 문서화</span></a></li>
+<li><a href="../chapters/ch09.html"><span class="nav-num">Chapter 9</span><span class="nav-title">위험 관리</span><span class="nav-subtitle">승인, 격리, 비용</span></a></li>
+<li><a href="../chapters/ch10.html" aria-current="page"><span class="nav-num">Chapter 10</span><span class="nav-title">제품 단위 비교</span><span class="nav-subtitle">Codex와 Claude Code의 하네스</span></a></li>
 <li><a href="../chapters/epilogue.html">마치며</a></li>
 <li class="group">부록</li>
 <li><a href="../appendix/terms.html">용어 풀이</a></li>
@@ -42,8 +42,8 @@
 </ul></nav>
 <main id="main">
 <article>
-<section class="chapter-divider" aria-label="Chapter 10 간지"><div class="chapter-divider-panel"><div class="chapter-divider-number"><span aria-hidden="true"></span><p>Chapter 10</p><span aria-hidden="true"></span></div><div class="chapter-divider-heading"><p class="chapter-divider-title">제품 단위 비교: Codex와 Claude Code의 하네스</p><p class="chapter-divider-subtitle">제품별 실행 장치와 설정의 차이</p></div></div></section>
-<h1><span class="h-num">Chapter 10</span> <span class="h-title">제품 단위 비교: Codex와 Claude Code의 하네스</span></h1>
+<section class="chapter-divider" aria-label="Chapter 10 간지"><div class="chapter-divider-panel"><div class="chapter-divider-number"><span aria-hidden="true"></span><p>Chapter 10</p><span aria-hidden="true"></span></div><div class="chapter-divider-heading"><p class="chapter-divider-title">제품 단위 비교</p><p class="chapter-divider-subtitle">Codex와 Claude Code의 하네스</p><p class="chapter-divider-detail">제품별 실행 장치와 설정의 차이</p></div></div></section>
+<h1><span class="h-num">Chapter 10</span> <span class="h-title">제품 단위 비교</span> <span class="h-subtitle">Codex와 Claude Code의 하네스</span></h1>
 <p class="claim">제품을 선택할 때는 모델의 성능과 함께 조직의 하네스 운영 방식을 제품에서 어떻게 구현할 수 있는지 확인해야 합니다.</p>
 <p class="lead">이 장에서는 조직이 정한 허용·금지 정책을 Codex와 Claude Code의 설정에 반영할 때 두 제품의 하네스(Harness)가 어떻게 다른지 비교합니다. 같은 정책이라도 제품마다 설정 위치와 형식이 다르며, 제품의 기본 동작과 사용자가 직접 설정해야 하는 항목에도 차이가 있습니다.</p>
 <p class="lead">모델 성능만으로 제품을 선택하면 한 제품에서 금지 규칙으로 제한했던 push(확정한 변경 사항을 원격 저장소에 올리는 동작)가 다른 제품에서는 확인 요청으로 처리될 수 있습니다. 이처럼 조직의 정책이 설정에 제대로 반영되지 않았다는 사실을 운영 과정에서 발견할 수도 있습니다. 따라서 제품을 선택할 때는 조직의 정책이 어떻게 설정되고 적용되는지를 기준으로 비교해야 합니다.</p>
