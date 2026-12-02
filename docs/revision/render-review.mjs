@@ -25,7 +25,7 @@ async function inspectTables(page, mode){
       const rects=Array.from(range.getClientRects()).filter(r=>r.width>0.5&&r.height>0.5);
       const lines=[];
       for(const r of rects){if(!lines.some(y=>Math.abs(y-r.top)<Math.max(3,r.height*0.35)))lines.push(r.top);}
-      labels.push({text:cell.innerText.trim(),lines:lines.length,nowrap:getComputedStyle(cell).whiteSpace==='nowrap'});
+      const style=getComputedStyle(cell); const usable=cell.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight); labels.push({text:cell.innerText.trim(),lines:lines.length,nowrap:style.whiteSpace==='nowrap',overflow:Math.max(0,range.getBoundingClientRect().width-usable)});
     }
     const cells=Array.from(table.tHead?.rows[0]?.cells||[]);const widths=cells.map(c=>c.getBoundingClientRect().width);
     return {id,mode,labels,widths,equalColumnDiffPx:widths.length===3?Math.abs(widths[1]-widths[2]):0,overflowPx:Math.max(0,table.getBoundingClientRect().width-wrap.clientWidth)};
@@ -35,7 +35,7 @@ async function inspectTables(page, mode){
 try {
   for(const path of paths){
     await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'networkidle'});
-    await page.evaluate(async()=>{await document.fonts.ready;});
+    await page.evaluate(async()=>{await document.fonts.ready; window.layoutBookTables?.();});
     const webTables=await inspectTables(page,'web');
     const figures=await page.locator('article svg').evaluateAll(nodes=>nodes.map((svg,i)=>{
       const b=svg.viewBox.baseVal, root=svg.getScreenCTM();
@@ -84,13 +84,13 @@ try {
     await page.addStyleTag({content:'@page { size: 182mm 257mm; margin: 12mm 15mm 15mm; }'});
     await page.setViewportSize({width:Math.floor(152*96/25.4),height:1000});
     await page.emulateMedia({media:'print'});
-    await page.evaluate(async()=>{await document.fonts.ready;});
+    await page.evaluate(async()=>{await document.fonts.ready; window.layoutBookTables?.();});
     const b5Tables=await inspectTables(page,'b5-print-width-preview');
     await page.emulateMedia({media:'screen'});
     await page.setViewportSize({width:1440,height:1000});
     for(const table of [...webTables,...b5Tables]){
       for(const label of table.labels){
-        if(label.lines>1||!label.nowrap)report.issues.push({type:'TABLE_FIRST_COLUMN_WRAP',path,table:table.id,mode:table.mode,text:label.text,lines:label.lines,nowrap:label.nowrap});
+        if(label.lines>1||!label.nowrap||label.overflow>2)report.issues.push({type:'TABLE_FIRST_COLUMN_WRAP',path,table:table.id,mode:table.mode,text:label.text,lines:label.lines,nowrap:label.nowrap});
       }
       if(table.equalColumnDiffPx>2)report.issues.push({type:'TABLE_UNEQUAL_DESCRIPTION_COLUMNS',path,table:table.id,mode:table.mode,text:'width difference '+table.equalColumnDiffPx.toFixed(1)+'px'});
       if(table.overflowPx>2)report.issues.push({type:'TABLE_HORIZONTAL_OVERFLOW',path,table:table.id,mode:table.mode,text:'overflow '+table.overflowPx.toFixed(1)+'px'});
