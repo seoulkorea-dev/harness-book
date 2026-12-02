@@ -36,7 +36,7 @@
 <ul><li><b>완료 기준</b>: 작업이 끝났는지 판정하는 기준입니다. 완료를 판정할 명령과 그 기대 출력으로 적습니다.</li><li><b>중단 규칙</b>: 같은 실패가 몇 번 반복되면 멈출지 정한 규칙입니다.</li><li><b>실행 상한</b>: 루프가 도는 횟수(턴 상한)와 추정 지출 금액(비용 상한)에 두는 한도입니다.</li></ul>
 <p>"테스트 명령이 실패 0건으로 끝나면 완료, 같은 테스트가 정한 횟수만큼 연속 실패하면 멈추고 담당자에게 알림"처럼 적으면, 에이전트는 끝낼 때와 멈출 때를 따로 판단할 수 있습니다.</p>
 <p>종료 조건이 비어 있으면 에이전트는 이미 끝난 작업을 불필요하게 이어 가거나 같은 실패를 되풀이할 수 있습니다.</p>
-<p>다만 세 가지 값 가운데 실행 상한은 모든 실행 방식에 적용할 수 있는 값은 아닙니다. Claude Code에서 턴과 비용의 상한을 정하는 명령 줄 옵션(--max-turns, --max-budget-usd)은 대화 없이 요청 하나를 실행하고 끝내는 -p 실행에서만 사용할 수 있습니다<sup class="cite" data-ref="cli-reference"></sup>. 그래서 사용자가 참여하는 대화형 세션에서는 상한 대신 완료 기준과 중단 규칙으로 종료 조건을 정합니다.</p>
+<p>실행 상한의 적용 범위는 제품의 실행 방식에 따라 달라집니다. Claude Code에서 턴과 비용의 상한을 정하는 명령 줄 옵션(--max-turns, --max-budget-usd)은 대화 없이 요청 하나를 실행하고 끝내는 -p 실행에서만 사용할 수 있습니다<sup class="cite" data-ref="cli-reference"></sup>. 그래서 사용자가 참여하는 대화형 세션에서는 상한 대신 완료 기준과 중단 규칙으로 종료 조건을 정합니다.</p>
 <p>상한을 정할 때는 턴을 세는 범위와 비용 추정치의 오차라는 두 가지를 함께 확인합니다. 턴은 문서마다 세는 범위가 다릅니다. Agent SDK 문서는 도구 호출 왕복 한 번을 한 턴으로 셉니다<sup class="cite" data-ref="agent-loop"></sup>. 반면, Claude Code 용어집은 사용자 메시지 하나에서 응답이 끝날 때까지를 한 턴으로 셉니다<sup class="cite" data-ref="cc-glossary"></sup>. --max-budget-usd의 비용은 Claude Code가 계산한 추정치라 실제 청구와 다를 수 있고, 지출이 상한을 넘을 수도 있습니다.</p>
 <h3 id="approval">승인 지점 정하기</h3>
 <p>승인 지점은 실행 전에 확인이 필요한 동작을 정합니다. 저장소 반영, 외부 발송, 배포처럼 되돌리기 어려운 동작과, commit처럼 결과를 확정하는 동작이 대상입니다.</p>
@@ -183,7 +183,7 @@ docs/CR.md의 수용 기준을 읽고, 요청에 적힌 바뀐 파일의 코드�
     "status": "ok",
     "code": "requested_code"
   }
-}</code></pre><p>목적은 모델에 전달할 요청과 연결하고, allowed_tools와 max_steps는 실행 장치의 제어 값으로 사용합니다. required_verification은 업무 완료를 판정할 검증 조건입니다. 이 예에서는 요청한 코드의 조회가 성공했는지 확인합니다. 위 JSON을 예제 프로그램이 직접 읽는 것은 아니며, 같은 정책을 함수의 인자와 판정 코드로 옮겼습니다. 이 모의 예제에는 쓰기 도구와 승인을 요청하는 기능이 없습니다. 쓰기 기능의 제외는 allowed_tools와 dispatch의 허용 목록 검사로 표현합니다. 실제 프로젝트에서는 필요한 승인 절차와 설정 파일의 읽기 및 유효성 검사까지 별도로 구현해야 합니다.</p><figure class="fig" id="tbl-3-6"><div class="table-wrap"><table><thead><tr><th>명세 항목</th><th>예제 구현</th><th>변경 책임</th></tr></thead><tbody><tr><td>도구와 권한</td><td>allowed 및 dispatch</td><td>실행 정책 책임자</td></tr>
+}</code></pre><p>목적은 모델에 전달할 요청과 연결하고, allowed_tools와 max_steps는 실행 장치의 제어 값으로 사용합니다. required_verification은 업무 완료를 판정할 검증 조건입니다. 이 예에서는 요청한 코드의 조회가 성공했는지 확인합니다. 위 JSON을 예제 프로그램이 직접 읽는 것은 아니며, 같은 정책을 함수의 인자와 판정 코드로 옮겼습니다. 이 프로그램은 조회 기능만 구현합니다. 쓰기 도구와 승인 요청 기능은 포함하지 않습니다. 쓰기 기능의 제외는 allowed_tools와 dispatch의 허용 목록 검사로 표현합니다. 실제 프로젝트에서는 필요한 승인 절차와 설정 파일의 읽기 및 유효성 검사까지 별도로 구현해야 합니다.</p><figure class="fig" id="tbl-3-6"><div class="table-wrap"><table><thead><tr><th>명세 항목</th><th>예제 구현</th><th>변경 책임</th></tr></thead><tbody><tr><td>도구와 권한</td><td>allowed 및 dispatch</td><td>실행 정책 책임자</td></tr>
 <tr><td>종료 조건</td><td>max_steps</td><td>업무 설계 책임자</td></tr>
 <tr><td>검증</td><td>expected 및 history의 조회 결과</td><td>수용 기준 책임자</td></tr>
 <tr><td>기록</td><td>history</td><td>운영 및 개발 담당자</td></tr></tbody></table></div><figcaption><b>표 3-6. 명세 항목과 예제 코드의 대응</b></figcaption></figure><p>업무 요구가 변경되면 먼저 명세의 변경을 승인하고 영향을 받는 설정과 검사를 지정합니다. 이전 실행의 통과 기록은 당시 조건의 결과로 남기며 새 기준으로 다시 검사합니다.</p>
