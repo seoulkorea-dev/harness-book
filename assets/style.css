@@ -138,7 +138,12 @@ thead th { background: var(--panel); }
 /* 모든 본문 표: 구분 값은 웹 및 인쇄에서 한 줄로 유지 */
 figure[id^="tbl-"] table :is(th, td):first-child { white-space: nowrap; width: 1%; overflow-wrap: normal; word-break: normal; }
 figure[id^="tbl-"] table :is(th, td):not(:first-child) { overflow-wrap: anywhere; }
-.table-detail { font-weight: 500; }
+/* 3열 표: 첫 열은 항목명에 맞추고 설명 두 열은 동일 폭으로 배치. */
+figure[id^="tbl-"] table:has(thead tr > :nth-child(3):last-child) :is(th, td):not(:first-child) { width: 50%; white-space: normal; }
+figure[id^="tbl-"] table:has(thead tr > :nth-child(3):last-child) :is(th, td):first-child { width: 1%; white-space: nowrap; }
+/* 설명 열의 최소 콘텐츠 폭을 낮춰 자동 표 배치에서 균등 폭 유지. */
+figure[id^="tbl-"] table:has(thead tr > :nth-child(3):last-child) :is(th, td):not(:first-child) { overflow-wrap: anywhere; word-break: normal; }
+
 /* 주소(URL)가 든 표: 긴 주소를 칸 폭에서 줄바꿈 */
 table.wrap-url td { overflow-wrap: anywhere; }
 /* 표 열 폭 비율 (colgroup) */

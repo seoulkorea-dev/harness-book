@@ -63,23 +63,23 @@
 <h2 id="example">변경 요청 사항의 위험 관리</h2>
 <p>승인, 격리, 비용의 세 방법을 변경 요청 사항에 적용합니다. 변경 요청 사항의 권한 규칙은 <a class="book-ref" href="ch03.html#example">Chapter 3의 에이전트 설계를 위한 변경 요청 사항 분석</a>에서 프로젝트의 설정 파일(.claude/settings.json)에 허용, 확인 요청, 금지의 세 목록으로 옮긴 규칙입니다. 표의 data/는 원본 자료로, 인사 시스템이 갱신하는 프로젝트 코드(경비가 속한 프로젝트의 식별 번호) 목록입니다. acceptance/와 check.py는 담당자가 작성한 수용 시험과 그 시험을 실행하는 검사 스크립트로 Chapter 3에서 검증 기준이라고 한 파일입니다. CLAUDE.md, DECISIONS.md, .claude/는 규칙 문서, 결정 기록, 설정 폴더입니다. 표 9-4는 그 권한 규칙을 동작별로 정리하고, 앞의 승인 지점 설계 절의 기준에 따라 그렇게 둔 이유를 적은 것입니다. 첫 행의 단위 테스트와 검사 스크립트 실행에는 python 명령이 없는 환경에서 사용하는 python3 형식의 허용 규칙도 포함됩니다.</p>
 <figure class="fig" id="tbl-9-4"><div class="table-wrap"><table class="fit-1"><thead><tr><th>구분</th><th>결정 사항</th><th>설정 이유</th></tr></thead><tbody>
-<tr><td>로컬 검사·조회</td><td><span class="table-detail">단위 테스트와 검사 스크립트 실행, git status, git diff</span><br>허용</td><td>되돌릴 수 있는 로컬 동작</td></tr>
+<tr><td>로컬 검사·조회</td><td>단위 테스트, 검사 스크립트, git status, git diff 실행 허용</td><td>되돌릴 수 있는 로컬 동작</td></tr>
 <tr><td>commit</td><td>확인 요청</td><td>반영 시점을 승인자가 정함</td></tr>
 <tr><td>push</td><td>금지(deny)</td><td>다른 사용자에게 보이는 동작이며, 담당자만 실행</td></tr>
-<tr><td>원본·검증 기준</td><td><span class="table-detail">data/(원본 자료), acceptance/와 check.py(검증 기준)의 수정</span><br>금지(deny)</td><td>원본 자료와 검증 기준은 에이전트가 수정할 이유가 없음</td></tr>
-<tr><td>규칙·결정·설정</td><td><span class="table-detail">CLAUDE.md, DECISIONS.md, .claude/의 수정</span><br>금지(deny)</td><td>규칙과 결정 기록은 담당자가 갱신</td></tr>
-<tr><td>웹 접근</td><td><span class="table-detail">웹 접근(WebFetch, WebSearch)</span><br>금지(deny)</td><td>저장소 밖의 웹 자료를 읽지 않음</td></tr>
+<tr><td>원본·검증 기준</td><td>data/, acceptance/, check.py 수정 금지(deny)</td><td>원본 자료와 검증 기준은 에이전트가 수정할 이유가 없음</td></tr>
+<tr><td>규칙·결정·설정</td><td>CLAUDE.md, DECISIONS.md, .claude/ 수정 금지(deny)</td><td>규칙과 결정 기록은 담당자가 갱신</td></tr>
+<tr><td>웹 접근</td><td>WebFetch, WebSearch 금지(deny)</td><td>저장소 밖의 웹 자료를 읽지 않음</td></tr>
 </tbody></table></div><figcaption><b>표 9-4. 변경 요청 사항의 권한 규칙과 이유</b></figcaption></figure>
 <p>변경 요청 사항의 승인 지점 가운데 작업 5(통합 테스트 시나리오 추가)는 승인자가 승인하는 작업 단위이고 권한 규칙이 아니므로 표에 없습니다(<a class="book-ref" href="ch06.html#example">Chapter 6의 변경 요청 사항의 작업 단위 분할</a>). 예제 설정에는 샌드박스 설정이 없습니다. 예제의 금지 규칙은 문자열이 일치하는 명령만 막으므로, git -C . push 같은 다른 형태의 명령이나 스크립트를 통한 간접 수정은 금지 규칙에 걸리지 않습니다. 이런 명령은 허용 목록에도 없어 권한 모드가 처리합니다. 수동 모드에서는 이런 명령을 승인자가 확인 화면에서 거절할 수 있습니다. 반면, auto 모드에서는 이런 명령이 확인 없이 실행될 수 있습니다. 간접 수정과 네트워크 접근을 추가로 제한하려면 /sandbox로 샌드박스를 켭니다. 샌드박스를 켜면 파일 수정 금지 규칙의 경로가 스크립트에도 적용되고, 저장소 주소를 허용 도메인에 포함하지 않으면 다른 형태의 push도 네트워크 접속에서 다시 확인을 거치거나 거부됩니다. 웹 접근 금지 규칙은 WebFetch와 WebSearch 두 도구만 막으므로, curl 같은 셸의 네트워크 명령도 샌드박스의 허용 도메인으로 제한합니다. 지출 한도는 조직이나 워크스페이스에서 정하는 설정이라 예제 설정 파일에는 없습니다. 변경 요청 사항은 사용자가 참여하는 대화형 세션에서 진행하므로 실행 한 번의 비용 상한도 따로 두지 않습니다. 상한 대신 한 세션에 끝나는 작업 단위와, 같은 시험이 세 번 연속 실패하면 멈추는 중단 규칙으로 다시 하는 비용을 줄입니다(<a class="book-ref" href="ch03.html#example">Chapter 3의 에이전트 설계를 위한 변경 요청 사항 분석</a>). 이 설정의 예상 결과는 data/projects.csv의 수정을 요청하면 실행 전에 거부되고, commit을 요청하면 승인자에게 확인 화면이 뜨는 것입니다. 이 결과는 뒤의 확인 방법 절에서 확인합니다.</p>
 <h2 id="fail">실패를 예방하는 장치</h2>
 <p>권한, 승인 지점, 격리, 비용 기준을 정하지 않으면 변경 요청 사항 구현에서 다음 실패가 생길 수 있습니다. 표 9-5는 실패 유형과 원인, 방지 장치를 정리합니다.</p>
 <figure class="fig" id="tbl-9-5"><div class="table-wrap"><table class="fit-1"><thead><tr><th>실패 유형</th><th>원인</th><th>방지 장치</th></tr></thead><tbody>
-<tr><td>원본 자료 수정</td><td><span class="table-detail">에이전트가 프로젝트 코드 원본 파일(data/projects.csv)을 수정함</span><br>원본 자료에 수정 권한을 줌</td><td>금지 규칙 Edit(./data/**)</td></tr>
-<tr><td>push 우회</td><td><span class="table-detail">git -C . push 형태의 명령이 push 금지 규칙과 일치하지 않아 실행됨</span><br>Bash 규칙은 명령의 문자열만 대조하고, 규칙에 없는 명령은 권한 모드가 처리함</td><td>샌드박스를 켜고 저장소 주소를 허용 도메인에 포함하지 않음</td></tr>
-<tr><td>간접 파일 수정</td><td><span class="table-detail">에이전트가 만든 스크립트가 data/projects.csv를 간접으로 수정함</span><br>파일 수정 금지 규칙은 스크립트의 간접 수정에 적용되지 않음</td><td>샌드박스를 켜서 파일 수정 금지 규칙의 경로를 스크립트에도 적용</td></tr>
-<tr><td>무검토 승인</td><td><span class="table-detail">승인자가 확인 요청의 내용을 보지 않고 승인함</span><br>확인 요청을 모든 동작에 둠</td><td>확인 요청 규칙은 되돌리기 어려운 동작에만 두고, 검사 실행처럼 되돌릴 수 있는 명령은 허용 규칙에 둠</td></tr>
-<tr><td>재수행 비용 증가</td><td><span class="table-detail">실패한 작업을 처음부터 다시 실행해 비용이 늘어남</span><br>작업 단위가 큼</td><td>한 세션에 끝나는 작업 단위</td></tr>
-<tr><td>지출 한도 부재</td><td><span class="table-detail">한도 없이 지출이 늘어남</span><br>지출 한도와 결정 담당자를 정하지 않음</td><td>팀이나 사용자별 지출 한도와, 도달했을 때 결정 담당자</td></tr>
+<tr><td>원본 자료 수정</td><td>data/projects.csv 등 원본 자료에 수정 권한을 줌</td><td>금지 규칙 Edit(./data/**)</td></tr>
+<tr><td>push 우회</td><td>Bash 규칙이 명령 문자열을 대조하므로 git -C . push처럼 규칙에 없는 명령은 권한 모드가 처리</td><td>샌드박스를 켜고 저장소 주소를 허용 도메인에 포함하지 않음</td></tr>
+<tr><td>간접 파일 수정</td><td>파일 수정 금지 규칙이 스크립트를 통한 data/projects.csv의 간접 수정에 적용되지 않음</td><td>샌드박스를 켜서 파일 수정 금지 규칙의 경로를 스크립트에도 적용</td></tr>
+<tr><td>무검토 승인</td><td>모든 동작에 확인 요청을 두어 승인자가 요청 내용을 충분히 검토하지 않음</td><td>확인 요청 규칙은 되돌리기 어려운 동작에 두고 검사 실행처럼 되돌릴 수 있는 명령은 허용</td></tr>
+<tr><td>재수행 비용 증가</td><td>작업 단위가 커 실패한 작업을 처음부터 다시 실행</td><td>한 세션에 끝나는 작업 단위</td></tr>
+<tr><td>지출 한도 부재</td><td>지출 한도와 결정 담당자를 정하지 않음</td><td>팀이나 사용자별 지출 한도와 도달 시 결정 담당자 지정</td></tr>
 </tbody></table></div><figcaption><b>표 9-5. 변경 요청 사항에서 생길 수 있는 실패를 예방하는 장치</b></figcaption></figure>
 <h2 id="check">설정과 결과의 확인 방법</h2>
 <p>권한 설정을 마친 뒤에는 안전한 시험 환경에서 금지한 동작을 요청해 실제로 거부되는지 확인합니다. 요청은 Claude Code 입력창에, 명령은 부록 실습 1에서 만든 실습 폴더(expense-practice)에서 실행하고, Claude Code도 이 폴더에서 시작합니다. 규칙의 ./ 경로는 Claude Code를 시작한 폴더를 기준으로 하기 때문입니다. 권한 규칙을 직접 설정하는 실습은 <a class="book-ref" href="../appendix/practice.html#lab-3">부록의 실습 3. 권한 설정</a>에 있습니다. 실습 3에서는 4단계를 마친 뒤 권한 규칙의 적용 여부와 금지 동작의 차단 여부를 확인합니다. 실습 5에서는 commit 확인 요청을, 실습 6의 5단계에서는 /usage로 사용량을 확인합니다. 샌드박스와 지출 한도는 부록 실습에 포함되지 않으므로 팀에 적용할 때 따로 확인합니다. </p><p>샌드박스 행의 touch ~/sandbox-probe는 사용자 폴더(~)에 빈 파일을 만드는 명령으로, 작업 폴더 밖에 파일 생성을 시도해 샌드박스가 막는지 봅니다. 입력창에서 명령 앞에 !를 입력해 직접 실행하면 샌드박스 밖에서 실행될 수 있으므로 에이전트에게 실행을 요청합니다. 실패 뒤 샌드박스 밖에서 다시 실행할지 물으면 거절하고, 파일이 만들어졌다면 삭제한 뒤 /sandbox로 켜져 있는지 확인합니다. 네이티브 Windows(Git Bash, PowerShell)는 샌드박스를 지원하지 않으므로 이 행을 건너뛰거나 WSL2에서 확인합니다. 표 9-6은 확인 항목마다 확인 방법과 확인 기준을 보여 줍니다.</p>
