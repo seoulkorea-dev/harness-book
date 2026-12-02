@@ -1,0 +1,27 @@
+name: Package Bookk print source
+on:
+  push:
+    branches: [book-revision-20261128]
+    paths:
+      - '.github/workflows/bookk-source-bundle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bookk-print-source-${{ github.sha }}
+          path: |
+            chapters/
+            appendix/
+            assets/
+            src/
+            index.html
+          retention-days: 7
