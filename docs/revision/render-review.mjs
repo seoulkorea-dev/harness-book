@@ -32,11 +32,62 @@ async function inspectTables(page, mode){
   }),mode);
 }
 
+
+/* Inspect actual text ranges across inline elements in prose paragraphs. */
+async function inspectSentenceStarts(page,mode){
+  return await page.locator('article p').evaluateAll((paragraphs,mode)=>{
+    const issues=[];
+    let inspected=0, boundaries=0;
+    for(const [pi,p] of paragraphs.entries()){
+      if(!p.getClientRects().length||p.closest('figure,pre,table,.chapter-divider')||p.matches('.chapter-divider-title,.chapter-divider-subtitle,.chapter-divider-detail'))continue;
+      const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+      const chars=[];let node;
+      while(node=walker.nextNode()){
+        if(node.parentElement.closest('code,pre,sup,svg,.visually-hidden'))continue;
+        for(let i=0;i<node.length;i++)chars.push({ch:node.data[i],node,i});
+      }
+      const text=chars.map(c=>c.ch).join('');
+      if(!text.trim())continue;
+      inspected++;
+      const range=document.createRange();
+      const rect=i=>{
+        if(i<0||i>=chars.length)return null;
+        const c=chars[i];range.setStart(c.node,c.i);range.setEnd(c.node,c.i+1);
+        const r=range.getBoundingClientRect();
+        return r.width>0&&r.height>0?r:null;
+      };
+      const same=(a,b)=>a&&b&&Math.abs((a.top+a.bottom)/2-(b.top+b.bottom)/2)<Math.max(3,Math.min(a.height,b.height)*0.45);
+      // A sentence-ending period must be followed by whitespace and a Korean sentence start.
+      // This avoids versions, file names, URLs, decimals and most numbered labels.
+      for(const m of text.matchAll(/\.(?=\s+[가-힣])/g)){
+        const dot=m.index;
+        if(!/[가-힣][.]/.test(text.slice(Math.max(0,dot-1),dot+1)))continue;
+        let start=dot+1;while(start<chars.length&&/\s/.test(chars[start].ch))start++;
+        const base=rect(dot),first=rect(start);boundaries++;
+        if(!same(base,first))continue;
+        let fragment='',next=-1;
+        for(let k=start;k<chars.length;k++){
+          if(/\s/.test(chars[k].ch))continue;
+          if(!same(first,rect(k))){next=k;break;}
+          fragment+=chars[k].ch;
+          if(fragment.length>4)break;
+        }
+        if(fragment.length>=1&&fragment.length<=4&&next>=0){
+          const section=p.closest('section[id]')?.id||(()=>{let n=p.previousElementSibling;while(n&&!/^H[23]$/.test(n.tagName))n=n.previousElementSibling;return n?.id||'';})();
+          issues.push({mode,paragraph:pi+1,section,fragment,count:fragment.length,context:text.slice(Math.max(0,dot-50),Math.min(text.length,start+65)),text:fragment+' | '+text.slice(Math.max(0,dot-28),Math.min(text.length,start+55))});
+        }
+      }
+    }
+    return {mode,inspected,boundaries,issues};
+  },mode);
+}
+
 try {
   for(const path of paths){
     await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'networkidle'});
     await page.evaluate(async()=>{await document.fonts.ready; window.layoutBookTables?.();});
     const webTables=await inspectTables(page,'web');
+    const webProse=await inspectSentenceStarts(page,'web');
     const figures=await page.locator('article svg').evaluateAll(nodes=>nodes.map((svg,i)=>{
       const b=svg.viewBox.baseVal, root=svg.getScreenCTM();
       const id=svg.closest('figure')?.id || 'svg-'+(i+1);
@@ -86,6 +137,7 @@ try {
     await page.emulateMedia({media:'print'});
     await page.evaluate(async()=>{await document.fonts.ready; window.layoutBookTables?.();});
     const b5Tables=await inspectTables(page,'b5-print-width-preview');
+    const b5Prose=await inspectSentenceStarts(page,'b5-print-width-preview');
     await page.emulateMedia({media:'screen'});
     await page.setViewportSize({width:1440,height:1000});
     for(const table of [...webTables,...b5Tables]){
@@ -100,8 +152,11 @@ try {
     const info=execFileSync('pdfinfo',[pdf],{encoding:'utf8'});
     const count=Number(info.match(/^Pages:\s+(\d+)/m)?.[1]);
     if(!count)throw new Error('PDF page count unavailable: '+path);
-    report.pages.push({path,pdfPages:count,figures,tables:[...webTables,...b5Tables]});
+    report.pages.push({path,pdfPages:count,figures,tables:[...webTables,...b5Tables],prose:[webProse,b5Prose]});
+    for(const result of [webProse,b5Prose])for(const issue of result.issues)report.issues.push({type:'SENTENCE_START_ORPHAN',path,...issue});
+    console.log('PROSE_SCAN '+path+' '+JSON.stringify([webProse,b5Prose].map(x=>({mode:x.mode,paragraphs:x.inspected,boundaries:x.boundaries,issues:x.issues.length}))));
   }
+  report.sentenceStartIssues=report.issues.filter(i=>i.type==='SENTENCE_START_ORPHAN').length;
   report.totalTables=report.pages.reduce((n,p)=>n+p.tables.filter(t=>t.mode==='web').length,0);
   report.tableEqualWidthIssues=report.issues.filter(i=>i.type==='TABLE_UNEQUAL_DESCRIPTION_COLUMNS').length;
   report.tableWrapIssues=report.issues.filter(i=>i.type==='TABLE_FIRST_COLUMN_WRAP').length;
@@ -111,10 +166,10 @@ try {
   report.overlapCandidates=report.pages.reduce((n,p)=>n+p.figures.reduce((m,f)=>m+f.overlapCandidates.length,0),0);
   report.headerCrossingCandidates=report.pages.reduce((n,p)=>n+p.figures.reduce((m,f)=>m+(f.headerCrossingCandidates||[]).length,0),0);
   await writeFile(out+'/report.json',JSON.stringify(report,null,2));
-  const summary='B5 browser proof: '+report.totalPages+' pages; '+report.totalFigures+' SVGs; '+report.issues.filter(i=>i.type==='SVG_TEXT_OUTSIDE_VIEWBOX').length+' SVG text boundary violations; '+report.totalTables+' tables; '+report.tableWrapIssues+' first-column wrapping issues; '+report.tableOverflowIssues+' table width warnings; '+report.tableEqualWidthIssues+' unequal description column warnings; '+report.overlapCandidates+' text overlap candidates; '+report.headerCrossingCandidates+' header crossing candidates (manual review required).';
+  const summary='B5 browser proof: '+report.totalPages+' pages; '+report.totalFigures+' SVGs; '+report.issues.filter(i=>i.type==='SVG_TEXT_OUTSIDE_VIEWBOX').length+' SVG text boundary violations; '+report.totalTables+' tables; '+report.tableWrapIssues+' first-column wrapping issues; '+report.tableOverflowIssues+' table width warnings; '+report.tableEqualWidthIssues+' unequal description column warnings; '+report.sentenceStartIssues+' sentence start orphan candidates; '+report.overlapCandidates+' text overlap candidates; '+report.headerCrossingCandidates+' header crossing candidates (manual review required).';
   console.log(summary);
   console.log('::notice title=Review metrics::'+summary);
-  for(const issue of report.issues)console.log('::warning title='+issue.type+'::'+issue.path+' '+(issue.figure||issue.table)+' '+(issue.mode||'')+' '+issue.text.replaceAll('\n',' '));
+  for(const issue of report.issues)console.log('::warning title='+issue.type+'::'+issue.path+' '+(issue.figure||issue.table||('paragraph '+issue.paragraph))+' '+(issue.mode||'')+' '+issue.text.replaceAll('\n',' '));
   for(const p of report.pages)for(const f of p.figures)for(const c of f.headerCrossingCandidates||[])console.log('::warning title=SVG header crossing candidate::'+p.path+' '+f.id+' '+c.text.replaceAll('\n',' '));
   if(process.env.GITHUB_STEP_SUMMARY){
     await writeFile(process.env.GITHUB_STEP_SUMMARY,'# Browser and B5 proof review\n\n'+summary+'\n\n| Page | PDF pages | SVGs |\n|---|---:|---:|\n'+report.pages.map(p=>'| '+p.path+' | '+p.pdfPages+' | '+p.figures.length+' |').join('\n')+'\n\nArtifacts contain screenshot previews and per-section proof PDFs. Final typesetting and visual/rights review are separate.\n');
