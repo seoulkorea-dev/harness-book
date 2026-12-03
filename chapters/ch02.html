@@ -94,77 +94,62 @@
 <p>대화형 세션에서는 확인 요청 규칙에 일치한 호출을 실행하기 전에 하네스가 승인자에게 확인을 요청합니다<sup class="cite"><a href="../appendix/references.html#bib-13">13</a></sup>. Claude Agent SDK처럼 프로그램이 에이전트 루프를 실행하는 경우에는 사람 대신 승인 처리 코드가 판단합니다. 승인 처리 코드는 확인이 필요한 호출을 받아 허용할지 거부할지를 돌려주도록 팀이 작성하는 함수입니다. 기본 권한 모드에서는 허용 규칙에 없는 확인 대상 호출이 이 코드로 넘어갑니다<sup class="cite"><a href="../appendix/references.html#bib-9">9</a></sup>.</p>
 <p>승인 처리 코드가 거부하면 그 호출은 실행되지 않고, 모델은 거부 메시지를 도구 결과로 받습니다. 승인 처리 코드가 없으면 확인이 필요한 호출은 거부됩니다<sup class="cite"><a href="../appendix/references.html#bib-9">9</a></sup>. 권한은 실행 직전에 작동합니다.</p>
 <p>그림 2-1은 도구 호출 한 번이 가용성과 권한 확인을 거치는 흐름입니다. 위쪽은 컨텍스트 구성 단계에서 정하는 가용성이고, 아래쪽은 도구 호출이 권한 확인을 거쳐 실행되거나 거부되는 과정입니다. 실행 결과와 거부 결과는 대화 이력에 추가되고, 그림 1-2처럼 1 컨텍스트 구성을 거쳐 다음 판단의 입력으로 사용됩니다. 그림 2-1은 이 과정을 줄여 2 판단과 응답으로 돌아가는 화살표로 나타냅니다.</p>
-<figure class="fig diagram" id="fig-2-1"><div class="svg-wrap" role="img" aria-label="컨텍스트 구성에서 작업에 필요한 기본 도구, MCP 서버, 하위 에이전트 도구를 선별한다. 모델의 도구 호출 요청마다 권한 규칙과 권한 모드를 평가한다. 금지 또는 거부는 실행 없이 기록하고 허용된 요청만 실행한다. 확인 요청은 승인자 또는 프로그램이 판단한다. 실행과 거부 결과는 이력에 남아 다음 판단의 컨텍스트에 반영된다."><svg xmlns="http://www.w3.org/2000/svg" class="revision-diagram" viewBox="0 0 960 604" role="img" aria-label="도구 가용성과 실행 권한의 흐름" style="background:white">
-  <defs>
-    <marker id="fig-2-1-b" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#0284c7" />
-    </marker>
-    <marker id="fig-2-1-g" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#8a8272" />
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="960" height="604" fill="#FFFFFF" />
-  <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6" />
-  <text x="40" y="54" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#2B2A26">도구 가용성과 실행 권한은 구분하여 관리합니다</text>
-  <text x="40" y="86" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52">작업 전 도구 구성과 호출할 때마다 하는 권한 평가</text>
-
-  
-  <rect x="40" y="128" width="880" height="108" rx="10" fill="#e0f2fe" stroke="#bae0f5" stroke-width="1.6" />
-  <text x="52" y="155" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7">① 컨텍스트 구성 · 가용성</text>
-  
-  <rect x="58" y="166" width="270" height="54" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="193" y="200" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">기본 도구</text>
-  
-  <rect x="343" y="166" width="270" height="54" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="478" y="200" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">MCP 서버</text>
-  
-  <rect x="628" y="166" width="270" height="54" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="763" y="200" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">하위 에이전트</text>
-
-  
-  <rect x="330" y="278" width="300" height="60" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
-  <text x="480" y="303" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#0284c7" text-anchor="middle">② 판단과 응답</text>
-  <text x="480" y="327" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">모델의 도구 호출 요청</text>
-  
-  <path d="M480 236 L480 278" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-2-1-b)" />
-
-  
-  <rect x="338" y="380" width="284" height="76" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="480" y="401" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">③ 권한 확인</text>
-  <text x="480" y="425" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">금지·확인 요청·허용 규칙</text>
-  <text x="480" y="449" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">일치 없으면 권한 모드</text>
-
-  <path d="M480 338 L480 380" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-2-1-b)" />
-
-  <rect x="34" y="380" width="194" height="76" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="131" y="413" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">승인 처리</text>
-  <text x="131" y="437" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">사람 또는 코드</text>
-
-  <path d="M338 396 L228 396" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-2-1-b)" />
-  <path d="M228 444 L338 444" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-2-1-b)" />
-  <text x="283" y="387" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">확인 요청</text>
-  <text x="283" y="435" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">판정 반환</text>
-
-  
-  <rect x="92" y="502" width="350" height="66" rx="8" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5" />
-  <text x="267" y="530" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">거부 결과 기록</text>
-  <text x="267" y="554" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">실행 없이 이력에 추가</text>
-
-  <rect x="518" y="502" width="350" height="66" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
-  <text x="693" y="530" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#0284c7" text-anchor="middle">④ 도구 실행</text>
-  <text x="693" y="554" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">실행 결과를 이력에 추가</text>
-
-  <path d="M360 456 L360 468 L267 468 L267 502" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-2-1-b)" />
-  <text x="315" y="490" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">거부</text>
-
-  <path d="M600 456 L600 468 L693 468 L693 502" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-2-1-b)" />
-  <text x="648" y="490" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">허용</text>
-
-  
-  <path d="M92 535 L20 535 L20 308 L330 308" fill="none" stroke="#8a8272" stroke-width="2.0" stroke-dasharray="6 5" marker-end="url(#fig-2-1-g)" />
-  <path d="M868 535 L940 535 L940 308 L630 308" fill="none" stroke="#8a8272" stroke-width="2.0" stroke-dasharray="6 5" marker-end="url(#fig-2-1-g)" />
-
-  <text x="20" y="591" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52">* 실행·거부 결과 모두 다음 판단의 컨텍스트에 반영</text>
+<figure class="fig diagram" id="fig-2-1"><div class="svg-wrap" role="img" aria-label="컨텍스트 구성에서 작업에 필요한 기본 도구, MCP 서버, 하위 에이전트 도구를 선별한다. 모델의 도구 호출 요청마다 권한 규칙과 권한 모드를 평가한다. 금지 또는 거부는 실행 없이 기록하고 허용된 요청만 실행한다. 확인 요청은 승인자 또는 프로그램이 판단한다. 실행과 거부 결과는 이력에 남아 다음 판단의 컨텍스트에 반영된다."><svg xmlns="http://www.w3.org/2000/svg" class="revision-diagram" viewBox="0 0 960 654" role="img" aria-label="도구 가용성과 실행 권한의 흐름" style="background:white">
+<defs>
+<marker id="f21rev-b" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0284c7"/></marker>
+<marker id="f21rev-g" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8a8272"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="654" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
+<text x="40" y="54" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#2B2A26">도구 가용성과 실행 권한은 구분하여 관리합니다</text>
+<text x="40" y="86" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52">작업 전 도구 구성과 호출할 때마다 하는 권한 평가</text>
+<rect x="20" y="126" width="920" height="116" rx="14" fill="white" stroke="#0284c7" stroke-width="1.6"/>
+<path d="M20 170 V140 Q20 126 34 126 H926 Q940 126 940 140 V170 Z" fill="#0284c7"/>
+<text x="480.0" y="155" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">① 컨텍스트 구성 · 가용성</text>
+<rect x="36" y="182" width="284" height="46" rx="8" fill="#e0f2fe" stroke="#bae0f5" stroke-width="1.6"/>
+<text x="178" y="212" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">기본 도구</text>
+<rect x="338" y="182" width="284" height="46" rx="8" fill="#e0f2fe" stroke="#bae0f5" stroke-width="1.6"/>
+<text x="480" y="212" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">MCP 서버</text>
+<rect x="640" y="182" width="284" height="46" rx="8" fill="#e0f2fe" stroke="#bae0f5" stroke-width="1.6"/>
+<text x="782" y="212" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">하위 에이전트</text>
+<rect x="64" y="280" width="216" height="104" rx="14" fill="white" stroke="#0284c7" stroke-width="1.6"/>
+<path d="M64 324 V294 Q64 280 78 280 H266 Q280 280 280 294 V324 Z" fill="#0284c7"/>
+<text x="172.0" y="309" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">② 판단과 응답</text>
+<text x="172" y="345" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">모델의 판단</text>
+<text x="172" y="369" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">도구 호출 요청</text>
+<rect x="352" y="280" width="288" height="104" rx="14" fill="white" stroke="#0284c7" stroke-width="1.6"/>
+<path d="M352 324 V294 Q352 280 366 280 H626 Q640 280 640 294 V324 Z" fill="#0284c7"/>
+<text x="496.0" y="309" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">③ 권한 확인</text>
+<text x="496" y="345" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle">금지·확인 요청·허용 규칙</text>
+<text x="496" y="369" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">불일치 시 권한 모드</text>
+<rect x="758" y="280" width="162" height="104" rx="14" fill="white" stroke="#625D52" stroke-width="1.6"/>
+<path d="M758 324 V294 Q758 280 772 280 H906 Q920 280 920 294 V324 Z" fill="#625D52"/>
+<text x="839.0" y="309" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">승인 처리</text>
+<text x="839" y="352" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle">사람 또는 코드</text>
+<path d="M172 242 V280" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f21rev-b)"/>
+<path d="M280 332 H352" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f21rev-b)"/>
+<text x="316" y="321" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">호출</text>
+<path d="M640 300 H758" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f21rev-b)"/>
+<text x="699" y="289" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">확인 요청</text>
+<path d="M758 360 H640" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f21rev-b)"/>
+<text x="699" y="349" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">판정 반환</text>
+<rect x="64" y="444" width="352" height="68" rx="12" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="240" y="472" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">거부 결과 기록</text>
+<text x="240" y="497" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">실행 없이 이력에 추가</text>
+<rect x="544" y="444" width="352" height="68" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+<text x="720" y="472" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#0284c7" text-anchor="middle">④ 도구 실행</text>
+<text x="720" y="497" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">실행 결과를 이력에 추가</text>
+<path d="M400 384 V402 H240 V444" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f21rev-b)"/>
+<text x="316" y="428" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">거부</text>
+<path d="M592 384 V402 H720 V444" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f21rev-b)"/>
+<text x="660" y="428" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">허용</text>
+<rect x="200" y="554" width="560" height="60" rx="10" fill="#F8F8F6" stroke="#EAEAE6" stroke-width="1.6"/>
+<text x="480" y="579" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">결과 이력</text>
+<text x="480" y="603" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">다음 판단의 컨텍스트에 반영</text>
+<path d="M240 512 V554" fill="none" stroke="#8a8272" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#f21rev-g)"/>
+<path d="M720 512 V554" fill="none" stroke="#8a8272" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#f21rev-g)"/>
+<path d="M200 584 H20 V350 H64" fill="none" stroke="#8a8272" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#f21rev-g)"/>
+<text x="20" y="641" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52">* 가용성은 작업 전 구성, 권한은 도구 호출마다 확인</text>
 </svg></div><figcaption><b>그림 2-1. 도구 가용성과 실행 권한의 흐름</b><ul class="capnote"><li>거부도 결과로 이력에 남아 다음 판단에 쓰임</li></ul></figcaption></figure>
 <p>호출이 허용되어 도구가 실행되었다고 해서 작업이 끝난 것은 아닙니다. 그림 2-1의 4번 도구 실행은 실행 결과를 대화 이력에 돌려줄 뿐이고, 모델은 그 결과를 읽고 다음 행동을 정합니다. 작업이 끝났는지 판정하는 일은 검증이 맡습니다.</p>
 <p>권한 규칙에 맞으면 그 규칙대로 처리하고, 맞는 규칙이 없으면 권한 모드가 처리 결과를 정합니다(표 2-3).</p>
