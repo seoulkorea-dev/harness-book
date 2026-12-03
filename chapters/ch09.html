@@ -136,41 +136,110 @@
 <p>비용은 발생한 뒤 회수하기 어려우므로 작업을 시작하기 전에 지출 한도를 정해야 합니다. 그래서 비용 관리도 승인, 격리와 같이 허용할 범위를 정하는 일입니다. 지출에 한도를 정해 두고, 한도에 이르면 승인 지점에서처럼 담당자가 계속 여부를 정합니다. API(프로그램이 모델을 호출하는 방식)로 사용한 만큼 과금하는 요금제에서는 비용이 토큰 사용량에 비례합니다. 반면, 구독 요금제에서는 정해진 사용 한도 안에서 사용합니다<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-21">21</a></sup>. 팀은 작업을 시작하기 전에 작업 단위의 크기, 읽힐 자료의 범위, 지출 한도의 세 가지 기준을 정합니다. Claude Code 문서도 비용을 관리하는 방법으로 토큰 사용량 추적, 팀 지출 한도, 컨텍스트(Context, 모델이 응답을 생성할 때 입력되는 정보 전체) 관리, 모델 선택 등을 안내합니다. 작업 단위의 크기와 읽힐 자료의 범위는 문서의 컨텍스트 관리에, 지출 한도는 문서의 팀 지출 한도에 해당하고, 토큰 사용량 추적은 실행 중의 확인에 사용합니다. 모델 선택은 비용과 함께 결과의 품질에도 영향을 주는 선택이어서, 허용할 범위를 정하는 이 장의 위험 관리에서는 다루지 않습니다.</p>
 <ul><li>작업 단위의 크기: 한 세션에 끝나는 크기로 나누면, 실패한 작업을 처음부터 다시 실행하는 범위가 줄어듭니다(<a class="book-ref" href="ch06.html#split">Chapter 6의 작업 단위 분할</a>). 하위 에이전트(Subagent, 특정 작업을 맡도록 따로 정의한 에이전트)에 일을 나눠 맡기는 것은 작업 단위 분할과 다릅니다. 하위 에이전트에 맡긴 작업을 독립적으로 재실행할 수 있도록 설계하면 재실행 범위를 줄일 수 있습니다. 다만 하위 에이전트의 요청도 사용량에 포함되므로<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-21">21</a></sup> 전체 비용은 별도로 확인해야 합니다.</li><li>읽힐 자료의 범위: 규칙 문서는 세션마다 읽히므로, 짧게 유지하면 세션마다 읽히는 토큰이 줄어듭니다(<a class="book-ref" href="ch05.html#rule-doc">Chapter 5의 규칙 문서의 작성</a>)<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-21">21</a></sup>.</li><li>지출 한도: 팀이나 사용자별 한도를 정하고, 한도에 이르면 담당자가 계속 여부를 정합니다. 한도의 단위와 도달했을 때 결정 담당자은 팀의 결정 기록에 적어 둡니다. Teams와 Enterprise 요금제에서는 사용 크레딧을 켠 뒤 조직, 그룹, 개인 단위로, API 콘솔에서는 워크스페이스 단위로 한도를 정합니다<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-21">21</a></sup>. 실행 한 번의 비용 상한(<a class="book-ref" href="ch01.html#loop">Chapter 1의 에이전트 루프와 종료 조건</a>에서 본 max_budget_usd)은 프로그램으로 실행한 작업 하나가 넘지 않을 추정 금액이고, 지출 한도는 팀이나 사용자가 지출하는 금액 전체에 두는 한도입니다. 그래서 작업 하나의 비용 상한과 팀이나 사용자의 전체 지출 한도는 각각의 목적에 맞게 설정해야 합니다.</li></ul>
 <p>사용량은 제품의 사용량 화면에서 확인합니다. Claude Code는 /usage 첫 화면 위쪽의 Session 항목에서 현재 세션의 토큰 사용량을 보여 줍니다. 이 항목은 API 사용자를 위한 정보이며, 금액은 정가 기준으로 계산한 추정치라 실제 청구액과 다를 수 있습니다. 실제 청구액은 요금 화면에서 확인합니다. API 사용자는 Claude Console의 사용량 화면이, Teams와 Enterprise 요금제는 조직의 지출 보고서가 요금 화면입니다. 구독 요금제 사용자는 같은 화면에서 요금제 사용량을 봅니다<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-21">21</a></sup>. </p><p>비용 관리는 시작 전에 기준을 정하고, 실행 중에 사용량을 확인하고, 지출 한도에 이르면 담당자가 계속 여부를 정하는 세 단계로 이어집니다. 그림 9-2는 이 흐름을 위에서 아래로 보여 주며, 3에서 계속을 정하면 점선을 따라 2 실행 중 확인으로 돌아갑니다.</p>
-<figure class="fig diagram" id="fig-9-2"><div class="svg-wrap" role="img" aria-label="시작 전 작업 단위 크기, 읽힐 자료 범위, 지출 한도를 정한다. 실행 중 사용량을 확인하며 지출 한도에 이르면 담당자가 계속 여부를 결정한다. 계속 시 실행 중 확인으로 돌아가며 중단 시 종료한다. 사용량 금액은 추정치이며 실제 청구액은 요금 화면에서 확인한다."><svg xmlns="http://www.w3.org/2000/svg" class="revision-diagram" viewBox="0 0 960 650" role="img" aria-label="비용 기준과 한도 도달 시 처리 방식을 정합니다" style="background:white">
-<defs><marker id="fig-9-2-b" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0284c7"/></marker><marker id="fig-9-2-g" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8a8272"/></marker></defs>
-<rect x="0" y="0" width="960" height="650" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
-<text x="40" y="54" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="26" font-weight="700" fill="#2B2A26" text-anchor="start">비용 기준과 한도 도달 시 처리 방식을 정합니다</text>
-<text x="40" y="86" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="start">사전 설정 → 실행 중 확인 → 담당자 결정</text>
-<rect x="20" y="128" width="920" height="136" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
-<path d="M20 172 V142 Q20 128 34 128 H926 Q940 128 940 142 V172 Z" fill="#0284c7"/>
-<text x="36" y="157" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">① 시작 전에 정함</text>
-<rect x="36" y="184" width="288" height="66" rx="8" fill="#F8F8F6" stroke="#EAEAE6" stroke-width="1.6"/>
-<text x="180" y="211" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">작업 단위 크기</text>
-<text x="180" y="236" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">재실행 범위 축소</text>
-<rect x="336" y="184" width="288" height="66" rx="8" fill="#F8F8F6" stroke="#EAEAE6" stroke-width="1.6"/>
-<text x="480" y="211" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">읽힐 자료 범위</text>
-<text x="480" y="236" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">규칙 문서는 짧게</text>
-<rect x="636" y="184" width="288" height="66" rx="8" fill="#F8F8F6" stroke="#EAEAE6" stroke-width="1.6"/>
-<text x="780" y="211" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">지출 한도</text>
-<text x="780" y="236" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">한도와 결정 담당자</text>
-<path d="M480 264 V308" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-9-2-b)"/>
-<text x="496" y="294" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="start">기준 적용</text>
-<rect x="250" y="308" width="460" height="76" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
-<text x="480" y="335" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">② 실행 중 확인</text>
-<text x="480" y="360" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">사용량과 비용 추정치 확인</text>
-<path d="M480 384 V430" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-9-2-b)"/>
-<text x="496" y="415" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="start">한도 도달</text>
-<rect x="250" y="430" width="460" height="76" rx="8" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
-<text x="480" y="457" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">③ 담당자가 계속 여부 결정</text>
-<text x="480" y="482" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">계속 또는 중단</text>
-<path d="M710 468 H892 V346 H710" fill="none" stroke="#8a8272" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#fig-9-2-g)"/>
-<text x="800" y="334" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#8a8272" text-anchor="middle">계속</text>
-<path d="M480 506 V552" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-9-2-b)"/>
-<text x="496" y="537" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="start">중단</text>
-<rect x="250" y="552" width="460" height="48" rx="10" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/>
-<text x="480" y="584" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">작업 종료</text>
-<text x="20" y="634" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="start">* 사용량 금액은 추정치 · 실제 청구액은 요금 화면에서 확인</text>
+<figure class="fig diagram" id="fig-9-2"><div class="svg-wrap" role="img" aria-label="시작 전 작업 단위 크기, 읽힐 자료 범위, 지출 한도를 정한다. 실행 중 사용량을 확인하며 지출 한도에 이르면 담당자가 계속 여부를 결정한다. 계속 시 실행 중 확인으로 돌아가며 중단 시 종료한다. 사용량 금액은 추정치이며 실제 청구액은 요금 화면에서 확인한다."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840">
+  <defs>
+    <marker id="fig92-arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="fig92-arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1200" height="840" fill="#FFFFFF"/>
+
+  <!-- Header Zone -->
+  <text x="600" y="46" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="700" fill="#0F172A">작업 전에 세 가지 허용 기준을 정하고, 실행 중 사용량을 추적하며,</text>
+  <text x="600" y="76" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" font-weight="700" fill="#0F172A">지출 한도에 도달하면 담당자가 계속 여부를 승인합니다</text>
+  <text x="600" y="104" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" font-weight="500" fill="#475569">그림 9-2. 비용 관리의 사전 기준 설정, 실행 중 확인 및 한도 도달 시 승인 복귀 흐름</text>
+  <line x1="60" y1="122" x2="1140" y2="122" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Main Boundary: 비용 관리 통제 루프 -->
+  <rect id="grp-cost-control" x="60" y="142" width="1080" height="536" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+  <rect x="82" y="130" width="176" height="24" rx="4" fill="#1D4ED8"/>
+  <text x="170" y="147" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">비용 관리 3단계 흐름</text>
+
+  <!-- Step 1: 작업 시작 전 기준 설정 -->
+  <g id="node-step1">
+    <rect x="190" y="168" width="660" height="134" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+    <rect x="208" y="182" width="28" height="22" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2"/>
+    <text x="222" y="197" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">1</text>
+    <text x="246" y="199" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17.5" font-weight="700" fill="#0F172A">작업 시작 전 기준 설정 (세 가지 허용 범위)</text>
+    <!-- Simple Checklist Icon -->
+    <rect x="814" y="184" width="16" height="18" rx="2" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>
+    <line x1="818" y1="190" x2="826" y2="190" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="818" y1="195" x2="826" y2="195" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="208" y1="212" x2="832" y2="212" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="208" y="236" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="500" fill="#334155">• 작업 단위의 크기: 한 세션에 끝나는 크기로 분할해 재실행 범위 축소</text>
+    <text x="208" y="260" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="500" fill="#334155">• 읽힐 자료의 범위: 규칙 문서를 짧게 유지해 세션당 입력 토큰 절감</text>
+    <text x="208" y="284" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="500" fill="#334155">• 지출 한도 설정: 조직·그룹·개인 또는 워크스페이스 단위 한도와 결정 담당자 기록</text>
+  </g>
+
+  <!-- Step 2: 실행 중 사용량 확인 -->
+  <g id="node-step2">
+    <rect x="190" y="346" width="660" height="114" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+    <rect x="208" y="360" width="28" height="22" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2"/>
+    <text x="222" y="375" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">2</text>
+    <text x="246" y="377" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17.5" font-weight="700" fill="#0F172A">실행 중 사용량 확인</text>
+    <!-- Simple Gauge/Pulse Icon -->
+    <polyline points="810,373 816,373 820,365 824,381 828,373 834,373" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="208" y1="390" x2="832" y2="390" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="208" y="414" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="500" fill="#334155">• /usage 첫 화면 Session 항목: 현재 세션의 토큰 및 정가 기준 추정치 확인</text>
+    <text x="208" y="438" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="500" fill="#334155">• 공식 요금 화면: Claude Console 사용량 화면 또는 조직 지출 보고서에서 실제 청구액 점검</text>
+  </g>
+
+  <!-- Step 3: 지출 한도 도달 시 담당자 계속 여부 결정 (Primary Focus) -->
+  <g id="node-step3">
+    <rect x="190" y="504" width="660" height="92" rx="10" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="3"/>
+    <rect x="208" y="518" width="28" height="22" rx="4" fill="#FFFFFF"/>
+    <text x="222" y="533" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">3</text>
+    <text x="246" y="535" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="17.5" font-weight="700" fill="#FFFFFF">지출 한도 도달 시 담당자 계속 여부 결정</text>
+    <!-- Shield/Gate Icon -->
+    <path d="M 822 520 L 830 523 V 530 C 830 535 826 538 822 540 C 818 538 814 535 814 530 V 523 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="208" y1="548" x2="832" y2="548" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="208" y="574" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="500" fill="#EFF6FF">• 지출 한도에 도달하면 지정된 결정 담당자가 승인 지점처럼 계속 진행 여부를 판단</text>
+  </g>
+
+  <!-- Terminal Node: 종료 (작업 중단) -->
+  <g id="node-stop">
+    <rect x="410" y="626" width="220" height="38" rx="19" fill="#64748B" stroke="#475569" stroke-width="1.5"/>
+    <text x="520" y="650" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">종료 (작업 중단)</text>
+  </g>
+
+  <!-- Edge 1 -> 2 -->
+  <line id="edge-1-2" x1="520" y1="302" x2="520" y2="343" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#fig92-arrow-blue)"/>
+  <rect x="530" y="313" width="76" height="20" rx="4" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="568" y="327" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">기준 적용</text>
+
+  <!-- Edge 2 -> 3 -->
+  <line id="edge-2-3" x1="520" y1="460" x2="520" y2="501" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#fig92-arrow-blue)"/>
+  <rect x="530" y="471" width="76" height="20" rx="4" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="568" y="485" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">한도 도달</text>
+
+  <!-- Edge 3 -> Stop (중단 선택) -->
+  <line id="edge-3-stop" x1="520" y1="596" x2="520" y2="623" stroke="#475569" stroke-width="2.2" marker-end="url(#fig92-arrow-slate)"/>
+  <rect x="530" y="600" width="68" height="20" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <text x="564" y="614" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="700" fill="#475569">중단 선택</text>
+
+  <!-- Dotted Return Loop: 3 -> 2 (계속 선택) -->
+  <path id="edge-3-2-continue" d="M 850 550 L 976 550 L 976 403 L 853 403" fill="none" stroke="#1D4ED8" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#fig92-arrow-blue)"/>
+  <rect x="898" y="454" width="156" height="44" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.3"/>
+  <text x="976" y="473" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">계속 선택 (승인)</text>
+  <text x="976" y="490" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="500" fill="#1E3A8A">2. 실행 중 확인으로 복귀</text>
+
+  <!-- Summary Strip -->
+  <rect id="summary-strip" x="60" y="696" width="1080" height="122" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="86" y="724" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" font-weight="700" fill="#0F172A">핵심 제어 원칙</text>
+
+  <circle cx="94" cy="747" r="3.5" fill="#1D4ED8"/>
+  <text x="106" y="752" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="500" fill="#334155">API 종량제는 토큰 사용량에 비례하고 구독 요금제는 정해진 사용 한도 내에서 동작하므로 요금제에 맞게 기준을 정합니다.</text>
+
+  <circle cx="94" cy="773" r="3.5" fill="#1D4ED8"/>
+  <text x="106" y="778" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="500" fill="#334155">단일 작업의 비용 상한(max_budget_usd)과 팀·사용자의 전체 지출 한도는 목적이 다르므로 각각 분리해 설정합니다.</text>
+
+  <circle cx="94" cy="799" r="3.5" fill="#1D4ED8"/>
+  <text x="106" y="804" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="500" fill="#334155">하위 에이전트(Subagent)의 도구 요청도 전체 사용량에 포함되므로 단독 작업이 아닌 전체 누적 비용을 함께 확인합니다.</text>
 </svg></div><figcaption><b>그림 9-2. 비용 관리 기준</b></figcaption></figure>
 <p>표 9-3은 그림 9-2의 구성 요소를 설명합니다.</p>
 <figure class="fig" id="tbl-9-3"><div class="table-wrap"><table class="fit-1"><thead><tr><th>구성 요소</th><th>주요 역할</th></tr></thead><tbody>
