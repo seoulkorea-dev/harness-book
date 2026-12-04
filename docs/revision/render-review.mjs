@@ -138,8 +138,7 @@ try {
     await page.evaluate(async()=>{await document.fonts.ready; window.layoutBookTables?.();});
     const b5Tables=await inspectTables(page,'b5-print-width-preview');
     const b5Prose=await inspectSentenceStarts(page,'b5-print-width-preview');
-    await page.emulateMedia({media:'screen'});
-    await page.setViewportSize({width:1440,height:1000});
+    // Keep B5 print media and viewport for the actual PDF proof.
     for(const table of [...webTables,...b5Tables]){
       for(const label of table.labels){
         if(label.lines>1||!label.nowrap||label.overflow>2)report.issues.push({type:'TABLE_FIRST_COLUMN_WRAP',path,table:table.id,mode:table.mode,text:label.text,lines:label.lines,nowrap:label.nowrap});

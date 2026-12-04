@@ -60,91 +60,89 @@
 <figure class="fig diagram" id="fig-1-1"><div class="svg-wrap" role="img" aria-label="에이전트 안에 모델과 하네스가 분리된다. 사용자 요청 1, 컨텍스트 입력 2, 모델 응답 3, 도구 실행 4, 실행 결과 반영 5, 사용자 결과 반환 6. 하네스 설정은 역할·도구·권한·기록·검증, 실행 장치는 입력과 결과 관리, 권한 확인 및 도구 실행, 완료 판단과 세션 기록을 맡는다. 외부 환경은 기본 도구 또는 MCP 서버를 통해 접근한다. 팀이 세션 기록을 검토하여 설정을 개선한다."><svg xmlns="http://www.w3.org/2000/svg" class="revision-diagram" viewBox="0 0 960 656" role="img" aria-label="에이전트 안에 모델과 하네스가 분리된다." style="background:white">
   <defs>
     <marker id="fig-1-1-b" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#0284c7" />
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0284c7" id="fig-1-1-design-1" />
     </marker>
     <marker id="fig-1-1-g" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#8a8272" />
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8a8272" id="fig-1-1-design-2" />
     </marker>
   </defs>
-  <rect x="0" y="0" width="960" height="656" fill="#FFFFFF" stroke="none" />
-  <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6" />
-  <text x="40" y="54" font-family="Pretendard, sans-serif" font-size="26" font-weight="700" fill="#2B2A26">모델은 판단하고 하네스는 실행을 지원하고 통제합니다</text>
-  <text x="40" y="86" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" fill="#625D52">에이전트의 구성과 사용자 요청·응답의 경로</text>
+  <rect x="0" y="0" width="960" height="656" fill="#FFFFFF" stroke="none" id="fig-1-1-design-3" />
+  <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6" id="fig-1-1-design-4" />
+  <text x="40" y="54" font-family="Pretendard, sans-serif" font-size="26" font-weight="700" fill="#2B2A26" text-anchor="start" id="fig-1-1-design-5">모델은 판단하고 하네스는 실행을 지원하고 통제합니다</text>
+  <text x="40" y="86" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="start" id="fig-1-1-design-6">에이전트의 구성과 사용자 요청·응답의 경로</text>
   
-  <rect x="218" y="126" width="524" height="448" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="2.2" />
-  <text x="233" y="154" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#0284c7">에이전트</text>
+  <rect x="218" y="126" width="524" height="448" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" id="fig-1-1-design-7" />
+  <text x="233" y="154" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="start" id="fig-1-1-design-8">에이전트</text>
   
-  <rect x="230" y="168" width="500" height="259" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6" />
-  <path d="M230 212 V182 Q230 168 244 168 H716 Q730 168 730 182 V212 Z" fill="#0284c7" />
-  <text x="246" y="197" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">하네스</text>
+  <rect x="230" y="168" width="500" height="259" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6" id="fig-1-1-design-9" />
+  <path d="M230 212 V182 Q230 168 244 168 H716 Q730 168 730 182 V212 Z" fill="#0284c7" id="fig-1-1-design-10" />
+  <text x="246" y="197" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start" id="fig-1-1-design-11">하네스</text>
   
   
-  <rect x="242" y="222" width="476" height="72" rx="10" fill="#e0f2fe" stroke="#bae0f5" stroke-width="1.6" />
-  <text x="254" y="249" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7">설정 · 사용자와 팀</text>
+  <rect x="242" y="222" width="476" height="72" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6" id="fig-1-1-design-12" />
+  <text x="254" y="249" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="start" id="fig-1-1-design-13">설정 · 사용자와 팀</text>
   
   <g font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">
-    <rect x="253" y="252" width="85" height="34" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" /><text x="295.5" y="276">역할</text>
-    <rect x="344" y="252" width="85" height="34" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" /><text x="386.5" y="276">도구</text>
-    <rect x="435" y="252" width="85" height="34" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" /><text x="477.5" y="276">권한</text>
-    <rect x="526" y="252" width="85" height="34" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" /><text x="568.5" y="276">기록</text>
-    <rect x="617" y="252" width="85" height="34" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" /><text x="659.5" y="276">검증</text>
+    <rect x="253" y="252" width="85" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" id="fig-1-1-design-14" /><text x="295.5" y="276" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-1-design-15">역할</text>
+    <rect x="344" y="252" width="85" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" id="fig-1-1-design-16" /><text x="386.5" y="276" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-1-design-17">도구</text>
+    <rect x="435" y="252" width="85" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" id="fig-1-1-design-18" /><text x="477.5" y="276" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-1-design-19">권한</text>
+    <rect x="526" y="252" width="85" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" id="fig-1-1-design-20" /><text x="568.5" y="276" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-1-design-21">기록</text>
+    <rect x="617" y="252" width="85" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" id="fig-1-1-design-22" /><text x="659.5" y="276" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-1-design-23">검증</text>
   </g>
   
   
-  <text x="244" y="319" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#625D52">실행 장치 · 제품 기본 제공</text>
-  <rect x="244" y="333" width="205" height="78" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="346.5" y="355" font-family="Pretendard, sans-serif" font-size="21" font-weight="700" fill="#2B2A26" text-anchor="middle">입력·결과 관리</text>
-  <text x="346.5" y="379" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">컨텍스트·완료 판단</text>
-  <text x="346.5" y="403" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">세션 기록</text>
+  <text x="244" y="319" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#625D52" text-anchor="start" id="fig-1-1-design-24">실행 장치 · 제품 기본 제공</text>
+  <rect x="244" y="333" width="205" height="78" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" id="fig-1-1-design-25" />
+  <text x="346.5" y="355" font-family="Pretendard, sans-serif" font-size="21" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-1-design-26">입력·결과 관리</text>
+  <text x="346.5" y="379" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-1-design-27">컨텍스트·완료 판단</text>
+  <text x="346.5" y="403" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-1-design-28">세션 기록</text>
   
-  <rect x="491" y="333" width="225" height="78" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="603.5" y="367" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">권한 확인·도구 실행</text>
-  <text x="603.5" y="391" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">기본 도구 / MCP 서버</text>
-  
-  
-  <rect x="20" y="317" width="106" height="94" rx="8" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5" />
-  <text x="73" y="359" font-family="Pretendard, sans-serif" font-size="21" font-weight="700" fill="#2B2A26" text-anchor="middle">사용자</text>
-  <text x="73" y="383" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">업무 목표</text>
-  
-  <rect x="824" y="317" width="116" height="94" rx="14" fill="#FFFFFF" stroke="#625D52" stroke-width="1.6" />
-  <path d="M824 361 V331 Q824 317 838 317 H926 Q940 317 940 331 V361 Z" fill="#625D52" />
-  <text x="840" y="346" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">외부</text>
-  <text x="882" y="391" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">실행 환경</text>
+  <rect x="491" y="333" width="225" height="78" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" id="fig-1-1-design-29" />
+  <text x="603.5" y="367" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-1-design-30">권한 확인·도구 실행</text>
+  <text x="603.5" y="391" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-1-design-31">기본 도구 / MCP 서버</text>
   
   
-  <rect x="292" y="478" width="354" height="68" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
-  <text x="469" y="507" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#0284c7" text-anchor="middle">모델</text>
-  <text x="469" y="531" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">다음 행동 선택·응답 생성</text>
+  <rect x="20" y="317" width="106" height="94" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5" id="fig-1-1-design-32" />
+  <text x="73" y="359" font-family="Pretendard, sans-serif" font-size="21" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-1-design-33">사용자</text>
+  <text x="73" y="383" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-1-design-34">업무 목표</text>
+  
+  <rect x="824" y="317" width="116" height="94" rx="14" fill="#FFFFFF" stroke="#625D52" stroke-width="1.6" id="fig-1-1-design-35" />
+  <path d="M824 361 V331 Q824 317 838 317 H926 Q940 317 940 331 V361 Z" fill="#625D52" id="fig-1-1-design-36" />
+  <text x="840" y="346" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start" id="fig-1-1-design-37">외부</text>
+  <text x="882" y="391" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-1-design-38">실행 환경</text>
   
   
-  <path d="M126 339 L244 339" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" />
-  <text x="170" y="329" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">① 요청</text>
+  <rect x="292" y="478" width="354" height="68" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" id="fig-1-1-design-39" /><path d="M292 512 V486 Q292 478 300 478 H638 Q646 478 646 486 V512 Z" fill="#0284C7" id="fig-1-1-design-40"/><text x="469" y="502" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="fig-1-1-design-41">모델</text><text x="469" y="535" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-1-design-42">다음 행동 선택·응답 생성</text>
   
-  <path d="M244 398 L126 398" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" />
-  <text x="170" y="388" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">⑥ 반환</text>
   
-  <path d="M325 411 L325 478" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" />
-  <text x="285" y="452" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">② 입력</text>
+  <path d="M126 339 L244 339" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" id="fig-1-1-design-43" />
+  <text x="170" y="329" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-1-design-44">① 요청</text>
   
-  <path d="M405 478 L405 411" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" />
-  <text x="462" y="452" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">③ 응답</text>
+  <path d="M244 398 L126 398" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" id="fig-1-1-design-45" />
+  <text x="170" y="388" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-1-design-46">⑥ 반환</text>
   
-  <path d="M449 348 L491 348" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" />
-  <path d="M491 395 L449 395" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" />
+  <path d="M325 411 L325 478" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" id="fig-1-1-design-47" />
+  <text x="285" y="452" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-1-design-48">② 입력</text>
   
-  <path d="M716 339 L824 339" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" />
-  <text x="781" y="329" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">④ 실행</text>
+  <path d="M405 478 L405 411" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" id="fig-1-1-design-49" />
+  <text x="462" y="452" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-1-design-50">③ 응답</text>
   
-  <path d="M824 398 L716 398" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" />
-  <text x="781" y="388" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">⑤ 반영</text>
+  <path d="M449 348 L491 348" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" id="fig-1-1-design-51" />
+  <path d="M491 395 L449 395" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" id="fig-1-1-design-52" />
   
-  <text x="480" y="567" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">도구 필요 시 ②~⑤ 반복 · 불필요 시 ④·⑤ 생략</text>
+  <path d="M716 339 L824 339" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" id="fig-1-1-design-53" />
+  <text x="781" y="329" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-1-design-54">④ 실행</text>
   
-  <rect x="290" y="602" width="440" height="42" rx="8" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5" />
-  <text x="510" y="630" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">팀의 설정 개선 · 세션 기록 검토</text>
+  <path d="M824 398 L716 398" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-1-b)" id="fig-1-1-design-55" />
+  <text x="781" y="388" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-1-design-56">⑤ 반영</text>
   
-  <path d="M244 411 L244 623 L290 623" fill="none" stroke="#8a8272" stroke-width="2.0" stroke-dasharray="6 5" marker-end="url(#fig-1-1-g)" />
-  <path d="M290 635 L8 635 L8 258 L242 258" fill="none" stroke="#8a8272" stroke-width="2.0" stroke-dasharray="6 5" marker-end="url(#fig-1-1-g)" />
+  <text x="480" y="567" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-1-design-57">도구 필요 시 ②~⑤ 반복 · 불필요 시 ④·⑤ 생략</text>
+  
+  <rect x="290" y="602" width="440" height="42" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5" id="fig-1-1-design-58" />
+  <text x="510" y="630" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-1-design-59">팀의 설정 개선 · 세션 기록 검토</text>
+  
+  <path d="M244 411 L244 623 L290 623" fill="none" stroke="#8a8272" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#fig-1-1-g)" id="fig-1-1-design-60" />
+  <path d="M290 635 L8 635 L8 258 L242 258" fill="none" stroke="#8a8272" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#fig-1-1-g)" id="fig-1-1-design-61" />
 </svg></div><figcaption><b>그림 1-1. 에이전트의 대표 구현과 외부 실행 환경</b><ul class="capnote"><li>모델이 요청한 실행은 하네스가 제공한 도구를 거쳐 외부 실행 환경에 작용함</li></ul></figcaption></figure>
 
 <h2 id="loop">에이전트 루프와 종료 조건</h2>
@@ -159,71 +157,65 @@
 <figure class="fig diagram" id="fig-1-2"><div class="svg-wrap" role="img" aria-label="컨텍스트 구성, 판단과 응답, 권한 확인, 도구 실행, 최종 응답의 다섯 단계. 도구 호출은 권한 확인을 거쳐 허용 시 실행, 거부 시 거부 결과를 기록한다. 결과를 이력에 반영하고 컨텍스트 구성으로 반복한다. 응답만 있으면 설정된 완료 기준을 확인하고 충족 시 최종 응답, 미달 시 재시도한다. 실행 한도 도달 시 미완료 종료한다."><svg xmlns="http://www.w3.org/2000/svg" class="revision-diagram" viewBox="0 0 960 620" role="img" aria-label="에이전트 루프의 작동 흐름" style="background:white">
   <defs>
     <marker id="fig-1-2-b" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#0284c7" />
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0284c7" id="fig-1-2-design-1" />
     </marker>
     <marker id="fig-1-2-g" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#8a8272" />
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8a8272" id="fig-1-2-design-2" />
     </marker>
   </defs>
-  <rect x="0" y="0" width="960" height="620" fill="#FFFFFF" />
-  <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6" />
-  <text x="40" y="54" font-family="Pretendard, sans-serif" font-size="26" font-weight="700" fill="#2B2A26">하네스는 종료 조건 안에서 판단과 실행을 반복합니다</text>
-  <text x="40" y="86" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52">도구 호출과 응답에 따른 분기 · 결과의 다음 판단 반영</text>
+  <rect x="0" y="0" width="960" height="620" fill="#FFFFFF" id="fig-1-2-design-3" />
+  <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6" id="fig-1-2-design-4" />
+  <text x="40" y="54" font-family="Pretendard, sans-serif" font-size="26" font-weight="700" fill="#2B2A26" text-anchor="start" id="fig-1-2-design-5">하네스는 종료 조건 안에서 판단과 실행을 반복합니다</text>
+  <text x="40" y="86" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" font-weight="400" text-anchor="start" id="fig-1-2-design-6">도구 호출과 응답에 따른 분기 · 결과의 다음 판단 반영</text>
 
-  <rect x="330" y="128" width="300" height="58" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="480" y="152" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">① 컨텍스트 구성</text>
-  <text x="480" y="176" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">요청·규칙·도구·이력</text>
+  <rect x="330" y="128" width="300" height="58" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" id="fig-1-2-design-7" /><path d="M330 156 V136 Q330 128 338 128 H622 Q630 128 630 136 V156 Z" fill="#0284C7" id="fig-1-2-design-8"/><text x="480" y="149" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="fig-1-2-design-9">① 컨텍스트 구성</text><text x="480" y="177" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-2-design-10">요청·규칙·도구·이력</text>
 
-  <rect x="330" y="225" width="300" height="64" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
-  <text x="480" y="252" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#0284c7" text-anchor="middle">② 판단과 응답</text>
-  <text x="480" y="276" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">모델의 응답·도구 요청</text>
+  <rect x="330" y="225" width="300" height="64" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" id="fig-1-2-design-11" />
+  <text x="480" y="252" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-2-design-12">② 판단과 응답</text>
+  <text x="480" y="276" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-2-design-13">모델의 응답·도구 요청</text>
 
-  <path d="M480 186 L480 225" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" />
+  <path d="M480 186 L480 225" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" id="fig-1-2-design-14" />
 
-  <rect x="30" y="340" width="260" height="78" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="160" y="374" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">③ 권한 확인</text>
-  <text x="160" y="398" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">허용·확인 요청·금지</text>
+  <rect x="30" y="340" width="260" height="78" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6" id="fig-1-2-design-15" />
+  <text x="160" y="374" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-2-design-16">③ 권한 확인</text>
+  <text x="160" y="398" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-2-design-17">허용·확인 요청·금지</text>
 
-  <rect x="670" y="340" width="260" height="78" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="800" y="374" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">완료 기준 확인</text>
-  <text x="800" y="398" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">설정된 검사 실행</text>
+  <rect x="670" y="340" width="260" height="78" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6" id="fig-1-2-design-18" />
+  <text x="800" y="374" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-2-design-19">완료 기준 확인</text>
+  <text x="800" y="398" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-2-design-20">설정된 검사 실행</text>
 
-  <path d="M385 289 L385 306 L160 306 L160 340" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" />
-  <text x="236" y="296" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">도구 호출</text>
+  <path d="M385 289 L385 306 L160 306 L160 340" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" id="fig-1-2-design-21" />
+  <text x="236" y="296" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-2-design-22">도구 호출</text>
 
-  <path d="M575 289 L575 306 L800 306 L800 340" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" />
-  <text x="730" y="296" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">응답만</text>
+  <path d="M575 289 L575 306 L800 306 L800 340" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" id="fig-1-2-design-23" />
+  <text x="730" y="296" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-2-design-24">응답만</text>
 
-  <rect x="30" y="465" width="260" height="70" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6" />
-  <text x="160" y="495" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">④ 도구 실행</text>
-  <text x="160" y="519" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">결과를 이력에 추가</text>
+  <rect x="30" y="465" width="260" height="70" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6" id="fig-1-2-design-25" /><path d="M30 499 V473 Q30 465 38 465 H282 Q290 465 290 473 V499 Z" fill="#0284C7" id="fig-1-2-design-26"/><text x="160" y="489" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="fig-1-2-design-27">④ 도구 실행</text><text x="160" y="523" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-2-design-28">결과를 이력에 추가</text>
 
-  <rect x="350" y="465" width="260" height="70" rx="8" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5" />
-  <text x="480" y="495" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">거부 결과 기록</text>
-  <text x="480" y="519" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">실행하지 않고 이력 추가</text>
+  <rect x="350" y="465" width="260" height="70" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5" id="fig-1-2-design-29" />
+  <text x="480" y="495" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-1-2-design-30">거부 결과 기록</text>
+  <text x="480" y="519" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-2-design-31">실행하지 않고 이력 추가</text>
 
-  <rect x="670" y="465" width="260" height="70" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
-  <text x="800" y="495" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#0284c7" text-anchor="middle">⑤ 최종 응답</text>
-  <text x="800" y="519" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle">결과 반환</text>
+  <rect x="670" y="465" width="260" height="70" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6" id="fig-1-2-design-32" /><path d="M670 499 V473 Q670 465 678 465 H922 Q930 465 930 473 V499 Z" fill="#625D52" id="fig-1-2-design-33"/><text x="800" y="489" font-family="Pretendard, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="fig-1-2-design-34">⑤ 최종 응답</text><text x="800" y="523" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-1-2-design-35">결과 반환</text>
 
-  <path d="M160 418 L160 465" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" />
-  <text x="210" y="446" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">허용</text>
+  <path d="M160 418 L160 465" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" id="fig-1-2-design-36" />
+  <text x="210" y="446" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-2-design-37">허용</text>
 
-  <path d="M290 384 L480 384 L480 465" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" />
-  <text x="388" y="374" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">거부</text>
+  <path d="M290 384 L480 384 L480 465" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" id="fig-1-2-design-38" />
+  <text x="388" y="374" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-2-design-39">거부</text>
 
-  <path d="M800 418 L800 465" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" />
-  <text x="848" y="446" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle">충족</text>
+  <path d="M800 418 L800 465" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-1-2-b)" id="fig-1-2-design-40" />
+  <text x="848" y="446" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="middle" id="fig-1-2-design-41">충족</text>
 
   
-  <path d="M670 400 L643 400 L643 555 L14 555 L14 157 L330 157" fill="none" stroke="#8a8272" stroke-width="2.0" stroke-dasharray="6 5" marker-end="url(#fig-1-2-g)" />
-  <text x="636" y="437" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#8a8272" text-anchor="end">미달</text>
+  <path d="M670 400 L643 400 L643 555 L14 555 L14 157 L330 157" fill="none" stroke="#8a8272" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#fig-1-2-g)" id="fig-1-2-design-42" />
+  <text x="636" y="437" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#8a8272" text-anchor="end" id="fig-1-2-design-43">미달</text>
 
-  <path d="M160 535 L160 555" stroke="#8a8272" stroke-width="2.0" stroke-dasharray="6 5" />
-  <path d="M480 535 L480 555" stroke="#8a8272" stroke-width="2.0" stroke-dasharray="6 5" />
+  <path d="M160 535 L160 555" stroke="#8a8272" stroke-width="2.2" stroke-dasharray="7 5" id="fig-1-2-design-44" />
+  <path d="M480 535 L480 555" stroke="#8a8272" stroke-width="2.2" stroke-dasharray="7 5" id="fig-1-2-design-45" />
 
-  <text x="20" y="584" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52">* 재시도 설정의 예 · 기준 미설정 시 바로 응답</text>
-  <text x="20" y="608" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52">* 실행 한도·중단 조건 충족 시 미완료 종료</text>
+  <text x="20" y="584" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" font-weight="400" text-anchor="start" id="fig-1-2-design-46">* 재시도 설정의 예 · 기준 미설정 시 바로 응답</text>
+  <text x="20" y="608" font-family="Pretendard, sans-serif" font-size="20" fill="#625D52" font-weight="400" text-anchor="start" id="fig-1-2-design-47">* 실행 한도·중단 조건 충족 시 미완료 종료</text>
 </svg></div><figcaption><b>그림 1-2. 에이전트 루프의 작동 흐름</b><ul class="capnote"><li>검증 미달 시 재시도하는 구성의 예이며, 실행 한도와 종료 조건은 별도로 적용</li></ul></figcaption></figure>
 <p>권한 확인 단계는 두 가지 설정에 따라 작동합니다. 하나는 앞에서 본 권한 규칙으로, 설정 파일에는 허용(allow), 확인 요청(ask), 금지(deny)로 적습니다. 다른 하나인 권한 모드(Permission Mode)는 도구 호출을 승인하는 방식을 정하는 설정입니다. 권한 규칙에 정해지지 않은 호출은 모드에 따라 승인 요청, 자동 승인, 자동 거부 가운데 하나로 처리됩니다. Claude Code에서 금지 규칙에 맞은 호출은 어느 권한 모드에서도 거부됩니다<sup class="cite" data-ref="permission-modes"></sup>.</p>
 <p>권한 규칙 가운데 확인 요청은 루프 진행 중에 승인자가 판단하는 지점을 만듭니다. 되돌리기 어렵거나 결과를 확정하는 동작에 확인 요청 규칙을 두어 승인자가 판단하도록 한 지점을 승인 지점이라고 합니다. 승인 지점은 이처럼 되돌리기 어렵거나 결과를 확정하는 동작으로 한정합니다. 확인 요청이 지나치게 잦으면 승인자가 확인하는 내용에 주의를 기울이지 않게 되는 승인 피로(Approval Fatigue)가 생길 수 있기 때문입니다<sup class="cite" data-ref="sandboxing"></sup>. 어떤 동작에 승인 지점을 둘지는 ‘<a class="book-ref" href="ch09.html#approval">Chapter 9의 승인 지점 설계</a>’에서 다룹니다.</p>
@@ -351,28 +343,28 @@
 <span id="revision-practice"></span><span id="revision-deep-dive"></span>
 <p>앞 절에서는 설정과 실행 결과를 확인하는 방법을 살펴봤습니다. 여기서는 실제 모델이나 외부 API를 호출하지 않는 독립 교육용 모의 실행 예제로 에이전트 루프를 확인합니다. run은 모의 모델의 행동과 종료 조건을 처리하는 함수이고, PROJECTS는 조회 대상인 고정된 프로젝트 목록입니다.</p>
 <p>에이전트 루프를 설계할 때는 모델의 판단과 하네스의 실행 제어를 분리합니다. 하네스는 실행 이력을 모델에 넘기고, 모델의 요청을 확인한 뒤 허용된 도구를 실행합니다. 그림 1-3은 이러한 반복 구조와 종료 판단의 관계를 보여 줍니다.</p><figure class="fig diagram" id="fig-1-3"><div class="svg-wrap" role="img" aria-label="하네스가 반복 한도를 확인하고 모델에 실행 이력을 제공한다. 모델의 행동에 따라 종료 요청이면 조회 성공 이력을 확인하여 정상 완료 또는 완료 보류, 도구 호출이면 허용 목록과 입력을 검사하여 결과를 기록하고 다시 반복, 그 외는 잘못된 행동으로 종료한다. 한도 소진은 미완료 종료다. 모델은 하네스 밖에 위치한다."><svg xmlns="http://www.w3.org/2000/svg" class="revision-diagram" viewBox="0 0 960 690" role="img" aria-label="모델의 행동 선택과 하네스의 실행 제어. 하네스의 반복 한도 확인, 모델 호출, 행동 분기, 도구 처리와 조회 검증 및 네 종료 상태." style="background:white">
-<defs><marker id="f13book-b" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0284c7"/></marker><marker id="f13book-g" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8a8272"/></marker></defs>
-<rect width="960" height="690" fill="#FFFFFF"/>
-<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
+<defs><marker id="f13book-b" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0284c7" id="fig-1-3-design-1"/></marker><marker id="f13book-g" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8a8272" id="fig-1-3-design-2"/></marker></defs>
+<rect width="960" height="690" fill="#FFFFFF" id="fig-1-3-design-3"/>
+<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6" id="fig-1-3-design-4"/>
 <g font-family="Pretendard, sans-serif" font-size="20" fill="#2B2A26">
-<text x="40" y="54" font-size="26" font-weight="700">모델의 행동 선택과 하네스의 실행 제어를 분리합니다</text><text x="40" y="86" fill="#625D52">반복 한도 · 모델 응답 분기 · 조회 결과 검증</text>
-<rect x="20" y="126" width="644" height="484" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/><path d="M20 170 V140 Q20 126 34 126 H650 Q664 126 664 140 V170 Z" fill="#0284c7"/><text x="36" y="155" font-size="22" font-weight="700" fill="#FFFFFF">하네스 · 실행 제어</text>
+<text x="40" y="54" font-size="26" font-weight="700" font-family="Pretendard, sans-serif" fill="#2B2A26" text-anchor="start" id="fig-1-3-design-5">모델의 행동 선택과 하네스의 실행 제어를 분리합니다</text><text x="40" y="86" fill="#625D52" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="start" id="fig-1-3-design-6">반복 한도 · 모델 응답 분기 · 조회 결과 검증</text>
+<rect x="20" y="126" width="644" height="484" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6" id="fig-1-3-design-7"/><path d="M20 170 V140 Q20 126 34 126 H650 Q664 126 664 140 V170 Z" fill="#0284c7" id="fig-1-3-design-8"/><text x="36" y="155" font-size="22" font-weight="700" fill="#FFFFFF" font-family="Pretendard, sans-serif" text-anchor="start" id="fig-1-3-design-9">하네스 · 실행 제어</text>
 <g text-anchor="middle">
-<rect x="80" y="190" width="190" height="70" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6"/><text x="175" y="219" font-size="22" font-weight="700">반복 한도 확인</text><text x="175" y="245" fill="#625D52">남은 횟수 검사</text>
-<rect x="80" y="320" width="190" height="76" rx="8" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/><text x="175" y="349" font-weight="700">미완료 종료</text><text x="175" y="377" fill="#625D52">step_limit</text>
-<rect x="742" y="175" width="198" height="116" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/><path d="M742 219 V187 Q742 175 754 175 H928 Q940 175 940 187 V219 Z" fill="#0284c7"/><text x="841" y="204" font-size="22" font-weight="700" fill="#FFFFFF">모델</text><text x="841" y="247">실행 이력 확인</text><text x="841" y="274" fill="#625D52">다음 행동 선택</text>
-<rect x="340" y="310" width="296" height="76" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6"/><text x="488" y="341" font-size="22" font-weight="700">모델 응답 분기</text><text x="488" y="368" fill="#625D52">행동 유형 확인</text>
-<rect x="80" y="475" width="230" height="85" rx="8" fill="#FFFFFF" stroke="#EAEAE6" stroke-width="1.6"/><text x="195" y="502" font-size="22" font-weight="700">도구 요청 처리</text><text x="195" y="527" fill="#625D52">허용 목록·입력 검사</text><text x="195" y="551" fill="#625D52">처리 결과 기록</text>
-<rect x="340" y="475" width="296" height="85" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="488" y="503" font-size="22" font-weight="700" fill="#0284c7">조회 검증</text><text x="488" y="530">요청 코드의 성공 이력 확인</text><text x="488" y="553" fill="#625D52">완료 기준 판정</text>
-<rect x="742" y="315" width="198" height="70" rx="8" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/><text x="841" y="342" font-weight="700">잘못된 행동·종료</text><text x="841" y="368" fill="#625D52">invalid_action</text>
-<rect x="742" y="455" width="198" height="70" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/><text x="841" y="482" font-weight="700" fill="#0284c7">정상 완료</text><text x="841" y="509">complete</text>
-<rect x="742" y="550" width="198" height="70" rx="8" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/><text x="841" y="577" font-weight="700">보류·재시도 없음</text><text x="841" y="604" fill="#625D52">unverified</text>
+<rect x="80" y="190" width="190" height="70" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6" id="fig-1-3-design-10"/><text x="175" y="219" font-size="22" font-weight="700" font-family="Pretendard, sans-serif" fill="#2B2A26" text-anchor="middle" id="fig-1-3-design-11">반복 한도 확인</text><text x="175" y="245" fill="#625D52" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="middle" id="fig-1-3-design-12">남은 횟수 검사</text>
+<rect x="80" y="320" width="190" height="76" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5" id="fig-1-3-design-13"/><text x="175" y="349" font-weight="700" font-family="Pretendard, sans-serif" font-size="20" fill="#2B2A26" text-anchor="middle" id="fig-1-3-design-14">미완료 종료</text><text x="175" y="377" fill="#625D52" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="middle" id="fig-1-3-design-15">step_limit</text>
+<rect x="742" y="175" width="198" height="116" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" id="fig-1-3-design-16"/><path d="M742 219 V187 Q742 175 754 175 H928 Q940 175 940 187 V219 Z" fill="#0284c7" id="fig-1-3-design-17"/><text x="841" y="204" font-size="22" font-weight="700" fill="#FFFFFF" font-family="Pretendard, sans-serif" text-anchor="middle" id="fig-1-3-design-18">모델</text><text x="841" y="247" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle" id="fig-1-3-design-19">실행 이력 확인</text><text x="841" y="274" fill="#625D52" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="middle" id="fig-1-3-design-20">다음 행동 선택</text>
+<rect x="340" y="310" width="296" height="76" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6" id="fig-1-3-design-21"/><text x="488" y="341" font-size="22" font-weight="700" font-family="Pretendard, sans-serif" fill="#2B2A26" text-anchor="middle" id="fig-1-3-design-22">모델 응답 분기</text><text x="488" y="368" fill="#625D52" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="middle" id="fig-1-3-design-23">행동 유형 확인</text>
+<rect x="80" y="475" width="230" height="85" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6" id="fig-1-3-design-24"/><path d="M80 506 V483 Q80 475 88 475 H302 Q310 475 310 483 V506 Z" fill="#0284C7" id="fig-1-3-design-25"/><text x="195" y="498" font-size="22" font-weight="700" fill="#FFFFFF" font-family="Pretendard, sans-serif" text-anchor="middle" id="fig-1-3-design-26">도구 요청 처리</text><text x="195" y="527" fill="#625D52" font-weight="400" font-size="20" font-family="Pretendard, sans-serif" text-anchor="middle" id="fig-1-3-design-27">허용 목록·입력 검사</text><text x="195" y="551" fill="#625D52" font-weight="400" font-size="20" font-family="Pretendard, sans-serif" text-anchor="middle" id="fig-1-3-design-28">처리 결과 기록</text>
+<rect x="340" y="475" width="296" height="85" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6" id="fig-1-3-design-29"/><text x="488" y="503" font-size="22" font-weight="700" fill="#2B2A26" font-family="Pretendard, sans-serif" text-anchor="middle" id="fig-1-3-design-30">조회 검증</text><text x="488" y="530" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle" id="fig-1-3-design-31">요청 코드의 성공 이력 확인</text><text x="488" y="553" fill="#625D52" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="middle" id="fig-1-3-design-32">완료 기준 판정</text>
+<rect x="742" y="315" width="198" height="70" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5" id="fig-1-3-design-33"/><text x="841" y="342" font-weight="700" font-family="Pretendard, sans-serif" font-size="20" fill="#2B2A26" text-anchor="middle" id="fig-1-3-design-34">잘못된 행동·종료</text><text x="841" y="368" fill="#625D52" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="middle" id="fig-1-3-design-35">invalid_action</text>
+<rect x="742" y="455" width="198" height="70" rx="8" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6" id="fig-1-3-design-36"/><path d="M742 489 V463 Q742 455 750 455 H932 Q940 455 940 463 V489 Z" fill="#625D52" id="fig-1-3-design-37"/><text x="841" y="479" font-weight="700" fill="#FFFFFF" font-size="22" font-family="Pretendard, sans-serif" text-anchor="middle" id="fig-1-3-design-38">정상 완료</text><text x="841" y="513" fill="#625D52" font-weight="400" font-size="20" font-family="Pretendard, sans-serif" text-anchor="middle" id="fig-1-3-design-39">complete</text>
+<rect x="742" y="550" width="198" height="70" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5" id="fig-1-3-design-40"/><text x="841" y="577" font-weight="700" font-family="Pretendard, sans-serif" font-size="20" fill="#2B2A26" text-anchor="middle" id="fig-1-3-design-41">보류·재시도 없음</text><text x="841" y="604" fill="#625D52" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="middle" id="fig-1-3-design-42">unverified</text>
 </g>
-<g fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f13book-b)"><path d="M270 213 H742"/><path d="M742 265 H488 V310"/><path d="M390 386 V423 H195 V475"/><path d="M530 386 V475"/><path d="M636 497 H742"/></g>
-<g fill="none" stroke="#8a8272" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#f13book-g)"><path d="M175 260 V320"/><path d="M636 347 H742"/><path d="M80 518 H42 V225 H80"/><path d="M636 540 H690 V582 H742"/></g>
-<g font-weight="700" fill="#0284c7"><text x="490" y="202" text-anchor="middle">남음 · 실행 이력 전달</text><text x="606" y="254" text-anchor="middle">행동 반환</text><text x="310" y="412" text-anchor="middle">도구 호출</text><text x="542" y="435">종료 요청</text><text x="702" y="486" text-anchor="middle">충족</text></g>
-<g font-weight="700" fill="#8a8272"><text x="189" y="299">소진</text><text x="702" y="336" text-anchor="middle">그 외</text><text x="55" y="452">다음 반복</text><text x="703" y="532" text-anchor="middle">미충족</text></g>
-<text x="20" y="651" fill="#625D52">* 종료 요청만으로 완료하지 않음 · 요청 코드의 조회 성공 이력 확인</text><text x="20" y="678" fill="#625D52">* 실행 이력에는 도구 처리 결과를 추가하고 종료 상태는 별도로 반환</text>
+<g fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f13book-b)"><path d="M270 213 H742" marker-end="url(#f13book-b)" id="fig-1-3-design-43"/><path d="M742 265 H488 V310" marker-end="url(#f13book-b)" id="fig-1-3-design-44"/><path d="M390 386 V423 H195 V475" marker-end="url(#f13book-b)" id="fig-1-3-design-45"/><path d="M530 386 V475" marker-end="url(#f13book-b)" id="fig-1-3-design-46"/><path d="M636 497 H742" marker-end="url(#f13book-b)" id="fig-1-3-design-47"/></g>
+<g fill="none" stroke="#8a8272" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#f13book-g)"><path d="M175 260 V320" marker-end="url(#f13book-g)" id="fig-1-3-design-48"/><path d="M636 347 H742" marker-end="url(#f13book-g)" id="fig-1-3-design-49"/><path d="M80 518 H42 V225 H80" marker-end="url(#f13book-g)" id="fig-1-3-design-50"/><path d="M636 540 H690 V582 H742" marker-end="url(#f13book-g)" id="fig-1-3-design-51"/></g>
+<g font-weight="700" fill="#0284c7"><text x="490" y="202" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" id="fig-1-3-design-52">남음 · 실행 이력 전달</text><text x="606" y="254" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" id="fig-1-3-design-53">행동 반환</text><text x="310" y="412" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" id="fig-1-3-design-54">도구 호출</text><text x="542" y="435" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="start" id="fig-1-3-design-55">종료 요청</text><text x="702" y="486" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#0284c7" id="fig-1-3-design-56">충족</text></g>
+<g font-weight="700" fill="#8a8272"><text x="189" y="299" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#8a8272" text-anchor="start" id="fig-1-3-design-57">소진</text><text x="702" y="336" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#8a8272" id="fig-1-3-design-58">그 외</text><text x="55" y="452" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#8a8272" text-anchor="start" id="fig-1-3-design-59">다음 반복</text><text x="703" y="532" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="20" font-weight="700" fill="#8a8272" id="fig-1-3-design-60">미충족</text></g>
+<text x="20" y="651" fill="#625D52" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="start" id="fig-1-3-design-61">* 종료 요청만으로 완료하지 않음 · 요청 코드의 조회 성공 이력 확인</text><text x="20" y="678" fill="#625D52" font-family="Pretendard, sans-serif" font-size="20" font-weight="400" text-anchor="start" id="fig-1-3-design-62">* 실행 이력에는 도구 처리 결과를 추가하고 종료 상태는 별도로 반환</text>
 </g></svg></div><figcaption><b>그림 1-3. 모델의 행동 선택과 하네스의 실행 제어</b></figcaption></figure><p>다음 코드는 에이전트 루프의 구현 예입니다. 실행 이력의 전달, 도구 호출의 처리, 완료 기준의 판정, 반복 횟수 제한을 하네스에서 어떻게 제어하는지 보여 줍니다.</p><pre><code>def run(model, expected, allowed, max_steps=4):
     history = []
     for _ in range(max_steps):

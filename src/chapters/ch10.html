@@ -43,65 +43,76 @@
 
 <h2 id="choice">제품 선택 기준</h2>
 <p>제품의 선택 기준은 조직의 정책이 요구하는 것을 제품이 기본 동작으로 갖추는지, 추가 설정해야 하는지입니다. 기본 동작은 별도의 설정 없이 제품에 적용되는 기능이며, 금지 규칙처럼 사용자가 직접 지정해야 하는 항목은 추가 설정에 해당합니다.</p>
-<p>그림 10-1은 하나의 조직 정책이 네 가지 기준으로 나뉘고, 각 기준에 따라 두 제품의 구현 방식이 달라지는 구조를 보여 줍니다. 그림 상단의 '조직의 정책 하나'에서 출발해 가운데 네 가지 기준을 위에서 아래로 읽으면서, 기준마다 왼쪽의 제품 A(Claude Code)와 오른쪽의 제품 B(Codex)를 비교해 보세요. 오른쪽 위 범례에서 볼 수 있듯 흰색 실선 카드는 제품의 기본 동작을, 회색 점선 카드는 사용자가 직접 구성해야 하는 추가 설정을 뜻합니다.</p>
-<figure class="fig diagram" id="fig-10-1"><div class="svg-wrap" role="img" aria-label="조직의 정책 하나를 규칙 문서, 권한, 격리, 설정 파일의 네 기준으로 나누어 제품 A와 제품 B를 비교한다. 실선 흰색은 기본 동작, 점선 회색은 추가 설정이다. 규칙 문서는 각각의 읽기 방식, 권한은 권한 모드와 규칙 또는 승인 정책과 규칙 파일, 격리는 추가 설정되는 셸 샌드박스와 기본 운영 체제 격리, 설정 파일은 각 제품의 적용 범위를 비교한다."><svg xmlns="http://www.w3.org/2000/svg" class="revision-diagram" viewBox="0 0 960 680" role="img" aria-label="두 제품은 정책의 구현 방식과 출발점이 다릅니다" style="background:white">
-<defs><marker id="fig-10-1-b" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0284c7"/></marker><marker id="fig-10-1-g" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8a8272"/></marker></defs>
-<rect x="0" y="0" width="960" height="680" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
-<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
-<text x="40" y="54" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="26" font-weight="700" fill="#2B2A26" text-anchor="start">두 제품은 정책의 구현 방식과 출발점이 다릅니다</text>
-<text x="40" y="86" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="start">네 가지 기준으로 기본 동작과 추가 설정을 비교</text>
-<rect x="20" y="128" width="460" height="50" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
-<text x="250" y="160" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">조직의 정책 하나</text>
-<rect x="520" y="142" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.6"/>
-<text x="550" y="159" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="start">기본 동작</text>
-<rect x="718" y="142" width="20" height="20" rx="4" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/>
-<text x="748" y="159" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="start">추가 설정</text>
-<path d="M250 178 V214" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#fig-10-1-b)"/>
-<rect x="20" y="214" width="920" height="428" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
-<path d="M20 258 V228 Q20 214 34 214 H926 Q940 214 940 228 V258 Z" fill="#0284c7"/>
-<text x="36" y="243" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">기준별 구현 방식</text>
-<rect x="34" y="270" width="350" height="65" rx="8" fill="#e0f2fe" stroke="#bae0f5" stroke-width="1.6"/>
-<text x="209" y="296" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">제품 A</text>
-<text x="209" y="321" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">도구별 권한에서 출발</text>
-<rect x="576" y="270" width="350" height="65" rx="8" fill="#e0f2fe" stroke="#bae0f5" stroke-width="1.6"/>
-<text x="751" y="296" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">제품 B</text>
-<text x="751" y="321" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">운영 체제 격리에서 출발</text>
-<rect x="396" y="345" width="168" height="64" rx="8" fill="#F8F8F6" stroke="#EAEAE6" stroke-width="1.6"/>
-<text x="480" y="384" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">규칙 문서</text>
-<rect x="396" y="419" width="168" height="64" rx="8" fill="#F8F8F6" stroke="#EAEAE6" stroke-width="1.6"/>
-<text x="480" y="458" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">권한</text>
-<rect x="396" y="493" width="168" height="64" rx="8" fill="#F8F8F6" stroke="#EAEAE6" stroke-width="1.6"/>
-<text x="480" y="532" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">격리</text>
-<rect x="396" y="567" width="168" height="64" rx="8" fill="#F8F8F6" stroke="#EAEAE6" stroke-width="1.6"/>
-<text x="480" y="606" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">설정 파일</text>
-<rect x="34" y="345" width="350" height="64" rx="8" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.6"/>
-<text x="209" y="370" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">전용 규칙 문서 우선</text>
-<text x="209" y="394" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">없을 때 공통 문서</text>
-<rect x="576" y="345" width="350" height="64" rx="8" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.6"/>
-<text x="751" y="370" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">공통 규칙 문서</text>
-<text x="751" y="394" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">작업 시작 전 읽음</text>
-<rect x="34" y="419" width="350" height="30" rx="6" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.6"/>
-<text x="209" y="441" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle">권한 모드</text>
-<rect x="34" y="453" width="350" height="30" rx="6" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/>
-<text x="209" y="475" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle">허용·확인·금지 규칙</text>
-<rect x="576" y="419" width="350" height="30" rx="6" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.6"/>
-<text x="751" y="441" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle">승인 정책</text>
-<rect x="576" y="453" width="350" height="30" rx="6" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/>
-<text x="751" y="475" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle">금지 규칙 파일</text>
-<rect x="34" y="493" width="350" height="64" rx="8" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/>
-<text x="209" y="518" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">셸 명령 샌드박스</text>
-<text x="209" y="542" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">기본 꺼짐</text>
-<rect x="576" y="493" width="350" height="64" rx="8" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.6"/>
-<text x="751" y="518" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">운영 체제 수준 격리</text>
-<text x="751" y="542" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">로컬 실행 기본 적용</text>
-<rect x="34" y="567" width="350" height="64" rx="8" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/>
-<text x="209" y="592" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">프로젝트·사용자</text>
-<text x="209" y="616" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">관리형 설정</text>
-<rect x="576" y="567" width="350" height="64" rx="8" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.6" stroke-dasharray="6 5"/>
-<text x="751" y="592" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">사용자·신뢰한 프로젝트</text>
-<text x="751" y="616" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">설정 폴더</text>
-<text x="20" y="666" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="start">* 두 제품 모두 금지할 명령은 각자의 형식으로 지정</text>
-</svg></div><figcaption><b>그림 10-1. 기준별 두 제품의 구현</b></figcaption></figure>
+<p>그림 10-1은 하나의 조직 정책이 네 가지 기준으로 나뉘고, 각 기준에 따라 두 제품의 구현 방식이 달라지는 구조를 보여 줍니다. 그림 상단의 '조직의 정책 하나'에서 출발해 왼쪽의 네 가지 기준을 위에서 아래로 읽으면서, Claude Code와 Codex의 구현 방식을 비교해 보세요. 그림 아래 범례와 같이 실선 카드는 제품의 기본 동작을, 굵은 점선 카드는 사용자가 직접 구성하는 추가 설정을 뜻합니다.</p>
+<figure class="fig diagram" id="fig-10-1"><div class="svg-wrap" role="img" aria-label="조직 정책을 네 가지 기준으로 나누어 Claude Code와 Codex를 비교한다. 실선은 기본 동작, 굵은 점선은 추가 설정이다."><svg xmlns="http://www.w3.org/2000/svg" class="revision-diagram" viewBox="0 0 960 914" role="img" aria-label="하나의 조직 정책을 규칙 문서, 권한, 격리, 설정 파일로 나누어 Claude Code와 Codex를 비교한다. 실선은 기본 동작, 굵은 점선은 사용자 추가 설정이다." style="background:white"><defs><marker id="fig-10-1-blue" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0284C7"/></marker><marker id="fig-10-1-gray" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8A8272"/></marker></defs><rect id="fig-10-1-d1" x="0" y="0" width="960" height="914" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect id="fig-10-1-d2" x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text id="fig-10-1-d3" x="40" y="54" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#2B2A26" text-anchor="start">같은 정책도 기준마다 제품의 구현 방식이 다릅니다</text>
+<text id="fig-10-1-d4" x="40" y="86" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="start">Claude Code와 Codex의 기본 동작 및 사용자 추가 설정 비교</text>
+<rect id="fig-10-1-d5" x="244" y="128" width="472" height="50" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+<text id="fig-10-1-d6" x="480" y="160" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle">조직의 정책 하나</text>
+<path id="fig-10-1-d7" d="M480 178 V214" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fig-10-1-blue)"/>
+<rect id="fig-10-1-d8" x="20" y="214" width="920" height="606" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
+<rect id="fig-10-1-d9" x="34" y="228" width="136" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text id="fig-10-1-d10" x="102" y="257" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">비교 기준</text>
+<rect id="fig-10-1-d11" x="182" y="228" width="366" height="44" rx="10" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text id="fig-10-1-d12" x="365" y="257" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Claude Code</text>
+<rect id="fig-10-1-d13" x="560" y="228" width="366" height="44" rx="10" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/>
+<text id="fig-10-1-d14" x="743" y="257" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Codex</text>
+<rect id="fig-10-1-d15" x="34" y="282" width="136" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text id="fig-10-1-d16" x="102" y="355" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">규칙 문서</text>
+<rect id="fig-10-1-d17" x="182" y="282" width="366" height="62" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text id="fig-10-1-d18" x="365" y="307" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">전용 규칙 문서 우선</text>
+<text id="fig-10-1-d19" x="365" y="331" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">CLAUDE.md 우선 읽음</text>
+<rect id="fig-10-1-d20" x="182" y="352" width="366" height="62" rx="8" fill="#F8FAFC" stroke="#625D52" stroke-width="2.4" stroke-dasharray="10 6"/>
+<text id="fig-10-1-d21" x="365" y="377" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">공통 문서 불러오기</text>
+<text id="fig-10-1-d22" x="365" y="401" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">전용 문서에 @AGENTS.md 지정</text>
+<rect id="fig-10-1-d23" x="560" y="282" width="366" height="132" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text id="fig-10-1-d24" x="743" y="318" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">공통 규칙 문서</text>
+<text id="fig-10-1-d25" x="743" y="342" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">작업 시작 전 읽음</text>
+<text id="fig-10-1-d26" x="743" y="366" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">전역·저장소·하위 폴더</text>
+<text id="fig-10-1-d27" x="743" y="390" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">AGENTS.md 기본 로드</text>
+<rect id="fig-10-1-d28" x="34" y="424" width="136" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text id="fig-10-1-d29" x="102" y="497" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">권한</text>
+<rect id="fig-10-1-d30" x="182" y="424" width="366" height="62" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text id="fig-10-1-d31" x="365" y="449" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">권한 모드</text>
+<text id="fig-10-1-d32" x="365" y="473" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">규칙 외 호출 기본 판정</text>
+<rect id="fig-10-1-d33" x="182" y="494" width="366" height="62" rx="8" fill="#F8FAFC" stroke="#625D52" stroke-width="2.4" stroke-dasharray="10 6"/>
+<text id="fig-10-1-d34" x="365" y="519" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">허용·확인 요청·금지 규칙</text>
+<text id="fig-10-1-d35" x="365" y="543" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">도구별 세부 권한 직접 지정</text>
+<rect id="fig-10-1-d36" x="560" y="424" width="366" height="62" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text id="fig-10-1-d37" x="743" y="449" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">승인 정책</text>
+<text id="fig-10-1-d38" x="743" y="473" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">격리 밖 실행 시 확인 요청</text>
+<rect id="fig-10-1-d39" x="560" y="494" width="366" height="62" rx="8" fill="#F8FAFC" stroke="#625D52" stroke-width="2.4" stroke-dasharray="10 6"/>
+<text id="fig-10-1-d40" x="743" y="519" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">금지 규칙 파일</text>
+<text id="fig-10-1-d41" x="743" y="543" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">forbidden 규칙 별도 작성</text>
+<rect id="fig-10-1-d42" x="34" y="566" width="136" height="116" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text id="fig-10-1-d43" x="102" y="631" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">격리</text>
+<rect id="fig-10-1-d44" x="182" y="566" width="366" height="116" rx="8" fill="#F8FAFC" stroke="#625D52" stroke-width="2.4" stroke-dasharray="10 6"/>
+<text id="fig-10-1-d45" x="365" y="594" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">셸 명령 샌드박스 기본 꺼짐</text>
+<text id="fig-10-1-d46" x="365" y="618" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">(추가 활성화)</text>
+<text id="fig-10-1-d47" x="365" y="642" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">/sandbox 또는 sandbox.enabled</text>
+<text id="fig-10-1-d48" x="365" y="666" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">파일·네트워크 제한</text>
+<rect id="fig-10-1-d49" x="560" y="566" width="366" height="116" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text id="fig-10-1-d50" x="743" y="606" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">운영 체제 수준 격리 기본 적용</text>
+<text id="fig-10-1-d51" x="743" y="630" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">로컬 실행 시 작업 폴더 안 수정만 허용</text>
+<text id="fig-10-1-d52" x="743" y="654" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">네트워크 기본 차단</text>
+<rect id="fig-10-1-d53" x="34" y="692" width="136" height="116" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text id="fig-10-1-d54" x="102" y="757" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">설정 파일</text>
+<rect id="fig-10-1-d55" x="182" y="692" width="366" height="116" rx="8" fill="#F8FAFC" stroke="#625D52" stroke-width="2.4" stroke-dasharray="10 6"/>
+<text id="fig-10-1-d56" x="365" y="720" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">프로젝트·사용자·관리형 설정</text>
+<text id="fig-10-1-d57" x="365" y="744" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">.claude/settings.json</text>
+<text id="fig-10-1-d58" x="365" y="768" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">~/.claude/settings.json</text>
+<text id="fig-10-1-d59" x="365" y="792" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">조직 배포 설정</text>
+<rect id="fig-10-1-d60" x="560" y="692" width="366" height="116" rx="8" fill="#F8FAFC" stroke="#625D52" stroke-width="2.4" stroke-dasharray="10 6"/>
+<text id="fig-10-1-d61" x="743" y="732" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle">사용자·신뢰한 프로젝트 설정 폴더</text>
+<text id="fig-10-1-d62" x="743" y="756" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">~/.codex/config.toml</text>
+<text id="fig-10-1-d63" x="743" y="780" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle">신뢰한 프로젝트의 .codex/</text>
+<rect id="fig-10-1-d64" x="20" y="834" width="920" height="60" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text id="fig-10-1-d65" x="40" y="872" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="start">범례</text>
+<rect id="fig-10-1-d66" x="138" y="849" width="58" height="30" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text id="fig-10-1-d67" x="210" y="871" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="start">기본 동작</text>
+<rect id="fig-10-1-d68" x="504" y="849" width="58" height="30" rx="5" fill="#F8FAFC" stroke="#625D52" stroke-width="2.4" stroke-dasharray="10 6"/>
+<text id="fig-10-1-d69" x="576" y="871" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="start">추가 설정</text></svg></div><figcaption><b>그림 10-1. 기준별 두 제품의 구현</b></figcaption></figure>
 
 
 <p>비교는 다음 순서로 합니다.</p>

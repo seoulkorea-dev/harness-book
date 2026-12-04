@@ -335,3 +335,11 @@ h1 .h-detail { display:block; font-size:18px; font-weight:400; line-height:1.5; 
 .chapter-divider .chapter-divider-detail { color:#bac4cc; font-family:inherit; font-size:2.65cqw; font-weight:400; line-height:1.5; margin:1.25cqw 0 0; word-break:keep-all; overflow-wrap:break-word; }
 @media (max-width:900px) { h1 .h-subtitle { font-size:20px; } h1 .h-detail { font-size:16px; } }
 @media print { h1 .h-subtitle { font-size:15pt; } h1 .h-detail { font-size:11pt; } }
+
+/* B5 figure proof: fit the vector and keep caption together. */
+@media print {
+  figure.fig.diagram { break-inside: avoid; page-break-inside: avoid; max-width: 100%; }
+  figure.fig.diagram .svg-wrap { box-sizing: border-box; width: 100%; max-width: 100%; overflow: visible; padding: 0; border: 0; border-radius: 0; }
+  figure.fig.diagram .svg-wrap > svg { display: block; width: 100%; min-width: 0; max-width: 100%; height: auto; }
+  figure.fig.diagram figcaption { break-before: avoid; page-break-before: avoid; }
+}
