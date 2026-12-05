@@ -3,20 +3,13 @@
   "guide_sha": "712a26c89a53d6c2544fe657004d6561c4386dd7",
   "guide_file_blob_sha": "83d383edeeecab1cd1af119f6ad8385afd6f9203",
   "review_guide_blob_sha": "098d320d6459d35c7b4fd69ba703dc5b8c169a78",
-  "source_sha256": "e5d67835796095eaa00ec6ec498af2757054008c8456a5a324679f59ca05c2eb",
-  "web_sha256": "e5d67835796095eaa00ec6ec498af2757054008c8456a5a324679f59ca05c2eb",
-  "source_commit": "c5462adf75b2bdcc2ee63936e477dea5457e9272",
+  "source_sha256": "cc4d940c977b802ffdff6c612ffcbbd5ade12e5948fe71fc6a86308e7bf69b90",
+  "web_sha256": "cc4d940c977b802ffdff6c612ffcbbd5ade12e5948fe71fc6a86308e7bf69b90",
+  "source_commit": "4ad30c7202d479ecd87d1edb1ec3adc7461451c7",
   "author": "ChatGPT (그림 수정)",
   "reviewer": null,
   "review_status": "UNVERIFIED",
-  "review_note": "AI 독자 관점 평가 및 자체 검수. 별도 독립 검수 및 실제 사람 독자 평가를 수행하지 않음. 기존 검수 기록의 실제 렌더링 근거를 유지. 아래 미확인 디자인 항목은 통과로 처리하지 않음.",
-  "render_evidence": {
-    "run_id": 47544935540,
-    "artifact_id": 15942544345,
-    "web": "chapters-ch05-figure-1.png",
-    "print": "chapters-ch05-B5-proof.pdf page 8",
-    "print_format": "B5 182×257mm 시험 조판, 흑백 디지털 렌더 확인; 실제 물리 인쇄 미실시"
-  },
+  "review_note": "최신 그림의 잘못된 self-closing 태그를 수정하고 동일 변경에 검수 기록 갱신. 기존 그림의 렌더 및 독자 평가 근거는 승계하지 않음. 저자 제공 디자인 승인과 실제 검수 구분.",
   "must": [
     {
       "requirement": "네 종류 분류",
@@ -39,7 +32,7 @@
     {
       "requirement": "세부 문서 조건",
       "source": "src/chapters/ch05.html — 표 5-2 제공 시점",
-      "figure_label": "해당 작업·파일을 다루거나 문서를 열 때",
+      "figure_label": "작업·파일을 다루거나 / 문서를 열 때",
       "status": "PASS"
     },
     {
@@ -63,7 +56,7 @@
     {
       "requirement": "공통 한도",
       "source": "src/chapters/ch05.html — 해당 절 네 종류와 제품 정보",
-      "figure_label": "제목 및 부제, 컨텍스트 윈도 경계",
+      "figure_label": "우측 컨텍스트 경계, 제품 정보 및 남은 공간, 캡션",
       "status": "PASS"
     },
     {
@@ -75,13 +68,13 @@
     {
       "requirement": "한도 관리",
       "source": "src/chapters/ch05.html — 표 5-2 남은 공간·한도",
-      "figure_label": "남은 공간 · 한도 근접 시 압축 검토",
+      "figure_label": "남은 공간 / 한도: 가까워지면 압축을 검토",
       "status": "PASS"
     },
     {
       "requirement": "제공 경로에 따른 분류",
       "source": "src/chapters/ch05.html — 해당 절 같은 문서의 분류 사례",
-      "figure_label": "하단 주석",
+      "figure_label": "같은 문서라도 제공 경로에 따라 분류가 달라질 수 있음",
       "status": "PASS"
     }
   ],
@@ -89,52 +82,52 @@
     {
       "id": "A01",
       "status": "PASS",
-      "evidence": "Chapter 5 에이전트가 읽는 정보의 종류: 네 종류와 제품 추가 정보의 공통 한도; 수정 제목과 부제 일치."
+      "evidence": "본문과 제목: 정보 종류별 경로·시점 구분"
     },
     {
       "id": "A02",
       "status": "PASS",
-      "evidence": "출처-유입 시점-종류의 4행 대응도; 순차 실행 단계로 표시하지 않음."
+      "evidence": "4행 출처→종류 대응"
     },
     {
       "id": "A03",
       "status": "PASS",
-      "evidence": "아래 MUST 11개와 실제 PNG 및 표 5-1·5-2 대조."
+      "evidence": "필수 정보 11개와 현재 레이블 대조"
     },
     {
       "id": "A04",
       "status": "PASS",
-      "evidence": "네 출처, 네 조건, 관리 방식, 제품 추가 정보, 한도 및 주석을 Chapter 5 해당 절과 표 5-1·5-2로 역추적."
+      "evidence": "본문 종류 절 및 표 5-1·5-2에 대응"
     },
     {
       "id": "A05",
       "status": "PASS",
-      "evidence": "출처 4개는 왼쪽 경계, 컨텍스트 정보는 오른쪽 경계; 제품 추가 정보도 오른쪽."
+      "evidence": "좌측 출처와 우측 컨텍스트 경계"
     },
     {
       "id": "A06",
       "status": "PASS",
-      "evidence": "각 4개 전달선이 해당 카드에 연결; 실제 PNG에서 방향과 라벨 확인."
+      "evidence": "네 행의 연결 방향과 시점 라벨 존재"
     },
     {
       "id": "A07",
       "status": "PASS",
-      "evidence": "관리 방식은 카드별 한 줄, 세부 문서 조건과 제품 정보는 두 줄; 필수 의미 보존."
+      "evidence": "관리 방식은 한 줄, 문서 시점과 제품 정보는 두 줄"
     },
     {
       "id": "A08",
       "status": "PASS",
-      "evidence": "제목, 캡션, 네 종류의 명칭 및 시점은 해당 절과 일치."
+      "evidence": "본문과 캡션의 네 종류 및 시점 일치"
     },
     {
       "id": "A09",
       "status": "PASS",
-      "evidence": "필수 정보 행렬의 11개 항목을 수정 렌더와 대조."
+      "evidence": "필수 정보 11개 현재 SVG에 보존"
     },
     {
       "id": "A10",
       "status": "PASS",
-      "evidence": "출처는 모두 컨텍스트 윈도 외부; 오른쪽 카드 및 제품 정보만 내부."
+      "evidence": "제품 정보는 우측 컨텍스트 경계 내부"
     },
     {
       "id": "A11",
@@ -151,7 +144,7 @@
     {
       "id": "B01",
       "status": "PASS",
-      "evidence": "PNG에서 좌우 경계 분리 및 카드 소속 확인."
+      "evidence": "좌우 그룹과 네 카드의 포함 관계 좌표 확인"
     },
     {
       "id": "B02",
@@ -167,20 +160,18 @@
     },
     {
       "id": "B04",
-      "status": "PASS",
-      "evidence": "웹 PNG 제목과 강조 요소를 먼저 읽은 이번 회차의 해석: 네 정보 종류와 제품 자체 정보가 한 컨텍스트 윈도의 용량을 공유하며 출처별 유입 시점이 다름. 이후 Chapter 5 해당 절과 표 5-2 대조 결과 일치. AI 독자 관점 평가이며 실제 사람의 3초 시험 또는 시간 실측은 아님. 이전 회차 원고를 이미 접한 자체 검수임.",
-      "evaluation_method": "ai_reader"
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "B05",
-      "status": "PASS",
-      "evidence": "실제 웹 PNG와 B5 흑백 렌더에서 결론 제목, 좌·우 그룹과 중앙 유입 시점, 4개 대응 행, 세부 카드 순으로 읽힘. 네 정보 카드가 동일 크기·테두리·굵기이며 차등 강조 없음. 색 없이도 경계·화살표·레이블로 의미 구분.",
-      "evaluation_method": "ai_reader"
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "B06",
-      "status": "PASS",
-      "evidence": "PNG와 B5 8쪽 흑백 렌더에서 겹침 없음; 여백 40% 수치 실측은 하지 않음."
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "B07",
@@ -190,89 +181,88 @@
     },
     {
       "id": "B08",
-      "status": "PASS",
-      "evidence": "4개 직선 화살표, 교차 없음, 모두 대응 카드 테두리에 닿음; SVG 좌표 254px, 화살촉 12px."
+      "status": "UNVERIFIED",
+      "evidence": "230px 수평 실선과 12px 화살촉, 카드와 4px 간격; 실제 렌더 재확인 필요"
     },
     {
       "id": "B09",
-      "status": "PASS",
-      "evidence": "실제 B5 시험 PDF 8쪽을 흑백으로 렌더링하여 네 행, 선, 경계, 글자 구별 확인. 물리 인쇄는 미실시."
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "B10",
       "status": "UNVERIFIED",
-      "evidence": "기준 커밋 60592c0의 그림 5-1과 현재 SVG, 그림 1-1 및 최신 FIGURE_GUIDE를 대조. 제목 상자 920×96, 26/20px 글자, 동일 정보 카드, 2.5px 연결선과 네 관계는 일치. 두 영역 라벨은 기존 5-1의 중앙 정렬을 유지하나 현행 F6의 좌상단 라벨 규격과 차이. 승인된 예외 여부를 확인하지 못함."
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "B11",
       "status": "PASS",
-      "evidence": "네 관리 문구, 시점, 제공 주체가 별도 위치에 있고 필수 의미 보존."
+      "evidence": "관리 문구 및 조건의 현재 SVG 존재 확인"
     },
     {
       "id": "B12",
-      "status": "PASS",
-      "evidence": "실제 PNG와 흑백 PDF에서 소속 및 4개 화살촉의 접속 확인."
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "C01",
-      "status": "PASS",
-      "evidence": "현재 src/chapters/ch05.html 그림 5-1 SVG 7,925 문자에 대해 해당 SVG 문법 범위의 XML 토큰·속성·태그 중첩 파서 검사: 전체 입력 소비, 닫힘·속성·엔티티 오류 0건, ID 46개 중복 0건, url(#...) 참조 4개 모두 정의됨. 원본/웹 figure 문자열 동일. 범용 XML 스키마 유효성 검사는 아님."
+      "status": "UNVERIFIED",
+      "evidence": "53개 ID 중복 0, 태그 중첩 검사 통과, 잘못된 self-closing 문법 수정; 범용 XML 파서 미실행"
     },
     {
       "id": "C02",
-      "status": "PASS",
-      "evidence": "실제 PNG와 B5 흑백 PDF에서 변경 레이블을 포함한 한국어 표시 정상."
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "C03",
-      "status": "PASS",
-      "evidence": "CI 47544935540 경계·겹침·헤더 후보 0건, PNG와 B5 8쪽 육안 확인."
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "C04",
       "status": "PASS",
-      "evidence": "4개 화살촉의 실제 방향과 도착점 정상, 마커 참조 검사 정상."
+      "evidence": "직접 그린 네 화살촉, 마커 참조 없음"
     },
     {
       "id": "C05",
-      "status": "PASS",
-      "evidence": "웹 PNG와 B5 시험 PDF 8쪽에서 동일 제목·4행·제품 정보·주석 확인."
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "C06",
       "status": "PASS",
-      "evidence": "커밋 c5462ad의 원본/웹 그림 해시 동일, 그림 외 변경 없음(변경 생성 시 대조)."
+      "evidence": "두 HTML의 figure 동일, figure 이외 변경 없음"
     },
     {
       "id": "D01",
       "status": "PASS",
-      "evidence": "Chapter 5 해당 절·표 5-1·5-2·캡션과 MUST 11개 대조."
+      "evidence": "본문·표 5-1·5-2와 필수 정보 대조"
     },
     {
       "id": "D02",
-      "status": "PASS",
-      "evidence": "실제 PNG와 B5 흑백 PDF에서 경계와 4개 연결 방향·도착점 확인."
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "D03",
       "status": "UNVERIFIED",
-      "evidence": "폭 960, 제목·부제 26/20px, 정보 카드 모서리 8, 영역 14, 캡션·하단 설명 동일 페이지 및 흑백 가독성 확인. F6 영역 라벨 중앙 정렬은 기존 5-1에서 유지되나 현행 좌상단 라벨 규격과 차이가 있으며 승인 예외 미확인. 최종 승인으로 간주하지 않음."
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "D04",
-      "status": "PASS",
-      "evidence": "실제 웹 PNG 및 B5 시험 PDF 8쪽 시각 검사; CI 경계·겹침 후보 0건."
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "D05",
-      "status": "PASS",
-      "evidence": "웹 PNG 및 B5 8쪽 흑백 렌더에서 제목(공통 컨텍스트 한도), 관계(규칙/세부 문서/사용자/도구→각 대응 정보), 카드 상세(관리 방식 및 네 시점)를 읽어 설명하고 Chapter 5 해당 절과 표 5-1·5-2에 대조: 동일. 이전 그림보다 전달력이 개선됐다는 비교 시험 주장은 하지 않음. 실제 사람 독자 평가가 아닌 AI 평가.",
-      "evaluation_method": "ai_reader"
+      "status": "UNVERIFIED",
+      "evidence": "신규 수정 SVG의 실제 렌더링 및 해당 기준 재확인 필요. 이전 버전 결과를 승계하지 않음."
     },
     {
       "id": "D06",
       "status": "UNVERIFIED",
-      "evidence": "독립 검수만 SKIP 처리하고 환경 제한·사유·자체 검수 주체를 기록함. 36개 항목 기록, 기준 Guide SHA, 원본/웹 해시와 렌더 식별자 유지. B10/D03 디자인 정합성 확인 및 후속 수정·재검증이 남아 최종 증빙 완료로 판정하지 않음."
+      "evidence": "기록 및 신규 해시 동시 갱신, 독립 검수 SKIP 근거 유지; 최신 렌더 확인 필요"
     }
   ],
   "independent_review": {
@@ -280,5 +270,17 @@
     "agent_available": false,
     "reason": "현재 ChatGPT 대화 환경에는 별도 검수 에이전트를 구성하거나 호출하는 기능이 제공되지 않음. 최신 REVIEW_GUIDE D06에 따라 독립 검수 절차만 제외.",
     "self_reviewer": "ChatGPT (AI 독자 관점 및 자체 검수)"
+  },
+  "previous_render_evidence": {
+    "run_id": 47544935540,
+    "artifact_id": 15942544345,
+    "web": "chapters-ch05-figure-1.png",
+    "print": "chapters-ch05-B5-proof.pdf page 8",
+    "print_format": "B5 182×257mm 시험 조판, 흑백 디지털 렌더 확인; 실제 물리 인쇄 미실시"
+  },
+  "author_approval": {
+    "scope": "저자 제공 5-1 디자인, 이후 본문 정합성 보완 요청",
+    "evidence": "대화에서 그림 승인 및 수정·배포 요청",
+    "note": "최종 수정 렌더의 별도 승인으로 확대 해석하지 않음"
   }
 }
