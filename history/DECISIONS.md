@@ -186,3 +186,6 @@
 - 저자 확정 명칭: BOOK_SPEC.md → PLAN_GUIDE.md, BOOK_STANDARD.md → STRUCTURE_GUIDE.md, STYLE.md → WRITING_GUIDE.md, FIGURE_STYLE.md → FIGURE_GUIDE.md, REVIEW_RULES.md → REVIEW_GUIDE.md, GIT_OPERATION.md → OPS_GUIDE.md. 원고·그림·배포는 변경하지 않습니다.
 - v2.6 제작 규칙과 도서 전용 Design은 FIGURE_GUIDE, Gate A01~D06 및 R1~R19·검수 방법은 REVIEW_GUIDE로 통합합니다. 실제 규격의 원본은 제작 Guide에 한 곳으로 유지합니다. 원본 v2.6은 그대로 보존하며 과거 지시서의 충돌하는 디자인과 구형 운영 절차는 복원하지 않습니다.
 - 과거 14개 파일의 통합 전 상태는 [기준 커밋 36c9ba5](https://github.com/seoulkorea-dev/harness-book/tree/36c9ba55f5626844091bbf6e179d6cbe5c31fe15)에서 보존합니다. 보조 문서에 새 현행 기준을 독립 관리하지 않습니다. 보고·설명·검수 시 요청하지 않은 그림 생성 금지.
+
+## 2026-12-05 | 통합 가이드 재확인 및 명세 양식 내장
+- 그림 명세 기록 양식을 FIGURE_GUIDE에 직접 수록하고 이관된 절의 제목 위계를 정리. 원본 v2.6과 36개 판정 행 유지. 보조 파일 삭제는 저자가 직접 수행하기로 했으므로 이 작업에서 삭제하지 않음.

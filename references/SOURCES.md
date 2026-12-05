@@ -56,3 +56,6 @@
 | README 및 Hand-off Template | README / OPS_GUIDE / 양식 | 공식 6개 이름 및 참조 갱신 |
 
 과거 원본: [AI_DIAGRAM_GUIDE](https://github.com/seoulkorea-dev/harness-book/blob/50a9b7d1647a54415e37302faabede0a31356c56/AI_DIAGRAM_GUIDE.md), [diagram_guide](https://github.com/seoulkorea-dev/harness-book/blob/50a9b7d1647a54415e37302faabede0a31356c56/diagram_guide.md), [AUTHOR_PREFS](https://github.com/seoulkorea-dev/harness-book/blob/50a9b7d1647a54415e37302faabede0a31356c56/AUTHOR_PREFS.md). 접근 불가 book-kit 및 미회수 과거 자료는 완전 이관을 주장하지 않습니다.
+
+### 통합 후 재확인 (2026-12-05)
+- 기존 6개 기준 파일의 목록·표 행을 신규 가이드 전체와 대조: 개별 문구 차이는 명칭·링크, 캡션 분리, 10-1 범례 보강 및 이에 따른 검수 참조 변경. v2.6 0절~8단계의 실질 문구는 일반 디자인 기본값 대체 외 동일, 36개 게이트 행 원문 동일. 별도 명세 파일 없이 제작할 수 있도록 FIGURE_GUIDE 12절에 양식을 내장. 단, 모든 과거 자료의 개별 규칙 완전성 및 독립 세션 재현성 검증은 아직 완료되지 않음. 보조 파일은 고유 이력·출처 및 운영 참조 검증 전 삭제하지 않음.
