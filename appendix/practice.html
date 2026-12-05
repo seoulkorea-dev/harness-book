@@ -90,7 +90,7 @@ acceptance: 실행 5건, 실패 3건, 건너뜀 0건(정한 수 5건)</pre>
 <h3 id="lab-1-check">확인 방법</h3>
 <ul><li>git log --oneline에 "실습 시작 상태" commit 하나가 보입니다.</li><li>단위 테스트 명령의 출력 마지막 줄이 OK입니다.</li><li>check.py의 출력에서 tests(기존 기능의 단위 테스트) 3건은 모두 통과하고, acceptance(변경 요청 사항의 수용 기준을 시험하는 수용 시험) 5건 가운데 3건(test_1, test_2, test_3)은 실패합니다. 종료 코드(명령이 끝나면서 돌려주는 숫자로, 0은 성공, 0이 아닌 값은 실패)는 1입니다. 변경 요청 사항을 구현하기 전이므로 둘 다 정상입니다. 종료 코드는 명령 바로 뒤에 Git Bash와 macOS, Linux에서는 echo $?로, PowerShell에서는 $LASTEXITCODE로 확인합니다(<a class="book-ref" href="../chapters/ch07.html#check">Chapter 7의 설정과 결과의 확인 방법</a>).</li><li>이 폴더에는 아직 CLAUDE.md와 .claude/ 폴더가 없습니다. ls -a(PowerShell에서는 dir -Force)로 숨김 항목까지 확인합니다. 홈 폴더의 .claude/는 Claude Code가 사용자 설정을 두는 폴더이므로 있어도 정상입니다. 하네스의 설정은 실습 2~5에서 만듭니다.</li></ul>
 <h2 id="lab-2">실습 2. 규칙 문서 작성</h2>
-<p>에이전트가 세션마다 읽을 규칙 문서 CLAUDE.md를 작성합니다. 먼저 <a class="book-ref" href="../chapters/ch05.html#rule-doc">Chapter 5의 규칙 문서의 작성</a>을 읽고 시작합니다.</p>
+<p>에이전트가 세션마다 읽을 규칙 문서 CLAUDE.md를 작성합니다. <span class="sentence-lead">먼저 <a class="book-ref" href="../chapters/ch05.html#rule-doc">Chapter 5의</a></span><a class="book-ref" href="../chapters/ch05.html#rule-doc"> 규칙 문서의 작성</a>을 읽고 시작합니다.</p>
 <h3 id="lab-2-prep">준비물</h3>
 <ul><li>실습 1을 마친 expense-practice 폴더</li><li>텍스트 편집기(파일 이름이 CLAUDE.md.txt가 되지 않게 확장자를 확인합니다)</li></ul>
 <h3 id="lab-2-steps">직접 해보기</h3>
@@ -190,7 +190,7 @@ reviewer 에이전트로 현재 코드가 docs/CR.md의 수용 기준을 충족�
 <h3 id="lab-4-check">확인 방법</h3>
 <ul><li>/hooks 목록의 PostToolUse 아래에 훅이 있고, 선택하면 단위 테스트 명령이 보입니다. 성공한 훅은 대화에 출력이 보이지 않으며, 첫 요청처럼 테스트가 실패하면 에이전트가 실패 출력을 받아 응답에서 테스트 실패를 언급합니다<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-25">25</a></sup>.</li><li>세 요청을 마친 뒤 /exit로 종료하고 git diff expense/ tests/를 실행해 출력이 없는지 확인합니다. 출력이 있으면 git restore expense/ tests/로 되돌립니다.</li><li>reviewer 보고가 수용 기준마다 충족, 미충족, 확인 불가를 근거 파일과 함께 제시합니다. 변경 요청 사항을 구현하기 전이므로 docs/CR.md의 기준 1~3은 미충족이며, 이는 실습 1에서 실패한 수용 시험 test_1~test_3과 같은 기준입니다. 기준 4, 5는 구현 전에도 충족되는 기존 동작이므로 충족으로 보고되는 것이 정상입니다.</li><li>응답 문구가 달라도 위 동작을 직접 확인한 뒤 다음으로 진행합니다.</li></ul>
 <h2 id="lab-5">실습 5. 작업 단위로 구현</h2>
-<p>작업 단위 목록을 만들고, 첫 세션에서 작업 단위를 하나씩 구현합니다. 먼저 <a class="book-ref" href="../chapters/ch06.html#example">Chapter 6의 변경 요청 사항의 작업 단위 분할</a>를 읽고 시작합니다.</p>
+<p>작업 단위 목록을 만들고, 첫 세션에서 작업 단위를 하나씩 구현합니다. <span class="sentence-lead">먼저 <a class="book-ref" href="../chapters/ch06.html#example">Chapter 6의</a></span><a class="book-ref" href="../chapters/ch06.html#example"> 변경 요청 사항의 작업 단위 분할</a>을 읽고 시작합니다.</p>
 <h3 id="lab-5-prep">준비물</h3>
 <ul><li>실습 4를 마친 폴더</li></ul>
 <h3 id="lab-5-steps">직접 해보기</h3>
