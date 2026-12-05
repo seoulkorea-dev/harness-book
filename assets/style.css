@@ -343,3 +343,25 @@ h1 .h-detail { display:block; font-size:18px; font-weight:400; line-height:1.5; 
   figure.fig.diagram .svg-wrap > svg { display: block; width: 100%; min-width: 0; max-width: 100%; height: auto; }
   figure.fig.diagram figcaption { break-before: avoid; page-break-before: avoid; }
 }
+
+/* Guide-approved table and caption style: number, heading, table, note. */
+figure.fig figcaption .caption-number { color: #036892; font-weight: 700; }
+figure.fig figcaption .caption-title { color: #2B2A26; font-weight: 400; }
+figure.fig[id^="tbl-"] > figcaption.table-title { margin: 0 0 .5rem; }
+figure.fig[id^="tbl-"] table { border-collapse: collapse; border-top: 2px solid #738B96; }
+figure.fig[id^="tbl-"] :is(th, td) { border: 0; border-bottom: 1px solid #D6DCE0; text-align: left; }
+figure.fig[id^="tbl-"] thead th { background: #EFF5F7; color: #244555; font-weight: 700; }
+figure.fig[id^="tbl-"] tbody td { background: #FFFFFF; color: #2B2A26; }
+figure.fig[id^="tbl-"] tbody td:first-child { font-weight: 700; }
+figure.fig[id^="tbl-"] .table-note { color: #55534F; font-size: 17px; }
+figure.fig[id^="tbl-"] .table-note .capnote { margin: .25rem 0 0; padding-left: 1.1rem; }
+figure.fig[id^="tbl-"] .table-note .capnote li { margin: .1rem 0; }
+@media print {
+  figure.fig[id^="tbl-"] .table-wrap { overflow: visible; }
+  figure.fig[id^="tbl-"] .table-title { break-after: avoid; page-break-after: avoid; }
+  figure.fig[id^="tbl-"] thead { break-after: avoid; page-break-after: avoid; }
+  figure.fig[id^="tbl-"] tr { break-inside: avoid; page-break-inside: avoid; }
+  figure.fig[id^="tbl-"] tbody tr:last-child, figure.fig[id^="tbl-"] .table-wrap:has(+ .table-note) { break-after: avoid; page-break-after: avoid; }
+  figure.fig[id^="tbl-"] .table-note { break-before: avoid; page-break-before: avoid; break-inside: avoid; }
+  figure.fig[id^="tbl-"] thead th, figure.fig[id^="tbl-"] tbody td { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
