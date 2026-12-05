@@ -365,3 +365,6 @@ figure.fig[id^="tbl-"] .table-note .capnote li { margin: .1rem 0; }
   figure.fig[id^="tbl-"] .table-note { break-before: avoid; page-break-before: avoid; break-inside: avoid; }
   figure.fig[id^="tbl-"] thead th, figure.fig[id^="tbl-"] tbody td { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* Keep only reviewed short sentence openings together; no forced breaks. */
+.sentence-lead { white-space: nowrap; }

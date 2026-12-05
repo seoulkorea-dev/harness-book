@@ -46,7 +46,7 @@
 <h1><span class="h-title">실습</span></h1>
 <p class="lead">본문에서 설명한 하네스의 설정을 직접 구성하고 실행하는 실습을 모았습니다. 실습은 경비 정산 미니 웹 앱 하나를 함께 사용하며, 실습 1부터 차례로 진행합니다. 진행이 멈추면 부록 끝의 <a class="book-ref" href="#trouble">막혔을 때</a>를 봅니다.</p>
 <h2 id="setup">실습 준비</h2>
-<p>실습에서는 모델의 응답과 실제 실행 결과를 구분해 기록합니다. 규칙 문서에 적은 지시가 지켜지는지와 권한 설정이 금지 동작을 실제로 막는지는 각각 확인합니다. 검사 출력과 실제 산출물을 대조하여 통과 여부를 판정합니다. 작업이 중단되면 진행 기록을 확인하고 남은 작업 단위부터 재개합니다.</p>
+<p>실습에서는 모델의 응답과 실제 실행 결과를 구분해 기록합니다. <span class="sentence-lead">규칙 문서에</span> 적은 지시가 지켜지는지와 권한 설정이 금지 동작을 실제로 막는지는 각각 확인합니다. 검사 출력과 실제 산출물을 대조하여 통과 여부를 판정합니다. 작업이 중단되면 진행 기록을 확인하고 남은 작업 단위부터 재개합니다.</p>
 <p>실습 자료는 저장소의 examples/expense-app/ 폴더에 있고, 실습 1에서 이 폴더를 저장소 밖의 새 폴더(이 부록에서는 expense-practice)로 복사해 사용합니다. 본문에서 "실습 폴더"나 examples/expense-app/이라고 부르는 곳은 실습에서는 이 복사한 폴더입니다.</p>
 <p>실습 2부터는 Claude Code를 사용하므로 비용이 듭니다. Claude Code는 Pro 이상의 유료 요금제나 Claude Console 계정으로 사용하며, 무료 요금제에는 포함되지 않습니다<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-43">43</a>,<a class="book-ref" href="../appendix/references.html#bib-44">44</a></sup>. 구독 요금제에서는 Claude Code 사용량이 요금제의 사용 한도 안에 포함됩니다<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-21">21</a></sup>.</p>
 <p>명령은 터미널(명령을 입력해 실행하는 창)에 입력합니다. Windows에서는 Win+X 메뉴에서 PowerShell을, macOS에서는 Cmd+Space로 Spotlight를 열어 Terminal을 찾아 엽니다<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-45">45</a></sup>. Linux에서는 대부분의 배포판에서 Ctrl+Alt+T를 누르거나 응용 프로그램 메뉴에서 Terminal을 찾아 엽니다<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-45">45</a></sup>.</p><p>실습에는 세 가지 도구가 필요합니다.</p>
@@ -78,7 +78,7 @@ cd expense-practice
 git init
 git add -A
 git commit -m "실습 시작 상태"</pre>
-<p>PowerShell에서는 둘째 줄 대신 Copy-Item -Recurse harness-book/examples/expense-app expense-practice를 입력합니다. 셋째 줄은 복사한 폴더로 이동하고, git init부터 세 줄은 그 폴더를 새 Git 저장소로 만들어 시작 상태를 commit으로 남깁니다. 이어서 다음 명령으로 기준 상태를 확인합니다.</p>
+<p>PowerShell에서는 둘째 줄 대신 Copy-Item -Recurse harness-book/examples/expense-app expense-practice를 입력합니다. <span class="sentence-lead">셋째 줄은</span> 복사한 폴더로 이동하고, git init부터 세 줄은 그 폴더를 새 Git 저장소로 만들어 시작 상태를 commit으로 남깁니다. 이어서 다음 명령으로 기준 상태를 확인합니다.</p>
 <pre>python -m unittest discover tests -q
 python check.py
 python app.py</pre>
@@ -219,7 +219,7 @@ reviewer 에이전트로 현재 코드가 docs/CR.md의 수용 기준을 충족�
 <h3>직접 해보기</h3><ol><li>터미널에서 저장한 폴더로 이동해 다음 명령을 실행합니다.</li><li>정상 조건, 검사 미실행, 일부 누락, 유효한 기준 없음, 검사 실패의 다섯 조건을 비교합니다.</li><li>복사한 예제에서 검증 함수가 항상 True를 반환하도록 임시 변경한 뒤 다시 실행합니다. 실패 조건을 검출하는 시험이 이를 발견하는지 확인하고 원본으로 복구합니다.</li></ol><pre><code>python verify_count.py</code></pre>
 <h3>확인 방법</h3><p>원본 실행에서 다섯 조건이 모두 통과해야 합니다. 임시 변경에서는 AssertionError가 발생해야 합니다. 시험이 실패하면 원본을 다시 저장한 뒤 재실행합니다. 여기서 통과는 검사 장치의 시험 결과이며 실제 업무 구현의 완료를 의미하지 않습니다.</p>
 <h2 id="lab-8">실습 8. 작업 인계와 복구 판단 기록</h2>
-<p>새로운 폴더에서 작업 기록과 저장소 상태를 대조하는 연습을 합니다. 기존 실습에서 만든 변경을 되돌리거나 운영 시스템에 연결하지 않습니다. <a class="book-ref" href="../chapters/ch08.html#revision-practice">Chapter 8의 인계 상태 대조</a>와 <a class="book-ref" href="../chapters/ch09.html#revision-practice">Chapter 9의 재실행 기준</a>을 함께 봅니다.</p>
+<p>새로운 폴더에서 작업 기록과 저장소 상태를 대조하는 연습을 합니다. <span class="sentence-lead">기존 실습에서</span> 만든 변경을 되돌리거나 운영 시스템에 연결하지 않습니다. <a class="book-ref" href="../chapters/ch08.html#revision-practice">Chapter 8의 인계 상태 대조</a>와 <a class="book-ref" href="../chapters/ch09.html#revision-practice">Chapter 9의 재실행 기준</a>을 함께 봅니다.</p>
 <h3>준비물</h3><p>Git, 복사한 실습 저장소 또는 별도의 시험 저장소, <a class="book-ref" href="../examples/revision-labs/review-templates.md" download>review-templates.md</a>이 필요합니다.</p>
 <h3>직접 해보기</h3><ol><li>기준 commit과 변경 파일을 읽기 전용 명령으로 확인합니다.</li><li>인계 양식에 완료를 가정한 작업 하나를 적고, 해당 작업을 실제로 검사할 근거가 있는지 확인합니다.</li><li>외부 서비스 응답이 중단되었다는 가상 상황을 복구 양식에 적습니다. 처리 여부가 불명확하면 추가 실행을 중단하고 담당자의 확인이 필요한 상태로 기록합니다.</li></ol><pre><code>git status --short
 git rev-parse HEAD
