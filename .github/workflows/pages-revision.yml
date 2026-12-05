@@ -1,6 +1,8 @@
 name: Publish book and revision preview
 on:
   workflow_dispatch:
+  push:
+    branches: [book-revision-20261128]
 permissions:
   contents: read
   pages: write
@@ -115,7 +117,6 @@ jobs:
         with:
           path: site
   deploy:
-    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     environment:
