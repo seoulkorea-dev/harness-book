@@ -30,3 +30,29 @@
 | 과거 장별 명세 및 예제 사실 | 현재 원고·코드 기준으로 확인. 오래된 명세를 신규 작업 지시로 사용하지 않음 |
 
 원본 링크는 브랜치가 아니라 확인한 커밋에 고정했습니다. 별도 원고 복사본을 guide에 두지 않습니다.
+
+
+## 2026-12-05 통합 출처 및 이관 추적
+
+- 통합 전 14개 파일의 원본은 [기준 커밋 36c9ba5](https://github.com/seoulkorea-dev/harness-book/tree/36c9ba55f5626844091bbf6e179d6cbe5c31fe15)에 보존됩니다. 역사적 원본의 절 이름·링크는 해당 SHA로 확인합니다. 현행 가이드만 실행 기준입니다.
+
+| 원본/영역 | 현행 위치 | 처리 |
+|---|---|---|
+| BOOK_SPEC.md | [PLAN_GUIDE](../standards/PLAN_GUIDE.md) | 기존 유효 본문 보존 및 역할 정리 |
+| BOOK_STANDARD.md | [STRUCTURE_GUIDE](../standards/STRUCTURE_GUIDE.md) | 기존 유효 본문 보존 및 역할 정리 |
+| STYLE.md | [WRITING_GUIDE](../standards/WRITING_GUIDE.md) | 기존 유효 본문 보존 및 역할 정리 |
+| FIGURE_STYLE.md | [FIGURE_GUIDE](../standards/FIGURE_GUIDE.md) | 기존 유효 본문 보존 및 역할 정리 |
+| REVIEW_RULES.md | [REVIEW_GUIDE](../standards/REVIEW_GUIDE.md) | 기존 유효 본문 보존 및 역할 정리 |
+| GIT_OPERATION.md | [OPS_GUIDE](../standards/OPS_GUIDE.md) | 기존 유효 본문 보존 및 역할 정리 |
+| v2.6 0절·Step 1~8 | FIGURE_GUIDE 10절 | 원고 의미/필수 정보/경계/책임/시점/추적/배치 전문 이관 |
+| v2.6 2.1~2.4 | FIGURE_GUIDE 11절 | 배치 적용 조건·시각 위계·SVG 규격 이관, 구형 1200폭/팔레트/아이콘은 최신 도서 디자인으로 대체 |
+| v2.6 Gate A01~A12, B01~B12, C01~C06, D01~D06 | REVIEW_GUIDE | 36개 ID 및 원문 판정 조건 보존 |
+| v2.6 4절·회귀 시험·판정 상태 | REVIEW_GUIDE | 재현성, 실패 판정, 출판 완료 조건 보존 |
+| v2.6 5절 및 figure-spec | FIGURE_GUIDE 12절 / REVIEW_GUIDE 검수 결과 / figure-spec 양식 | 제작·검수 산출물 분리 |
+| BOOK_STANDARD 그림 캡션 색상 | FIGURE_GUIDE 11절 | 그림 캡션 색 이관, 표 캡션 규격은 STRUCTURE_GUIDE 유지 |
+| Hand-off Current 3.1~3.4 | FIGURE_GUIDE / REVIEW_GUIDE / OPS_GUIDE | 지속 규칙 이관, 현재 상태와 기준 참조만 Current에 유지; 기존 기록은 기준 커밋 보존 |
+| DECISIONS 및 FAILURES | 관련 Guide / REVIEW_GUIDE E01~E33 | 최신 승인 기준 및 예방 검사 반영, 과거 기록 보존 |
+| 과거 AI_DIAGRAM_GUIDE.md, diagram_guide.md, AUTHOR_PREFS.md | FIGURE_GUIDE 11절 / REVIEW_GUIDE | 직접 원문 재조회. 구조·경계·인쇄·독해·흐름 등 유효 취지 반영. 이전 색·아이콘·3D·텍스트 윤곽선·800px 틀·구형 에이전트와 도구 의무는 대체/폐기. diagram_guide 원본 6·7절은 내용 없음. |
+| README 및 Hand-off Template | README / OPS_GUIDE / 양식 | 공식 6개 이름 및 참조 갱신 |
+
+과거 원본: [AI_DIAGRAM_GUIDE](https://github.com/seoulkorea-dev/harness-book/blob/50a9b7d1647a54415e37302faabede0a31356c56/AI_DIAGRAM_GUIDE.md), [diagram_guide](https://github.com/seoulkorea-dev/harness-book/blob/50a9b7d1647a54415e37302faabede0a31356c56/diagram_guide.md), [AUTHOR_PREFS](https://github.com/seoulkorea-dev/harness-book/blob/50a9b7d1647a54415e37302faabede0a31356c56/AUTHOR_PREFS.md). 접근 불가 book-kit 및 미회수 과거 자료는 완전 이관을 주장하지 않습니다.

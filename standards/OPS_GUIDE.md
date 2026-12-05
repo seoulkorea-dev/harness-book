@@ -1,4 +1,4 @@
-# Git 및 세션 운영 기준
+# 작업·Git 운영 가이드 — OPS_GUIDE
 
 2026-12-02 저자 승인: 관리 브랜치는 main, book-revision-20261128, guide 세 개를 목표로 합니다.
 
@@ -25,3 +25,16 @@
 - Hand-off Current는 현재 상태, 변경된 기준의 참조 링크, 실제 남은 일, 선행 조건, 막힌 이유와 확인 근거만 전달합니다. To-Do의 원본은 Current 하나뿐이며 별도 TODO 파일을 생성하지 않습니다.
 - 완료된 작업은 To-Do에서 제거합니다. 지속 규칙으로 남길 결과는 Guide, 결정 이유는 History, 재발 방지는 FAILURES에 기록합니다. 반복되는 과거 완료 작업 목록을 Current에 복사하지 않습니다.
 - 신규 세션은 Guide와 Current를 먼저 읽고 최신 HEAD와 접근 가능 자료를 확인한 뒤 작업합니다. 인수인계 자체는 수정·배포·삭제의 신규 승인으로 해석하지 않습니다.
+
+## 착수·변경·배포 및 상태 기록
+
+- 신규 세션은 README, 6개 Guide, Current, 접근 가능한 원본과 최신 main/revision/guide HEAD를 확인합니다. 사용자의 허용 범위(검수 / 시안 / 반영 / 배포 / 출판), 기준 버전 및 원본/웹 HTML blob SHA를 고정합니다. 지정된 원본이 접근 불가하면 임의 복원하지 않고 그 제한을 기록합니다.
+- 승인된 변경만 기존 revision에서 처리. `src/chapters/` 원본 및 `chapters/` 웹 생성본을 대조하여 그림 변경은 figure 단위로 반영하고 aria-label을 갱신합니다. 승인되지 않은 본문·표·코드·캡션·번호 변경은 diff로 확인하며, 별도 오류는 수정 후보로 남깁니다.
+- Commit/Push 전에 파일 및 범위와 실제 검수 결과를 확인합니다. 개정 브랜치 push는 `pages-revision.yml` 자동 배포를 유발하므로 배포 금지 상태에서는 push하지 않습니다. Guide 변경은 기존 guide에만 반영합니다.
+- Pages는 main 정식 사이트와 revision 미리보기를 분리합니다. 현재 적용 가능한 검사·경로·환경을 실제 Workflow에서 확인합니다. 기존 실행 기준: src와 배포 article 일치, 장별 목차 앵커, 실습 7/8 관련 세 참조, 참고문헌 순서, verify_count.py와 harness_loop.py. render-review.yml은 지정 경로 push 또는 수동 실행으로 웹/B5 PNG/PDF/report.json을 생성합니다. 과거 환경(ubuntu-24.04, Playwright 1.56.1, 14일 보관)을 현재 설정으로 추정하지 않습니다. 실행 환경 오류와 원고 오류를 구분합니다.
+- 배포 시 해당 SHA, Actions 실제 결론, 웹 표시와 revision-status.json을 확인합니다. 시안 생성 / 승인 / 원고 반영 / Commit·Push / 배포 / 자동 검사 / 수동 검수 / 출판 승인을 분리해 보고합니다. 현재 없는 lint 또는 검증 명령을 성공했다고 주장하지 않습니다.
+- 검수·의견·설명·작업 보고에는 그림을 추가하지 않습니다. 명시적으로 그림 제작을 요청한 경우에만 생성합니다. 이미 확정된 사항은 다시 질문하거나 임의 원복하지 않습니다. 기준이 불명확하고 저자만 정할 사항은 미확인 상태로 분리합니다.
+
+## 공식 Guide 변경 관리
+
+공식 현행 기준은 PLAN_GUIDE, STRUCTURE_GUIDE, WRITING_GUIDE, FIGURE_GUIDE, REVIEW_GUIDE, OPS_GUIDE 여섯 파일입니다. 제작 규격의 원본은 FIGURE_GUIDE, 그림 검수의 판정 원본은 REVIEW_GUIDE입니다. 검수 규격값은 제작 기준을 참조하며 독립적으로 변경하지 않습니다. v2.6 및 과거 지시서는 출처·이력으로 보존하되 독립적인 현행 가이드로 사용하지 않습니다. 템플릿은 양식, History는 근거, Current는 작업 상태와 미완료 업무입니다.

@@ -2,22 +2,30 @@
 
 2026-12-02 승인 구조. **이 브랜치는 집필·검수·작업 기준과 세션 인수인계 전용이며 원고, 사이트, 빌드 도구, Workflow를 포함하지 않습니다.**
 
-## 먼저 읽을 문서
+## 공식 가이드 (6개)
 
-| 문서 | 역할 |
+| 순서 | 파일 | 국문 가이드명 | 핵심 역할 |
+|---:|---|---|---|
+| 1 | [PLAN_GUIDE.md](standards/PLAN_GUIDE.md) | 도서 기획 가이드 | 기획·범위·목차 |
+| 2 | [STRUCTURE_GUIDE.md](standards/STRUCTURE_GUIDE.md) | 구성·집필 가이드 | 장·절 구조·표 설계 |
+| 3 | [WRITING_GUIDE.md](standards/WRITING_GUIDE.md) | 문체·표기 가이드 | 문장·용어·인용 |
+| 4 | [FIGURE_GUIDE.md](standards/FIGURE_GUIDE.md) | 그림·도표 가이드 | 도표·색상·SVG, v2.6 제작 절차 |
+| 5 | [REVIEW_GUIDE.md](standards/REVIEW_GUIDE.md) | 원고 검수 가이드 | R1~R19 및 그림 검수 36개 항목 |
+| 6 | [OPS_GUIDE.md](standards/OPS_GUIDE.md) | 작업·Git 운영 가이드 | Git·세션 인수인계 |
+
+그림 제작은 FIGURE_GUIDE, 그림 검수는 REVIEW_GUIDE에서 시작합니다. 실제 디자인 수치는 FIGURE_GUIDE를 원본으로 관리하며 REVIEW_GUIDE는 검사 방법과 판정을 관리합니다.
+
+## 보조 문서 (현행 독립 가이드 아님)
+
+| 파일 | 역할 |
 |---|---|
-| [BOOK_SPEC](standards/BOOK_SPEC.md) | 책의 목적, 독자, 현재 목차, 기술 범위, 출판 조건 |
-| [BOOK_STANDARD](standards/BOOK_STANDARD.md) | 집필 및 편집 원칙, 문단 흐름, 표 |
-| [STYLE](standards/STYLE.md) | 표현, 용어, 링크, 인용 |
-| [FIGURE_STYLE](standards/FIGURE_STYLE.md) | 그림 제작 규격 |
-| [REVIEW_RULES](standards/REVIEW_RULES.md) | 검수 및 판정 기준 |
-| [GIT_OPERATION](standards/GIT_OPERATION.md) | 브랜치 운영과 Guide·Hand-off 관계 |
-| [DECISIONS](history/DECISIONS.md) | 변경 이유와 결정 이력(실행 목록 아님) |
-| [FAILURES](history/FAILURES.md) | 반복 오류와 재발 방지 |
-| [SOURCES](references/SOURCES.md) | 원본 위치와 이관 범위·제한 |
-| [그림 명세](references/templates/figure-spec.md) | 새 그림 제작 시 활용 |
-| [Hand-off Template](hand-off/book-Hand-off-template.md) | 재사용할 인수인계 표준 |
-| [Hand-off Current](hand-off/book-Hand-off-current.md) | 현재 세션의 작업 상태 및 To-Do |
+| [SOURCES](references/SOURCES.md) | 출처 및 이관 추적 |
+| [그림 명세](references/templates/figure-spec.md) | 제작·검수 기록 양식 |
+| [v2.6 원문](references/templates/illustration-workflow-v2.6.md) | 역사적 원본, 제작/검수 기준은 공식 가이드에 통합 |
+| [DECISIONS](history/DECISIONS.md) | 변경 이유 및 승인 이력 |
+| [FAILURES](history/FAILURES.md) | 과거 오류와 재발 방지 근거 |
+| [Hand-off Template](hand-off/book-Hand-off-template.md) | 인수인계 양식 |
+| [Hand-off Current](hand-off/book-Hand-off-current.md) | 현재 상태 및 To-Do |
 
 ## 우선순위와 작업 시작
 1. 저자의 최신 명시 지시 → 이 Guide의 현행 확정 기준 → Hand-off Current의 진행 상태.

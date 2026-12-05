@@ -1,4 +1,6 @@
-# 반복 오류와 교훈
+# 반복 오류와 교훈 — 역사적 기록
+
+현행 검수 및 재발 방지 판정은 [REVIEW_GUIDE](../standards/REVIEW_GUIDE.md), 제작 방법은 [FIGURE_GUIDE](../standards/FIGURE_GUIDE.md)를 따릅니다.
 
 이미 해결된 문제를 실행 목록으로 전달하지 않습니다. 최신 원고에서 동일 문제가 재현될 때만 수정합니다.
 
