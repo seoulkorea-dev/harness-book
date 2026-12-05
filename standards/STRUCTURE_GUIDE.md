@@ -60,6 +60,63 @@
 
 - 캡션에서 **‘표 1-1.’처럼 종류 이름부터 번호 뒤 마침표까지** 굵은 파란색(`#036892`)으로 표시합니다. 한 칸 띄어 이어지는 제목은 본문색(`#2B2A26`)으로 씁니다.
 
+### 표 표준 HTML·CSS 구현 (필수, 공통 재사용)
+
+도서별 승인 글꼴·크기·판형은 유지합니다. 위 표 서식과 아래 구현을 함께 적용합니다. 열 너비만 바꾸고 구형 디자인을 남기지 않습니다. 예시의 문구와 번호는 실제 원고에 복사하지 않습니다.
+
+```html
+<figure class="book-table">
+  <table class="book-table-grid">
+    <caption><span class="table-number">표 1-1.</span> 표 제목</caption>
+    <colgroup>
+      <col class="item-col" style="width:var(--item-width)">
+      <col class="detail-col">
+      <col class="detail-col">
+    </colgroup>
+    <thead><tr><th class="item-cell" scope="col">구분</th><th scope="col">방법</th><th scope="col">기준</th></tr></thead>
+    <tbody><tr><th class="item-cell first-col" scope="row">항목명</th><td>설명</td><td>설명</td></tr></tbody>
+  </table>
+</figure>
+```
+
+```css
+.book-table .book-table-grid {
+  width: 100%; table-layout: fixed; border-collapse: collapse;
+  border: 0; border-top: 2px solid #738B96;
+  background: #FFFFFF; color: #2B2A26;
+}
+.book-table .book-table-grid caption {
+  caption-side: top; text-align: left;
+  font-weight: 700; color: #2B2A26; padding-bottom: .6em;
+}
+.book-table .table-number { color: #036892; font-weight: 700; }
+.book-table .book-table-grid th,
+.book-table .book-table-grid td {
+  border: 0; border-bottom: 1px solid #D6DCE0;
+  padding: .45em .35em; text-align: left; vertical-align: top;
+  color: #2B2A26; background: #FFFFFF;
+  font-weight: 400; overflow-wrap: anywhere;
+}
+.book-table .book-table-grid thead th {
+  background: #EFF5F7; color: #244555; font-weight: 700;
+}
+.book-table .book-table-grid .first-col { font-weight: 700; }
+.book-table .book-table-grid .item-cell {
+  white-space: nowrap; overflow-wrap: normal;
+}
+.book-table .table-note { color: #55534F; }
+@media print {
+  .book-table .book-table-grid thead { display: table-header-group; }
+  .book-table .book-table-grid tr { break-inside: avoid; }
+  .book-table .book-table-grid caption { break-after: avoid; }
+}
+```
+
+- 표마다 실제 적용 폰트·굵기·글자 크기로 항목 열의 가장 넓은 셀(헤더 포함)을 측정하고 좌우 패딩을 더한 최소 폭을 colgroup에 명시합니다. 위 예시의 --item-width는 반드시 측정값으로 설정합니다. 인쇄 환경의 글자 크기나 폭이 다르면 별도로 산정합니다. 글자 수나 고정 비율을 일괄 사용하지 않습니다.
+- 연속되는 항목 열은 각각 최소 폭을 지정하고, 설명 열은 남은 폭을 하나에 모두 또는 여러 열에 균등 배분합니다. 2~4열 및 병합 셀에도 적용하며 rowspan/colspan을 고려해 논리 열 위치를 판별합니다. 첫 논리 열에만 첫 열 강조 클래스를 지정하고 단순 tr의 첫 자식으로 일괄 처리하지 않습니다. 긴 설명은 줄바꿈을 허용합니다.
+- 기존 figure/figcaption 구조는 보존해도 되며 표 상단 번호와 제목에 동일한 색상·굵기를 적용합니다. 기존 ID·참조 링크·인용·셀 내용과 병합 관계를 보존하고 제목을 중복 출력하지 않습니다.
+- 표 전용 공통 CSS를 단일 기준으로 적용하고 기존 CSS 및 인라인 스타일, 인쇄용 규칙이 덮어쓰는지 확인합니다. 인쇄 배경색 보존 설정 및 실제 PDF 출력을 확인합니다. 색상·선·굵기·열 폭·캡션 위치를 모두 충족해야 완료입니다. 도서별 실제 승인 여백과 판형이 예시 패딩보다 우선합니다.
+
 ## 기존 원고 수정
 - 공통 Guide에는 여러 도서에 재사용할 구성·집필·편집 원칙과 오류 예방 기준을 둡니다. 개별 도서의 목차, 장별 보강 주제·삽입 원고, 특정 사례의 수정 목록은 해당 도서의 개정 계획에서 관리합니다. 기존 저자 승인 규칙을 임의로 폐기하지 않습니다.
 - 내용 보강 전 기존 정의·설명·예제·검증 범위를 확인합니다. 신규 개념은 필요한 정의와 조건을 먼저 설명하고 기존 장과 중복되지 않도록 역할을 정합니다. 사례는 개념과 연결하며 입력·처리·결과 및 확인 방법을 필요한 범위에서 갖춥니다.
