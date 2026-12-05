@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 const BASELINE="60592c00e1b49663f0a13a373d92a304cda9272c";
 const GUIDE="712a26c89a53d6c2544fe657004d6561c4386dd7";
 const IDS=["A01","A02","A03","A04","A05","A06","A07","A08","A09","A10","A11","A12","B01","B02","B03","B04","B05","B06","B07","B08","B09","B10","B11","B12","C01","C02","C03","C04","C05","C06","D01","D02","D03","D04","D05","D06"];
-const PENDING=new Set(['chapters/ch05.html#fig-5-1']);
+const PENDING=new Set();
 function validate(key, pair, record, guideSha, ids) {
  const errors=[];
  const naAllowed=new Set(["A10","A11","A12","B02","B03","B07","B08","C04"]);
@@ -44,6 +44,17 @@ if(process.argv.includes('--self-test')){const pair={src:'s',web:'w'};const good
 assert.deepEqual(validate('x',pair,skipped,GUIDE,IDS),[]);
 for(const r of [{...skipped,independent_review:{...skipped.independent_review,agent_available:true}},{...skipped,independent_review:{...skipped.independent_review,reason:''}},{...skipped,checks:bad('D06','UNVERIFIED').checks},{...good,checks:good.checks.map(c=>c.id==='B04'?{...c,evaluation_method:undefined}:c)}])assert.ok(validate('x',pair,r,GUIDE,IDS).length);
 console.log('15 synthetic validator regression cases passed');process.exit(0);}
-const before=inventory(true),after=inventory(false);let failures=0,required=0;
+// Author-approved deletion of original 5-1 and number-only migration of original 5-2.
+// Rebuild the migrated baseline from the original Git object, never from current files.
+const before=inventory(true),after=inventory(false);
+const deletedKey='chapters/ch05.html#fig-5-1',renumberedKey='chapters/ch05.html#fig-5-2';
+const migrated={};
+for(const file of ['src/chapters/ch05.html','chapters/ch05.html']){
+ const original=git('show',BASELINE+':'+file).match(/<figure\b[^>]*\bid=["']fig-5-2["'][^>]*>[\s\S]*?<\/figure>/);
+ if(!original)throw Error('missing approved renumber source '+file);
+ migrated[file.startsWith('src/')?'src':'web']=digest(original[0].replaceAll('fig-5-2','fig-5-1').replaceAll('그림 5-2','그림 5-1'));
+}
+before.delete(renumberedKey);before.set(deletedKey,migrated);
+let failures=0,required=0;
 for(const key of new Set([...before.keys(),...after.keys(),...PENDING])){const old=before.get(key)||{},now=after.get(key)||{};if(!PENDING.has(key)&&old.src===now.src&&old.web===now.web)continue;required++;const file=path.join('docs/revision/figure-reviews',key.replaceAll('/','__').replace('#','__')+'.json');let rec=null;if(fs.existsSync(file))rec=JSON.parse(fs.readFileSync(file,'utf8'));const errors=validate(key,now,rec,GUIDE,IDS);console.log(JSON.stringify({figure:key,record:file,hashes:now,status:errors.length?'BLOCKED':'RECORD_VALID',errors}));if(errors.length)failures++;}
 console.log('Changed/pending figures: '+required+'; blocked: '+failures+'. Record validation is not proof of human review.');if(failures)process.exitCode=1;
