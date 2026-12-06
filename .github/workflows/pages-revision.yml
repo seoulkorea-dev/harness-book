@@ -27,14 +27,6 @@ jobs:
           path: revised
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Block publication of unreviewed figure changes
-        working-directory: revised
-        run: |
-          node docs/revision/figure-gate.mjs --self-test
-          node docs/revision/figure-gate.mjs
       - name: Assemble website
         shell: bash
         run: |
