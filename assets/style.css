@@ -247,11 +247,11 @@ ol.bib li:target { background: #e0f2fe; }
 
 
 /* 시작하며 쪽 책 표지(2026-10-04, Stitch 시안 2차): 512x686 비율, 어두운 바탕과 주황 강조, 외부 글꼴과 외부 이미지 없음 */
-.book-cover { width: 100%; max-width: 512px; aspect-ratio: 512 / 686; margin: 0 0 2.5rem; background: #FFFFFF; color: #2B2A26; border: 1px solid #EAEAE6; display: flex; flex-direction: column; overflow: hidden; }
+.book-cover { width: 100%; max-width: 512px; margin: 0 0 2.5rem; background: #FFFFFF; color: #2B2A26; border: 1px solid #EAEAE6; display: flex; flex-direction: column; overflow: hidden; }
 
 .book-cover-art { display: block; width: 100%; height: auto; flex-shrink: 0; }
 
-.book-cover-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 36px 24px; }
+.book-cover-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 12px 36px 24px; }
 
 .book-cover-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 12px; }
 
