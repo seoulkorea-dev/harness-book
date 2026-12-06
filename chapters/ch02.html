@@ -105,7 +105,7 @@
 <text x="40" y="86" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="start" id="fig-2-1-design-6">작업 전 도구 구성과 호출할 때마다 하는 권한 평가</text>
 <rect x="20" y="126" width="920" height="116" rx="14" fill="white" stroke="#0284c7" stroke-width="1.6" id="fig-2-1-design-7"/>
 <path d="M20 170 V140 Q20 126 34 126 H926 Q940 126 940 140 V170 Z" fill="#0284c7" id="fig-2-1-design-8"/>
-<text x="480.0" y="155" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="fig-2-1-design-9">① 컨텍스트 구성 · 가용성</text>
+<text x="480.0" y="155" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="fig-2-1-design-9">① 컨텍스트 구성(가용성)</text>
 <rect x="36" y="182" width="284" height="46" rx="8" fill="#e0f2fe" stroke="#0284C7" stroke-width="1.6" id="fig-2-1-design-10"/>
 <text x="178" y="212" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-2-1-design-11">기본 도구</text>
 <rect x="338" y="182" width="284" height="46" rx="8" fill="#e0f2fe" stroke="#0284C7" stroke-width="1.6" id="fig-2-1-design-12"/>
@@ -183,7 +183,7 @@
 <ul><li><b>지시와 기록 영역</b>: 역할과 기록이 속합니다. 모델이 판단할 때 읽는 정보이며, 규칙 문서와 기록 파일에 적습니다.</li><li><b>도구 제공 영역</b>: 도구가 속합니다. 모델이 판단할 때 선택할 수 있는 수단입니다.</li><li><b>실행 통제 영역</b>: 권한과 검증이 속합니다. 판단이 나온 뒤 권한은 요청된 동작을 실행해도 되는지 정하고, 검증은 결과가 완료 조건을 충족하는지 확인합니다.</li></ul>
 <p>지시와 강제는 규칙을 처리하는 두 수단입니다. 지시는 에이전트가 읽고 따르도록 요청하는 수단(규칙 문서)이고, 강제는 에이전트의 판단과 관계없이 제품이 적용하는 수단(권한 규칙, 훅)입니다<sup class="cite"><a href="../appendix/references.html#bib-23">23</a></sup>. 지시와 기록 영역은 지시로, 실행 통제 영역은 강제로 작동합니다.</p>
 <p>그림 2-2는 하네스의 세 영역과 모델의 관계를 보여 줍니다. 지시와 기록 영역 및 도구 제공 영역에서 모델로 들어가는 화살표는 판단의 조건을, 모델에서 실행 통제 영역으로 나가는 화살표는 판단 결과의 통제를 나타냅니다. 각 구성 요소의 설계 항목, 원칙, 미설정 시 위험과 구현 수단은 앞에서 설명했습니다. 그림 1-2의 단계로 보면 역할과 기록은 주로 컨텍스트 구성, 도구는 컨텍스트 구성과 도구 실행, 권한은 권한 확인, 검증은 도구 실행과 완료 기준 확인에 적용됩니다.</p>
-<figure class="fig diagram" id="fig-2-2"><div class="svg-wrap" role="img" aria-label="하네스 안의 지시와 기록 영역에는 역할·기록, 도구 제공 영역에는 도구, 실행 통제 영역에는 권한·검증이 속한다. 지시와 기록, 도구 제공 영역이 모델의 판단 조건을 제공하고 모델의 응답과 도구 호출 요청을 실행 통제 영역에 전달한다. 권한은 실행 전 허용 여부, 검증은 설정 시점의 기준 충족 여부를 확인한다. 기록과 검증 결과는 다음 판단과 작업 재개에 활용된다."><svg xmlns="http://www.w3.org/2000/svg" class="revision-diagram" viewBox="0 0 960 540" role="img" aria-label="하네스의 다섯 구성 요소와 모델의 판단" style="background:white">
+<figure class="fig diagram" id="fig-2-2"><div class="svg-wrap" role="img" aria-label="하네스 안의 지시와 기록 영역에는 역할과 기록, 도구 제공 영역에는 도구, 실행 통제 영역에는 권한과 검증이 속한다. 지시와 기록, 도구 제공 영역이 모델의 판단 조건을 제공하고 모델의 응답과 도구 호출 요청을 실행 통제 영역에 전달한다. 권한은 실행 전 허용 여부, 검증은 설정 시점의 기준 충족 여부를 확인한다. 기록과 검증 결과는 다음 판단과 작업 재개에 활용된다."><svg xmlns="http://www.w3.org/2000/svg" class="revision-diagram" viewBox="0 0 960 540" role="img" aria-label="하네스의 다섯 구성 요소와 모델의 판단" style="background:white">
   <defs>
     <marker id="fig-2-2-b" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="#0284c7" id="fig-2-2-design-1" />
@@ -204,7 +204,7 @@
 
   
   <rect x="34" y="182" width="396" height="112" rx="10" fill="#e0f2fe" stroke="#0284C7" stroke-width="1.6" id="fig-2-2-design-10" />
-  <text x="46" y="209" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="start" id="fig-2-2-design-11">지시와 기록 영역 · 지시</text>
+  <text x="46" y="209" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="start" id="fig-2-2-design-11">지시와 기록 영역(지시)</text>
 
   <rect x="46" y="218" width="180" height="62" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" id="fig-2-2-design-12" />
   <text x="136" y="244" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-2-2-design-13">역할</text>
@@ -224,7 +224,7 @@
 
   
   <rect x="34" y="358" width="648" height="118" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" id="fig-2-2-design-23" />
-  <text x="46" y="385" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="start" id="fig-2-2-design-24">실행 통제 영역 · 강제</text>
+  <text x="46" y="385" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#0284c7" text-anchor="start" id="fig-2-2-design-24">실행 통제 영역(강제)</text>
 
   <rect x="46" y="395" width="306" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" id="fig-2-2-design-25" />
   <text x="199" y="423" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle" id="fig-2-2-design-26">권한</text>
@@ -235,7 +235,7 @@
   <text x="517" y="447" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-2-2-design-30">설정 시점의 기준 확인</text>
 
   
-  <rect x="778" y="290" width="162" height="126" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" id="fig-2-2-design-31" /><path d="M778 334 V298 Q778 290 786 290 H932 Q940 290 940 298 V334 Z" fill="#0284C7" id="fig-2-2-design-32"/><text x="859" y="319" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="fig-2-2-design-33">모델</text><text x="859" y="369" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-2-2-design-34">입력 기반 판단</text><text x="859" y="393" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-2-2-design-35">응답·도구 요청</text>
+  <rect x="778" y="290" width="162" height="126" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" id="fig-2-2-design-31" /><path d="M778 334 V298 Q778 290 786 290 H932 Q940 290 940 298 V334 Z" fill="#0284C7" id="fig-2-2-design-32"/><text x="859" y="319" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="fig-2-2-design-33">모델</text><text x="859" y="369" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-2-2-design-34">입력 기반 판단</text><text x="859" y="393" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" fill="#625D52" text-anchor="middle" font-weight="400" id="fig-2-2-design-35">응답, 도구 요청</text>
 
   
   <path d="M230 294 L230 326 L778 326" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-2-2-b)" id="fig-2-2-design-36" />
