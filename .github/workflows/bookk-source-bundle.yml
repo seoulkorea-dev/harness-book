@@ -25,3 +25,5 @@ jobs:
             src/
             index.html
           retention-days: 7
+
+# One-time source export for the B5 interior layout.
