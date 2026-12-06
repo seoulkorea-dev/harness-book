@@ -335,7 +335,7 @@ figure.fig figcaption .caption-title { color: #2B2A26; font-weight: 400; }
 figure.fig[id^="tbl-"] > figcaption.table-title { margin: 0; padding-bottom: .6em; text-align: left; color: #2B2A26; font-weight: 700; }
 figure.fig[id^="tbl-"] > figcaption.table-title .caption-title { font-weight: 700; }
 figure.fig[id^="tbl-"] table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 0; border-top: 2px solid #738B96; background: #FFFFFF; color: #2B2A26; }
-figure.fig[id^="tbl-"] :is(th, td) { border: 0; border-bottom: 1px solid #D6DCE0; padding: .45em .35em; text-align: left; vertical-align: top; color: #2B2A26; background: #FFFFFF; font-weight: 400; overflow-wrap: anywhere; }
+figure.fig[id^="tbl-"] :is(th, td) { border: 0; border-bottom: 1px solid #D6DCE0; padding: 8px 12px; text-align: left; vertical-align: top; color: #2B2A26; background: #FFFFFF; font-weight: 400; overflow-wrap: anywhere; }
 figure.fig[id^="tbl-"] thead th { background: #EFF5F7; color: #244555; font-weight: 700; }
 figure.fig[id^="tbl-"] tbody td { background: #FFFFFF; color: #2B2A26; }
 figure.fig[id^="tbl-"] .first-col { font-weight: 700; }
@@ -344,6 +344,7 @@ figure.fig[id^="tbl-"] .table-note { color: #55534F; font-size: 17px; }
 figure.fig[id^="tbl-"] .table-note .capnote { margin: .25rem 0 0; padding-left: 1.1rem; }
 figure.fig[id^="tbl-"] .table-note .capnote li { margin: .1rem 0; }
 @media print {
+  figure.fig[id^="tbl-"] :is(th, td) { padding: .45em .35em; }
   figure.fig[id^="tbl-"] .table-wrap { overflow: visible; }
   figure.fig[id^="tbl-"] .table-title { break-after: avoid; page-break-after: avoid; }
   figure.fig[id^="tbl-"] thead { display: table-header-group; break-after: avoid; page-break-after: avoid; }
