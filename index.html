@@ -46,14 +46,152 @@
 <div class="book-cover-body">
 <div class="book-cover-top">
 <div class="book-cover-meta"><span class="book-cover-kicker">AI Engineering &amp; Architecture</span><span class="book-cover-series">Series No. 02</span></div>
-<h1><span class="h-title"><span class="book-cover-accent">하네스 엔지니어링</span><span class="visually-hidden">: </span> <span class="book-cover-line">모델을 에이전트로</span> <span class="book-cover-line">만드는 설계</span></span></h1>
+<h1><span class="h-title"><span class="book-cover-accent">하네스 엔지니어링</span></span></h1>
+<p class="book-cover-line">모델을 에이전트로 만드는 설계</p>
 <p class="book-cover-sub">프롬프트, 컨텍스트, 하네스로 에이전트 설계하기</p>
 </div>
+<p class="book-cover-edition">인정우 지음</p>
 <p class="book-cover-edition">1판</p>
 </div>
 <svg class="book-cover-band" viewBox="0 0 512 28" preserveAspectRatio="none" aria-hidden="true"><polygon fill="#e0f2fe" points="0,14 512,2 512,28 0,28"/><polygon fill="#0284c7" points="0,21 512,9 512,28 0,28"/></svg>
 </div>
 <p>이 책은 프롬프트, 컨텍스트, 하네스를 설계해 AI 에이전트를 만드는 방법을 다룹니다.</p>
+<h2 id="contents">목차</h2>
+<div class="book-contents">
+<p><a href="chapters/prologue.html"><b>시작하며</b></a></p>
+<div class="contents-chapter"><p><a href="chapters/ch01.html"><b>Chapter 1 하네스란 무엇인가</b></a></p>
+<ul>
+<li><a href="chapters/ch01.html#background">모델만으로 할 수 없는 일</a></li>
+<li><a href="chapters/ch01.html#request">하나의 요청에서 모델과 하네스가 하는 일</a></li>
+<li><a href="chapters/ch01.html#agent-harness">에이전트와 하네스의 정의</a></li>
+<li><a href="chapters/ch01.html#loop">에이전트 루프와 종료 조건</a></li>
+<li><a href="chapters/ch01.html#meanings">에이전트와 하네스라는 명칭의 쓰임</a></li>
+<li><a href="chapters/ch01.html#harness">하네스 엔지니어링의 정의와 등장</a></li>
+<li><a href="chapters/ch01.html#layers">하네스 안의 프롬프트와 컨텍스트</a></li>
+<li><a href="chapters/ch01.html#prompt-context">프롬프트 엔지니어링과 컨텍스트 엔지니어링</a></li>
+<li><a href="chapters/ch01.html#software-engineering">소프트웨어 엔지니어링과의 접점</a></li>
+<li><a href="chapters/ch01.html#manager">결과를 개선할 수 있는 설계 층</a></li>
+<li><a href="chapters/ch01.html#check">설정과 결과의 확인 방법</a></li>
+<li><a href="chapters/ch01.html#compare-runs">코드로 살펴보는 에이전트 루프</a></li>
+<li><a href="chapters/ch01.html#principle">설계 원칙과 점검 질문</a></li>
+</ul></div>
+<div class="contents-chapter"><p><a href="chapters/ch02.html"><b>Chapter 2 하네스의 구성 요소</b></a></p>
+<ul>
+<li><a href="chapters/ch02.html#role">에이전트가 맡는 작업의 경계를 정하는 역할</a></li>
+<li><a href="chapters/ch02.html#tools">에이전트가 할 수 있는 일을 정하는 도구</a></li>
+<li><a href="chapters/ch02.html#permissions">에이전트에게 허용하는 실행 범위를 정하는 권한</a></li>
+<li><a href="chapters/ch02.html#records">작업을 이어 가게 하는 기록</a></li>
+<li><a href="chapters/ch02.html#verify">결과를 믿을 근거를 정하는 검증</a></li>
+<li><a href="chapters/ch02.html#components">다섯 구성 요소가 만드는 흐름</a></li>
+<li><a href="chapters/ch02.html#example">변경 요청 사항의 하네스 구성 설계</a></li>
+<li><a href="chapters/ch02.html#check">설정과 결과의 확인 방법</a></li>
+<li><a href="chapters/ch02.html#revision-application">독립 교육용 조회 예제: 도구 등록과 실행 권한 구현</a></li>
+<li><a href="chapters/ch02.html#publishing-case">실무 사례: 집필 실패에서 찾은 하네스 개선 장치</a></li>
+<li><a href="chapters/ch02.html#principle">설계 원칙과 점검 질문</a></li>
+</ul></div>
+<div class="contents-chapter"><p><a href="chapters/ch03.html"><b>Chapter 3 하네스로 에이전트 설계하기</b></a></p>
+<ul>
+<li><a href="chapters/ch03.html#design-overview">에이전트 설계의 전체 과정</a></li>
+<li><a href="chapters/ch03.html#example">에이전트 설계를 위한 변경 요청 사항 분석</a></li>
+<li><a href="chapters/ch03.html#specification">에이전트 명세서 작성하기</a></li>
+<li><a href="chapters/ch03.html#work-design">작업 수행과 검증 설계하기</a></li>
+<li><a href="chapters/ch03.html#implementation">하네스 설정에 반영하기</a></li>
+<li><a href="chapters/ch03.html#check">설정과 결과의 확인 방법</a></li>
+<li><a href="chapters/ch03.html#practical-design">실무 적용과 지속적인 개선</a></li>
+<li><a href="chapters/ch03.html#principle">설계 원칙과 점검 질문</a></li>
+</ul></div>
+<div class="contents-chapter"><p><a href="chapters/ch04.html"><b>Chapter 4 프롬프트 엔지니어링</b> <span class="toc-subtitle">한 번의 요청 설계와 4가지 핵심 요소</span></a></p>
+<ul>
+<li><a href="chapters/ch04.html#elements">요청에 담을 요소</a></li>
+<li><a href="chapters/ch04.html#techniques">요청을 명확하게 만드는 표현 방법</a></li>
+<li><a href="chapters/ch04.html#limits">요청만으로 풀리지 않는 문제</a></li>
+<li><a href="chapters/ch04.html#example">변경 요청 사항의 영향 검토를 위한 프롬프트 설계</a></li>
+<li><a href="chapters/ch04.html#check">설정과 결과의 확인 방법</a></li>
+<li><a href="chapters/ch04.html#revision-application">구조화된 출력과 내용 검증</a></li>
+<li><a href="chapters/ch04.html#principle">설계 원칙과 점검 질문</a></li>
+</ul></div>
+<div class="contents-chapter"><p><a href="chapters/ch05.html"><b>Chapter 5 컨텍스트 엔지니어링</b> <span class="toc-subtitle">에이전트가 읽는 정보 설계</span></a></p>
+<ul>
+<li><a href="chapters/ch05.html#resource">한정된 자원인 컨텍스트</a></li>
+<li><a href="chapters/ch05.html#kinds">에이전트가 읽는 정보의 종류</a></li>
+<li><a href="chapters/ch05.html#retrieval">미리 제공하는 정보와 필요할 때 찾는 정보</a></li>
+<li><a href="chapters/ch05.html#rule-doc">규칙 문서의 작성</a></li>
+<li><a href="chapters/ch05.html#maintenance">규칙 문서의 관리</a></li>
+<li><a href="chapters/ch05.html#example">변경 요청 사항 구현을 위한 컨텍스트 설계</a></li>
+<li><a href="chapters/ch05.html#fail">실패를 예방하는 장치</a></li>
+<li><a href="chapters/ch05.html#check">설정과 결과의 확인 방법</a></li>
+<li><a href="chapters/ch05.html#revision-application">필요한 정보만 전달하는 컨텍스트 구성</a></li>
+<li><a href="chapters/ch05.html#principle">설계 원칙과 점검 질문</a></li>
+</ul></div>
+<div class="contents-chapter"><p><a href="chapters/ch06.html"><b>Chapter 6 에이전트 업무 위임 설계</b> <span class="toc-subtitle">업무 선정과 작업 단위 분할</span></a></p>
+<ul>
+<li><a href="chapters/ch06.html#selection">맡길 업무의 선정</a></li>
+<li><a href="chapters/ch06.html#split">작업 단위 분할</a></li>
+<li><a href="chapters/ch06.html#multi-agent">하위 에이전트에 나눠 맡기기</a></li>
+<li><a href="chapters/ch06.html#example">변경 요청 사항의 작업 단위 분할</a></li>
+<li><a href="chapters/ch06.html#fail">실패를 예방하는 장치</a></li>
+<li><a href="chapters/ch06.html#check">설정과 결과의 확인 방법</a></li>
+<li><a href="chapters/ch06.html#revision-application">멀티 에이전트의 위임과 결과 취합</a></li>
+<li><a href="chapters/ch06.html#publishing-operation">실무 사례: 작업 기준과 진행 절차의 안정화</a></li>
+<li><a href="chapters/ch06.html#principle">설계 원칙과 점검 질문</a></li>
+</ul></div>
+<div class="contents-chapter"><p><a href="chapters/ch07.html"><b>Chapter 7 검증 설계</b> <span class="toc-subtitle">완료 보고 대신 직접 검증하기</span></a></p>
+<ul>
+<li><a href="chapters/ch07.html#report">완료 보고가 근거가 되지 않는 이유</a></li>
+<li><a href="chapters/ch07.html#criteria">완료 기준을 검사로 변환</a></li>
+<li><a href="chapters/ch07.html#methods">검증 방법의 선택</a></li>
+<li><a href="chapters/ch07.html#rubric">기준표와 채점</a></li>
+<li><a href="chapters/ch07.html#example">변경 요청 사항의 검증 설계</a></li>
+<li><a href="chapters/ch07.html#fail">실패를 예방하는 장치</a></li>
+<li><a href="chapters/ch07.html#check">설정과 결과의 확인 방법</a></li>
+<li><a href="chapters/ch07.html#revision-application">실행 결과를 검증하는 자동 검사</a></li>
+<li><a href="chapters/ch07.html#publishing-verification">실무 사례: 하네스 개선 효과의 확인</a></li>
+<li><a href="chapters/ch07.html#principle">설계 원칙과 점검 질문</a></li>
+</ul></div>
+<div class="contents-chapter"><p><a href="chapters/ch08.html"><b>Chapter 8 기록과 인계</b> <span class="toc-subtitle">결정, 진행, 규칙의 문서화</span></a></p>
+<ul>
+<li><a href="chapters/ch08.html#session">세션이 끝난 뒤 남는 것</a></li>
+<li><a href="chapters/ch08.html#kinds">기록의 종류</a></li>
+<li><a href="chapters/ch08.html#decisions">결정 기록의 형식</a></li>
+<li><a href="chapters/ch08.html#handover">인계 메모 작성</a></li>
+<li><a href="chapters/ch08.html#logs">실행 로그와 추적</a></li>
+<li><a href="chapters/ch08.html#example">변경 요청 사항의 작업 기록과 인계</a></li>
+<li><a href="chapters/ch08.html#fail">실패를 예방하는 장치</a></li>
+<li><a href="chapters/ch08.html#check">설정과 결과의 확인 방법</a></li>
+<li><a href="chapters/ch08.html#revision-application">상태 관리와 체크포인트</a></li>
+<li><a href="chapters/ch08.html#publishing-records">실무 사례: 집필 기록과 인계</a></li>
+<li><a href="chapters/ch08.html#principle">설계 원칙과 점검 질문</a></li>
+</ul></div>
+<div class="contents-chapter"><p><a href="chapters/ch09.html"><b>Chapter 9 위험 관리</b> <span class="toc-subtitle">승인, 격리, 비용</span></a></p>
+<ul>
+<li><a href="chapters/ch09.html#kinds">위험 관리의 방법</a></li>
+<li><a href="chapters/ch09.html#approval">승인 지점 설계</a></li>
+<li><a href="chapters/ch09.html#permissions">위험에 따른 권한 규칙 배치</a></li>
+<li><a href="chapters/ch09.html#isolation">격리로 권한 규칙의 한계 보완하기</a></li>
+<li><a href="chapters/ch09.html#cost">비용 관리</a></li>
+<li><a href="chapters/ch09.html#example">변경 요청 사항의 위험 관리</a></li>
+<li><a href="chapters/ch09.html#fail">실패를 예방하는 장치</a></li>
+<li><a href="chapters/ch09.html#check">설정과 결과의 확인 방법</a></li>
+<li><a href="chapters/ch09.html#revision-application">가드레일을 실행 경계에 배치하기</a></li>
+<li><a href="chapters/ch09.html#control-change-case">통제 장치가 작업을 방해하는 경우</a></li>
+<li><a href="chapters/ch09.html#principle">설계 원칙과 점검 질문</a></li>
+</ul></div>
+<div class="contents-chapter"><p><a href="chapters/ch10.html"><b>Chapter 10 제품 단위 비교</b> <span class="toc-subtitle">Codex와 Claude Code의 하네스</span></a></p>
+<ul>
+<li><a href="chapters/ch10.html#criteria">제품을 비교하는 네 기준</a></li>
+<li><a href="chapters/ch10.html#rule-docs">규칙 문서 비교</a></li>
+<li><a href="chapters/ch10.html#permissions">권한과 격리 비교</a></li>
+<li><a href="chapters/ch10.html#choice">제품 선택 기준</a></li>
+<li><a href="chapters/ch10.html#example">Codex와 Claude Code의 정책 설정</a></li>
+<li><a href="chapters/ch10.html#fail">실패를 예방하는 장치</a></li>
+<li><a href="chapters/ch10.html#check">설정과 결과의 확인 방법</a></li>
+<li><a href="chapters/ch10.html#revision-application">제품 사용과 하네스 직접 구현의 선택</a></li>
+<li><a href="chapters/ch10.html#principle">설계 원칙과 점검 질문</a></li>
+</ul></div>
+<p><a href="chapters/epilogue.html"><b>마치며</b></a></p>
+<p><b>부록</b></p>
+<ul><li><a href="appendix/terms.html">용어 풀이</a></li><li><a href="appendix/practice.html">실습</a></li><li><a href="appendix/references.html">참고 문헌</a></li></ul>
+</div>
 <h2 id="goals">이 책의 목표</h2>
 <p>이 책은 열 개 장으로 이루어집니다. 장마다 끝까지 읽은 뒤 할 수 있는 일을 목표로 정했습니다. 책의 목적과 읽는 순서는 <a href="chapters/prologue.html#order">시작하며</a>에 있습니다.</p>
 <figure class="fig"><div class="table-wrap"><table><colgroup><col class="w40"><col></colgroup>
@@ -76,6 +214,7 @@
 <footer class="site-foot">하네스 엔지니어링: 모델을 에이전트로 만드는 설계 — 프롬프트, 컨텍스트, 하네스로 에이전트 설계하기</footer>
 </main>
 <aside class="pagetoc" aria-label="이 페이지"><h2>이 페이지</h2><ol>
+<li><a href="#contents">목차</a></li>
 <li><a href="#goals">이 책의 목표</a></li>
 </ol></aside>
 </div>
