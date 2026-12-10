@@ -52,6 +52,59 @@ APPROVED_SVG_STYLE_CHANGES = {
   ]
 }
 
+# Exact semantic corrections for fig-3-1 and fig-6-1; only the listed SVG changes are accepted.
+# Do not reset the reference baseline or skip the SVG comparison.
+REVIEW_SVG_SEMANTIC_CHANGES = {
+  "chapters/ch03.html": [
+    [
+      "작업 단위별 통과 값 변경</text>",
+      "작업 단위별 통과 값 변경 조건</text>"
+    ],
+    [
+      "커밋 확인 뒤</text>",
+      "커밋 성공 확인 후</text>"
+    ],
+    [
+      ">검토 보고</text><text x=\"480\" y=\"623\"",
+      ">공통 검토 및 승인</text><text x=\"480\" y=\"623\""
+    ],
+    [
+      "커밋 승인 + 완료 판정 → 다음 작업</text>",
+      "검토 보고, 커밋 승인 (작업별 시점 적용)</text>"
+    ],
+    [
+      "<path d=\"M480 516 L480 558\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#fig-3-1-b)\" id=\"fig-3-1-design-23\"/>",
+      ""
+    ],
+    [
+      "작업 2는 승인자가 commit 확인 뒤 true, 작업 3과 4는 검사 기준 충족 시 구현 에이전트가 true, 작업 5는 시나리오 승인 후 승인자가 true로 변경한다. 검토 보고와 commit 승인 후 다음 작업으로 진행하며",
+      "작업 2는 승인자가 commit 성공 확인 후 true, 작업 3과 4는 검사 기준 충족 시 구현 에이전트가 true, 작업 5는 시나리오 승인 후 승인자가 true로 변경한다. 공통 검토 및 승인은 각 작업의 조건에 맞는 시점에 적용하며"
+    ]
+  ],
+  "chapters/ch06.html": [
+    [
+      "미통과 첫 단위를 선택하고, 확인 결과에 따라 반복 또는 중단</text>",
+      "미통과 단위를 선택하고, 확인 결과에 따라 반복 또는 종료</text>"
+    ],
+    [
+      "통과 값 false</text>",
+      "통과 값 false 확인</text>"
+    ],
+    [
+      "첫 단위</text>",
+      "목록 조회</text>"
+    ],
+    [
+      "<path class=\"flow-edge\" d=\"M618 206 L618 248\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linejoin=\"round\" marker-end=\"url(#fig-6-1-b)\" id=\"fig-6-1-design-15\"/>",
+      "<path class=\"flow-edge\" d=\"M618 206 L618 248\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linejoin=\"round\" marker-end=\"url(#fig-6-1-b)\" id=\"fig-6-1-design-15\"/><rect id=\"fig-6-1-complete\" x=\"794\" y=\"140\" width=\"138\" height=\"66\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#78716C\" stroke-width=\"1.6\"/><text id=\"fig-6-1-complete-t1\" x=\"863\" y=\"166.5\" font-family=\"Pretendard, Malgun Gothic, Noto Sans CJK KR, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#2B2A26\" text-anchor=\"middle\">전체 완료</text><text id=\"fig-6-1-complete-t2\" x=\"863\" y=\"193.5\" font-family=\"Pretendard, Malgun Gothic, Noto Sans CJK KR, sans-serif\" font-size=\"20\" font-weight=\"400\" fill=\"#625D52\" text-anchor=\"middle\">종료</text><path id=\"fig-6-1-complete-edge\" class=\"flow-edge\" d=\"M764 173 L794 173\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linejoin=\"round\" marker-end=\"url(#fig-6-1-b)\"/><text id=\"fig-6-1-complete-label\" x=\"779\" y=\"132\" font-family=\"Pretendard, Malgun Gothic, Noto Sans CJK KR, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#0284c7\" text-anchor=\"middle\">없음</text><text id=\"fig-6-1-continue-label\" x=\"655\" y=\"234\" font-family=\"Pretendard, Malgun Gothic, Noto Sans CJK KR, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#0284c7\" text-anchor=\"middle\">있음</text>"
+    ],
+    [
+      "오른쪽 첫 미통과 단위를 선택해 수행하고 기준을 확인한다.",
+      "오른쪽 첫 미통과 단위를 찾고, 없으면 전체 완료로 종료하며, 있으면 수행하고 기준을 확인한다."
+    ]
+  ]
+}
+
 def expected_svg_source(old, path):
     for before, after in APPROVED_SVG_STYLE_CHANGES.get(path, []):
         need(old.count(before) == 1, f"approved SVG style baseline mismatch: {path}")
@@ -65,6 +118,11 @@ def expected_svg_source(old, path):
         after = 'font-family="Pretendard, Malgun Gothic, Noto Sans CJK KR, sans-serif"'
         need(matches[0].count(before) == 33, "fig-5-1 baseline font attribute count mismatch")
         old = old.replace(matches[0], matches[0].replace(before, after), 1)
+    for before, after in REVIEW_SVG_SEMANTIC_CHANGES.get(path, []):
+        # aria-label is present on the wrapper and SVG, other edits are unique.
+        expected_count = 2 if before.startswith(("작업 2는 승인자가", "오른쪽 첫 미통과")) else 1
+        need(old.count(before) == expected_count, f"semantic SVG baseline mismatch: {path}: {before[:40]}")
+        old = old.replace(before, after)
     return old
 
 def pre(s):
@@ -142,7 +200,7 @@ for issue in sorted(new_problems):
     print("LOCAL_REVIEW", *issue)
 need(not (new_problems - old_problems), f"new local link/anchor problems: {new_problems-old_problems}")
 print(f"LOCAL_LINK_REVIEW: {len(new_problems)} existing findings; 0 newly introduced")
-print(f"MANUSCRIPT_INVARIANTS: {len(paths)} source pages, {sections} chapter sections, {tables} numbered tables, {figures} numbered figures, original pre/citation keys preserved; SVG exact baseline plus two F3 style corrections and fig-5-1 font correction")
+print(f"MANUSCRIPT_INVARIANTS: {len(paths)} source pages, {sections} chapter sections, {tables} numbered tables, {figures} numbered figures, original pre/citation keys preserved; SVG exact baseline plus prior style/font corrections and two scoped semantic corrections")
 
 # Actual baseline and controlled checker failure/restoration test, not product-driven lab completion.
 source = ROOT / "examples/expense-app"
