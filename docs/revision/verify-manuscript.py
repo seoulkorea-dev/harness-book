@@ -152,7 +152,14 @@ for p in paths:
     old = baseline("src/" + p)
     # Preserve approved code / prompt content, source figure IDs, and section identifiers.
     need(pre(src) == pre(old), f"changed pre contents: {p}")
-    need(re.findall(r'<(?:h2|h3)\b[^>]*id="([^"]+)"', src) == re.findall(r'<(?:h2|h3)\b[^>]*id="([^"]+)"', old), f"changed section ID: {p}")
+    source_section_ids = re.findall(r'<(?:h2|h3)\b[^>]*id="([^"]+)"', src)
+    baseline_section_ids = re.findall(r'<(?:h2|h3)\b[^>]*id="([^"]+)"', old)
+    if p == "chapters/ch03.html":
+        # Author-requested reading-order revision: only this exact heading move and one subsection are allowed.
+        need(baseline_section_ids == ["design-overview","example","specification","spec","purpose","input","stop","approval","files","work-design","work-units","acceptance-design","criteria","completed-spec","implementation","permission-details","settings-example","reviewer-example","check","verification-limits","practical-design","revision-application","publishing-design","harness-improvement","principle"], "ch03 baseline heading IDs changed")
+        need(source_section_ids == ["design-overview","example","specification","spec","purpose","input","stop","approval","work-design","work-units","acceptance-design","criteria","unit-completion","files","completed-spec","implementation","permission-details","settings-example","reviewer-example","check","verification-limits","practical-design","revision-application","publishing-design","harness-improvement","principle"], "ch03 approved heading sequence changed")
+    else:
+        need(source_section_ids == baseline_section_ids, f"changed section ID: {p}")
     need(re.findall(r'<svg\b[\s\S]*?</svg>', src) == re.findall(r'<svg\b[\s\S]*?</svg>', expected_svg_source(old, p)), f"changed SVG: {p}")
     need(Scan(src).cites == Scan(old).cites, f"changed citation keys: {p}")
     f = re.findall(r'<figure\b[^>]*id="(fig-[^"]+)"', src)
