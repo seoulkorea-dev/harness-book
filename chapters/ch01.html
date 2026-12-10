@@ -64,13 +64,13 @@
 <ul><li><b>실행</b>: 모델은 명령을 직접 실행하지 않습니다. 실행할 도구와 입력은 모델이 요청하고, 실행은 모델을 호출한 프로그램이 맡습니다<sup class="cite"><a href="../appendix/references.html#bib-3">3</a></sup>.</li><li><b>기억</b>: 모델은 요청 사이의 대화를 기억하지 않습니다. Anthropic의 메시지 API를 기본 방식으로 호출할 때는 프로그램이 새 요청마다 필요한 이전 대화를 다시 담아 보냅니다. API가 대화 상태를 관리하는 별도 기능을 사용한다면 전달 방식은 달라질 수 있습니다<sup class="cite"><a href="../appendix/references.html#bib-5">5</a></sup>. 대화가 길어져 컨텍스트 윈도의 한도에 가까워지면 프로그램은 이전 대화를 줄여야 합니다. 예를 들어 Anthropic의 에이전트 제품인 Claude Code는 오래된 도구 출력을 먼저 지우고, 필요하면 이전 대화를 요약합니다<sup class="cite"><a href="../appendix/references.html#bib-6">6</a></sup>.</li><li><b>결과 받기</b>: 모델은 도구 실행 결과를 직접 받지 못합니다. 프로그램이 결과를 돌려주어야 모델이 그 결과를 읽고 다음 판단을 합니다.</li></ul>
 <p>모델 바깥에서 실행을 맡는다는 설명에는 예외처럼 보이는 경우가 있습니다. 웹 검색처럼 Anthropic 서버가 실행하는 도구가 있습니다. 이때 모델은 실행을 요청하고, 실행은 서버의 프로그램이 맡습니다<sup class="cite"><a href="../appendix/references.html#bib-3">3</a></sup>.</p>
 <p>업무를 끝까지 맡기려면 프로그램의 실행, 기억, 결과 받기 기능에 더해 모델 바깥에서 작업 진행, 실행 범위, 검증의 세 가지를 정해야 합니다.</p>
-<ul><li><b>작업 진행</b>: 모델은 요청 하나에 응답 하나를 만들고 멈춥니다. 작업이 끝날 때까지 판단과 도구 실행을 반복하게 하는 장치가 모델 바깥에 있어야 합니다.</li><li><b>실행 범위</b>: 모델이 요청한 실행을 어디까지 허용할지 정해야 합니다. 범위는 권한 규칙(Permission Rule)과 격리로 정합니다. 권한 규칙은 도구 호출을 허용, 확인 요청, 금지로 나눠 정한 규칙입니다. 격리는 에이전트가 실행한 명령이 팀이 정한 폴더 밖의 파일이나 네트워크에 닿지 못하게 운영 체제가 막는 일입니다. 격리의 수단에는 셸 명령에 거는 샌드박스(Sandbox)와, 컨테이너나 가상 머신 같은 격리된 실행 환경이 있습니다.</li><li><b>검증</b>: 결과를 받아들이기 전에 기준에 맞는지 확인하는 일입니다. 작업한 모델의 완료 보고만으로는 충분하지 않아, 모델 바깥에 정해 둔 검사가 판정해야 합니다<sup class="cite"><a href="../appendix/references.html#bib-7">7</a></sup>.</li></ul>
+<ul><li><b>작업 진행</b>: 모델은 호출마다 응답을 생성합니다. 판단과 도구 실행을 반복하고, 완료 기준이나 실행 한도에 따라 반복을 멈추는 장치는 모델 바깥에 있어야 합니다.</li><li><b>실행 범위</b>: 모델이 요청한 실행을 어디까지 허용할지 정해야 합니다. 범위는 권한 규칙(Permission Rule)과 격리로 정합니다. 권한 규칙은 도구 호출을 허용, 확인 요청, 금지로 나눠 정한 규칙입니다. 격리는 에이전트가 실행한 명령이 팀이 정한 폴더 밖의 파일이나 네트워크에 닿지 못하게 운영 체제가 막는 일입니다. 격리의 수단에는 셸 명령에 거는 샌드박스(Sandbox)와, 컨테이너나 가상 머신 같은 격리된 실행 환경이 있습니다.</li><li><b>검증</b>: 결과를 받아들이기 전에 기준에 맞는지 확인하는 일입니다. 작업한 모델의 완료 보고만으로는 충분하지 않아, 모델 바깥에 정해 둔 검사가 판정해야 합니다<sup class="cite"><a href="../appendix/references.html#bib-7">7</a></sup>.</li></ul>
 <p>모델만 호출하면 답 한 번으로 끝나지만, 실행과 기억, 결과 받기가 맞물리면 판단과 실행을 여러 번 이어 갈 수 있습니다. 여기에 작업 진행, 실행 범위, 검증을 관리하는 장치를 더한 모델 바깥의 실행 체계가 하네스입니다. 표 1-1은 모델만 호출할 때와 하네스 안에서 일할 때를 이 여섯 항목으로 비교합니다. 모델의 자율 수행 범위는 모델만 호출했을 때 가능한 일이며, 하네스의 보완 방식은 그 한계를 보완하는 실행 기능입니다.</p>
 <figure class="fig" id="tbl-1-1"><figcaption class="table-title"><b class="caption-number">표 1-1.</b> <span class="caption-title">모델만 호출할 때와 하네스 안에서 일할 때의 차이</span></figcaption><div class="table-wrap"><table class="fit-1"><thead><tr><th style="width:22%;white-space:nowrap">구분</th><th>모델의 자율 수행 범위</th><th>하네스의 보완 방식</th></tr></thead><tbody>
 <tr><td style="white-space:nowrap">실행</td><td>실행할 도구와 입력을 요청으로 출력하는 데서 멈춤</td><td>요청된 도구를 실행</td></tr>
 <tr><td style="white-space:nowrap">기억</td><td>이번 입력에 담긴 대화만 참고</td><td>대화 이력을 입력에 다시 포함하고, 한도에 가까워지면 이전 대화를 줄임</td></tr>
 <tr><td style="white-space:nowrap">결과 받기</td><td>도구 실행 결과를 직접 받지 못함</td><td>도구 결과를 모델에 돌려줌</td></tr>
-<tr><td style="white-space:nowrap">작업 진행</td><td>응답 한 번을 생성하고 멈춤</td><td>작업이 끝날 때까지 판단과 도구 실행을 반복</td></tr>
+<tr><td style="white-space:nowrap">작업 진행</td><td>응답 한 번을 생성하고 멈춤</td><td>완료 기준과 실행 한도에 따라 판단과 도구 실행을 반복</td></tr>
 <tr><td style="white-space:nowrap">실행 범위</td><td>실행 범위를 정하는 장치 없이 요청을 출력</td><td>권한 규칙과 격리로 제한</td></tr>
 <tr><td style="white-space:nowrap">검증</td><td>결과가 기준에 맞는지 판정하는 장치 없음</td><td>설정에 정한 검사를 실행</td></tr>
 </tbody></table></div><div class="table-note"><ul class="capnote"><li>앞의 세 행은 모델 혼자 할 수 없는 일, 뒤의 세 행은 업무를 맡기려고 정할 일</li></ul></div></figure>
@@ -325,7 +325,7 @@
 <p>하네스를 설계하면 모델에 넘기는 입력도 함께 정해집니다. <span class="sentence-lead">하네스가 루프마다</span> 모델에 넘기는 입력은 앞에서 본 컨텍스트이고, 그 일부는 사용자가 작업마다 직접 작성합니다.</p>
 <p>프롬프트(Prompt)는 사용자가 이번 작업에 입력하는 요청입니다. 일반적으로 프롬프트는 모델에 주는 지시문 전체를 가리키지만, 여기서는 사용자가 작업마다 직접 작성하는 부분과 하네스가 미리 정해 두는 부분을 나눠 설계하려고 범위를 좁힙니다. 그래서 제품이 미리 포함하는 시스템 프롬프트는 이름에 프롬프트가 들어가도 컨텍스트로 분류하고, 프롬프트는 컨텍스트의 일부가 됩니다. 규칙 문서는 팀이 하네스의 설정으로 정하는 파일이고, 그 내용이 모델에 넘어가면 컨텍스트가 됩니다.</p>
 <p>프롬프트와 컨텍스트는 하네스가 넘기는 입력이지만, 설계할 때 답해야 할 질문이 하네스와 다릅니다. 프롬프트 설계는 이번 작업의 요청을, 컨텍스트 설계는 모델에 넘길 정보와 그 시점을, 하네스 설계는 실행할 동작, 허용 범위, 확인 방법의 세 가지를 정합니다. 그래서 프롬프트, 컨텍스트, 하네스를 묶어 세 설계 층이라고 합니다. 모델은 공급사가 제공하고, 팀은 그 가운데 하나를 선택합니다. 공급사는 모델을 개발해 제공하는 회사입니다. 세 설계 층은 제품이 정한 기본값 위에서 사용자와 팀이 설계합니다.</p>
-<p>표 1-5는 모델과 세 설계 층을 제어 주체, 작용 범위, 수행 작업의 세 가지 기준으로 정리합니다. 제어 주체는 그 층을 정하는 쪽, 작용 범위는 그 층이 작용하는 범위, 수행 작업은 제어 주체가 그 층에서 하는 일입니다.</p>
+<p>표 1-5는 모델과 세 설계 층을 제어 주체, 실행 영역, 수행 작업의 세 가지 기준으로 정리합니다. 제어 주체는 그 층을 정하는 쪽, 실행 영역은 그 층이 작용하는 범위, 수행 작업은 제어 주체가 그 층에서 하는 일입니다.</p>
 <figure class="fig" id="tbl-1-5"><figcaption class="table-title"><b class="caption-number">표 1-5.</b> <span class="caption-title">모델과 세 설계 층의 제어 주체</span></figcaption><div class="table-wrap"><table class="fit-1"><thead><tr><th>기술 요소</th><th>제어 주체</th><th>실행 영역</th><th>수행 작업</th></tr></thead><tbody>
 <tr><td>모델</td><td>공급사</td><td>판단과 응답 생성</td><td>모델 개발과 개선</td></tr>
 <tr><td>프롬프트</td><td>사용자</td><td>이번 작업의 요청</td><td>요청할 목적과 형식 작성</td></tr>
@@ -384,9 +384,10 @@
 <figure class="fig" id="tbl-1-8"><figcaption class="table-title"><b class="caption-number">표 1-8.</b> <span class="caption-title">하네스의 일을 확인하는 위치</span></figcaption><div class="table-wrap"><table class="fit-1"><thead><tr><th>확인 항목</th><th>확인 방법</th><th>확인 기준</th></tr></thead><tbody>
 <tr><td>입력 컨텍스트</td><td>Claude Code의 <code>/context</code>(항목별 분류가 접혀 있으면 <code>/context all</code>)</td><td>시스템 프롬프트, 도구 정의, 규칙 문서(CLAUDE.md, 파일이 있을 때)의 토큰 수가 항목별로 보임</td></tr>
 <tr><td>권한 규칙</td><td>Claude Code의 <code>/permissions</code></td><td>allow, ask, deny 규칙이 보임</td></tr>
-<tr><td>종료 사유</td><td>Agent SDK 결과 메시지의 subtype 값</td><td>success(정상 완료), error_max_turns, error_max_budget_usd, error_during_execution으로 구분됨</td></tr>
+<tr><td>종료 사유</td><td>Agent SDK 결과 메시지의 subtype 값</td><td>success(루프의 정상 종료), error_max_turns, error_max_budget_usd, error_during_execution 등이 있음</td></tr>
 <tr><td>세션 사용량</td><td>Claude Code의 <code>/usage</code></td><td>API 사용자는 세션의 토큰 사용량과 정가 기준 추정 금액(청구 금액과 다를 수 있음), 구독 사용자는 요금제 사용량이 보임</td></tr>
 </tbody></table></div><div class="table-note"><ul class="capnote"><li>기준이 보이지 않는 행은 해당 설정을 다시 확인할 곳</li></ul></div></figure>
+<p>Agent SDK의 success는 실행 루프가 정상 종료되었다는 뜻입니다. 업무 결과가 별도의 완료 기준을 충족했는지는 검사 출력과 산출물로 확인합니다.</p>
 <h2 id="compare-runs">코드로 살펴보는 에이전트 루프</h2>
 <span id="revision-practice"></span><span id="revision-deep-dive"></span>
 <p>앞 절에서는 설정과 실행 결과를 확인하는 방법을 살펴봤습니다. <span class="sentence-lead">여기서는</span> 모델 API나 외부 서비스를 호출하지 않는 독립 교육용 모의 실행 예제로 에이전트 루프를 확인합니다. run은 모의 모델의 행동과 종료 조건을 처리하는 함수이고, dispatch는 등록된 조회 기능과 허용 목록을 확인한 뒤 인자를 검사하고 결과를 반환합니다. PROJECTS는 조회 대상인 고정된 프로젝트 목록입니다.</p>
