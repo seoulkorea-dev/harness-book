@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 
 const out = 'review-output';
 await mkdir(out, { recursive: true });
-const paths = ['index.html','chapters/prologue.html', ...Array.from({length:10},(_,i)=>'chapters/ch'+String(i+1).padStart(2,'0')+'.html'), 'chapters/epilogue.html','appendix/terms.html','appendix/practice.html'];
+const paths = ['index.html','chapters/prologue.html', ...Array.from({length:10},(_,i)=>'chapters/ch'+String(i+1).padStart(2,'0')+'.html'), 'chapters/epilogue.html','appendix/terms.html','appendix/practice.html','appendix/references.html'];
 const browser = await chromium.launch({headless:true});
 const page = await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
 const report = {commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),proof:{size:'182 x 257 mm (JIS B5)',margin:'12 mm top, 15 mm sides and bottom',note:'Browser proof only; not a final POD interior.'},pages:[],issues:[]};
@@ -156,6 +156,8 @@ try {
     await page.setViewportSize({width:Math.floor(152*96/25.4),height:1000});
     await page.emulateMedia({media:'print'});
     await page.evaluate(async()=>{await document.fonts.ready; window.layoutBookTables?.();});
+    const printTypography=await page.evaluate(()=>({body:getComputedStyle(document.body).fontSize,lineHeight:getComputedStyle(document.body).lineHeight,table:document.querySelector('article table')?getComputedStyle(document.querySelector('article table')).fontSize:null,heading:document.querySelector('article h2')?getComputedStyle(document.querySelector('article h2')).fontSize:null,code:document.querySelector('article pre:not(.prompt-input)')?getComputedStyle(document.querySelector('article pre:not(.prompt-input)')).fontSize:null,prompt:document.querySelector('article pre.prompt-input')?getComputedStyle(document.querySelector('article pre.prompt-input')).fontSize:null}));
+    console.log('PRINT_TYPOGRAPHY '+path+' '+JSON.stringify(printTypography));
     const b5Tables=await inspectTables(page,'b5-print-width-preview');
     const b5Prose=await inspectSentenceStarts(page,'b5-print-width-preview');
     // Keep B5 print media and viewport for the actual PDF proof.
@@ -172,7 +174,7 @@ try {
     const info=execFileSync('pdfinfo',[pdf],{encoding:'utf8'});
     const count=Number(info.match(/^Pages:\s+(\d+)/m)?.[1]);
     if(!count)throw new Error('PDF page count unavailable: '+path);
-    report.pages.push({path,pdfPages:count,figures,tables:[...webTables,...b5Tables],prose:[webProse,b5Prose]});
+    report.pages.push({path,pdfPages:count,printTypography,figures,tables:[...webTables,...b5Tables],prose:[webProse,b5Prose]});
     for(const result of [webProse,b5Prose])for(const issue of result.issues)report.issues.push({type:'SENTENCE_START_ORPHAN',path,...issue});
     console.log('PROSE_SCAN '+path+' '+JSON.stringify([webProse,b5Prose].map(x=>({mode:x.mode,paragraphs:x.inspected,boundaries:x.boundaries,issues:x.issues.length}))));
   }

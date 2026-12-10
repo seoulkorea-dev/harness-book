@@ -365,3 +365,17 @@ pre.prompt-input { background: #f7f7f7; border: 1px solid #d1d5db; }
   .example-label { color: #000; break-after: avoid; }
   pre.prompt-input { font-size: 9pt; }
 }
+
+/* Review proof typography: preserve the existing interior specification.
+   Final publisher margins and binding are determined separately. */
+@media print {
+  body { font-size: 10pt; line-height: 17pt; }
+  article .lead, article .claim { font-size: 10pt; line-height: 17pt; }
+  article h2, article h3 { font-size: 12pt; }
+  article table { font-size: 9pt; }
+  article pre { font-size: 8.5pt; }
+  article pre code { font-size: inherit; }
+  article pre.prompt-input { font-size: 9pt; }
+  article .example-label { font-size: 10pt; }
+  article figure.fig figcaption, article figure.fig[id^="tbl-"] .table-note { font-size: 9pt; }
+}
