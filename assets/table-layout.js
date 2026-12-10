@@ -2,7 +2,8 @@
 (() => {
   const selector = 'article figure[id^="tbl-"] table';
   // Explicit semantic classification, not a fixed ratio or character count.
-  const itemCounts = {'tbl-1-5':2,'tbl-1-7':2,'tbl-2-6':2,'tbl-10-1':2};
+  const itemCounts = Object.freeze({'tbl-1-5':2,'tbl-1-7':2,'tbl-2-6':2,'tbl-10-1':2});
+  window.bookTableItemCounts = itemCounts;
   function logicalRows(table) {
     const occupancy = [];
     return [...table.rows].map((row, ri) => {

@@ -27,6 +27,37 @@ def run(args, cwd=ROOT, expected=0):
 def baseline(path):
     return run(["git", "show", f"{BASE}:{path}"]).stdout
 
+# Exact, narrowly scoped F-015 correction approved within the whole-book revision.
+# All other SVG content remains byte-identical to the original baseline.
+APPROVED_SVG_STYLE_CHANGES = {
+  "chapters/ch01.html": [
+    [
+      "<rect x=\"80\" y=\"320\" width=\"190\" height=\"76\" rx=\"8\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.6\" stroke-dasharray=\"7 5\" id=\"fig-1-3-design-13\"/>",
+      "<rect x=\"80\" y=\"320\" width=\"190\" height=\"76\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#78716C\" stroke-width=\"1.6\" id=\"fig-1-3-design-13\"/><path d=\"M80 354 V328 Q80 320 88 320 H262 Q270 320 270 328 V354 Z\" fill=\"#625D52\" id=\"fig-1-3-f3-header\"/>"
+    ],
+    [
+      "<text x=\"175\" y=\"349\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\" font-size=\"20\" fill=\"#2B2A26\" text-anchor=\"middle\" id=\"fig-1-3-design-14\">",
+      "<text x=\"175\" y=\"345\" font-weight=\"700\" font-family=\"Pretendard, sans-serif\" font-size=\"22\" fill=\"#FFFFFF\" text-anchor=\"middle\" id=\"fig-1-3-design-14\">"
+    ]
+  ],
+  "chapters/ch06.html": [
+    [
+      "<rect x=\"708\" y=\"609\" width=\"224\" height=\"64\" rx=\"10\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.6\" stroke-dasharray=\"7 5\" id=\"fig-6-1-design-23\"/>",
+      "<rect x=\"708\" y=\"609\" width=\"224\" height=\"64\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#78716C\" stroke-width=\"1.6\" id=\"fig-6-1-design-23\"/><path d=\"M708 642 V619 Q708 609 718 609 H922 Q932 609 932 619 V642 Z\" fill=\"#625D52\" id=\"fig-6-1-f3-header\"/>"
+    ],
+    [
+      "<text id=\"fig-6-1-t32\" x=\"820.0\" y=\"634.5\" font-family=\"Pretendard, Malgun Gothic, Noto Sans CJK KR, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#2B2A26\" text-anchor=\"middle\">",
+      "<text id=\"fig-6-1-t32\" x=\"820.0\" y=\"633\" font-family=\"Pretendard, Malgun Gothic, Noto Sans CJK KR, sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#FFFFFF\" text-anchor=\"middle\">"
+    ]
+  ]
+}
+
+def expected_svg_source(old, path):
+    for before, after in APPROVED_SVG_STYLE_CHANGES.get(path, []):
+        need(old.count(before) == 1, f"approved SVG style baseline mismatch: {path}")
+        old = old.replace(before, after)
+    return old
+
 def pre(s):
     return re.findall(r"<pre\b[^>]*>([\s\S]*?)</pre>", s)
 
@@ -55,7 +86,7 @@ for p in paths:
     # Preserve approved code / prompt content, source figure IDs, and section identifiers.
     need(pre(src) == pre(old), f"changed pre contents: {p}")
     need(re.findall(r'<(?:h2|h3)\b[^>]*id="([^"]+)"', src) == re.findall(r'<(?:h2|h3)\b[^>]*id="([^"]+)"', old), f"changed section ID: {p}")
-    need(re.findall(r'<svg\b[\s\S]*?</svg>', src) == re.findall(r'<svg\b[\s\S]*?</svg>', old), f"changed SVG: {p}")
+    need(re.findall(r'<svg\b[\s\S]*?</svg>', src) == re.findall(r'<svg\b[\s\S]*?</svg>', expected_svg_source(old, p)), f"changed SVG: {p}")
     need(Scan(src).cites == Scan(old).cites, f"changed citation keys: {p}")
     f = re.findall(r'<figure\b[^>]*id="(fig-[^"]+)"', src)
     t = re.findall(r'<figure\b[^>]*id="(tbl-[^"]+)"', src)
@@ -102,7 +133,7 @@ for issue in sorted(new_problems):
     print("LOCAL_REVIEW", *issue)
 need(not (new_problems - old_problems), f"new local link/anchor problems: {new_problems-old_problems}")
 print(f"LOCAL_LINK_REVIEW: {len(new_problems)} existing findings; 0 newly introduced")
-print(f"MANUSCRIPT_INVARIANTS: {len(paths)} source pages, {sections} chapter sections, {tables} numbered tables, {figures} numbered figures, original pre/SVG/citation keys preserved")
+print(f"MANUSCRIPT_INVARIANTS: {len(paths)} source pages, {sections} chapter sections, {tables} numbered tables, {figures} numbered figures, original pre/citation keys preserved; SVG exact baseline plus two approved F3 style corrections")
 
 # Actual baseline and controlled checker failure/restoration test, not product-driven lab completion.
 source = ROOT / "examples/expense-app"

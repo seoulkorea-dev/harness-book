@@ -28,7 +28,8 @@ async function inspectTables(page, mode){
       const style=getComputedStyle(cell); const usable=cell.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight); labels.push({text:cell.innerText.trim(),lines:lines.length,nowrap:style.whiteSpace==='nowrap',overflow:Math.max(0,range.getBoundingClientRect().width-usable)});
     }
     const cells=Array.from(table.tHead?.rows[0]?.cells||[]);const widths=cells.map(c=>c.getBoundingClientRect().width);
-    const categoryCount=['tbl-1-7','tbl-2-6'].includes(id)?2:1;
+    if(!window.bookTableItemCounts)throw new Error('table item classification not loaded');
+    const categoryCount=Math.min(cells.length-1,window.bookTableItemCounts[id]||1);
     const logicalCells=[];const occupied=[];
     for(const [ri,row] of Array.from(table.rows).entries()){
       occupied[ri]??=[];let col=0;
@@ -40,7 +41,7 @@ async function inspectTables(page, mode){
         const rects=Array.from(range.getClientRects()).filter(r=>r.width>0.5&&r.height>0.5);
         const lines=[];for(const r of rects){if(!lines.some(y=>Math.abs(y-r.top)<Math.max(3,r.height*0.35)))lines.push(r.top);}
         const style=getComputedStyle(cell),usable=cell.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
-        if(span===1&&col<categoryCount)logicalCells.push({column:col+1,text:cell.innerText.trim(),lines:lines.length,overflow:Math.max(0,range.getBoundingClientRect().width-usable)});
+        if(span===1&&col<categoryCount)logicalCells.push({column:col+1,text:cell.innerText.trim(),lines:lines.length,nowrap:style.whiteSpace==='nowrap',overflow:Math.max(0,range.getBoundingClientRect().width-usable)});
         col+=span;
       }
     }
@@ -165,7 +166,7 @@ try {
       for(const label of table.labels){
         if(label.lines>1||!label.nowrap||label.overflow>2)report.issues.push({type:'TABLE_FIRST_COLUMN_WRAP',path,table:table.id,mode:table.mode,text:label.text,lines:label.lines,nowrap:label.nowrap});
       }
-      for(const cell of table.logicalCells||[])if(cell.column>1&&(cell.lines>1||cell.overflow>2))report.issues.push({type:'TABLE_CATEGORY_COLUMN_WRAP',path,table:table.id,mode:table.mode,text:'column '+cell.column+': '+cell.text});
+      for(const cell of table.logicalCells||[])if(cell.column>1&&(cell.lines>1||!cell.nowrap||cell.overflow>2))report.issues.push({type:'TABLE_CATEGORY_COLUMN_WRAP',path,table:table.id,mode:table.mode,text:'column '+cell.column+': '+cell.text});
       if(table.categoryCount===1&&table.equalColumnDiffPx>2)report.issues.push({type:'TABLE_WIDTH_REVIEW_CANDIDATE',path,table:table.id,mode:table.mode,text:'conditional equal-width review: '+table.equalColumnDiffPx.toFixed(1)+'px (not a failure)'});
       if(table.overflowPx>2)report.issues.push({type:'TABLE_HORIZONTAL_OVERFLOW',path,table:table.id,mode:table.mode,text:'overflow '+table.overflowPx.toFixed(1)+'px'});
     }
@@ -183,12 +184,13 @@ try {
   report.tableEqualWidthIssues=report.issues.filter(i=>i.type==='TABLE_WIDTH_REVIEW_CANDIDATE').length;
   report.tableWrapIssues=report.issues.filter(i=>i.type==='TABLE_FIRST_COLUMN_WRAP').length;
   report.tableOverflowIssues=report.issues.filter(i=>i.type==='TABLE_HORIZONTAL_OVERFLOW').length;
+  report.tableCategoryWrapIssues=report.issues.filter(i=>i.type==='TABLE_CATEGORY_COLUMN_WRAP').length;
   report.totalPages=report.pages.reduce((n,p)=>n+p.pdfPages,0);
   report.totalFigures=report.pages.reduce((n,p)=>n+p.figures.length,0);
   report.overlapCandidates=report.pages.reduce((n,p)=>n+p.figures.reduce((m,f)=>m+f.overlapCandidates.length,0),0);
   report.headerCrossingCandidates=report.pages.reduce((n,p)=>n+p.figures.reduce((m,f)=>m+(f.headerCrossingCandidates||[]).length,0),0);
   await writeFile(out+'/report.json',JSON.stringify(report,null,2));
-  const summary='B5 browser proof: '+report.totalPages+' pages; '+report.totalFigures+' SVGs; '+report.issues.filter(i=>i.type==='SVG_TEXT_OUTSIDE_VIEWBOX').length+' SVG text boundary violations; '+report.totalTables+' tables; '+report.tableWrapIssues+' first-column wrapping issues; '+report.tableOverflowIssues+' table width warnings; '+report.tableEqualWidthIssues+' conditional table width review candidates; '+report.sentenceStartIssues+' sentence start orphan candidates; '+report.overlapCandidates+' text overlap candidates; '+report.headerCrossingCandidates+' header crossing candidates (manual review required).';
+  const summary='B5 browser proof: '+report.totalPages+' pages; '+report.totalFigures+' SVGs; '+report.issues.filter(i=>i.type==='SVG_TEXT_OUTSIDE_VIEWBOX').length+' SVG text boundary violations; '+report.totalTables+' tables; '+report.tableWrapIssues+' first-column wrapping issues; '+report.tableCategoryWrapIssues+' category-column wrapping issues; '+report.tableOverflowIssues+' table width warnings; '+report.tableEqualWidthIssues+' conditional table width review candidates; '+report.sentenceStartIssues+' sentence start orphan candidates; '+report.overlapCandidates+' text overlap candidates; '+report.headerCrossingCandidates+' header crossing candidates (manual review required).';
   console.log(summary);
   console.log('::notice title=Review metrics::'+summary);
   for(const issue of report.issues)console.log('::warning title='+issue.type+'::'+issue.path+' '+(issue.figure||issue.table||('paragraph '+issue.paragraph))+' '+(issue.mode||'')+' '+issue.text.replaceAll('\n',' '));

@@ -385,3 +385,11 @@ pre.prompt-input { background: #f7f7f7; border: 1px solid #d1d5db; }
   article h2, article h3 { break-after: avoid; page-break-after: avoid; }
   article pre.prompt-input, article .example-label + pre { break-inside: avoid; page-break-inside: avoid; }
 }
+
+/* Print the book content, not web-only navigation; preserve whole question lists. */
+@media print {
+  .site-foot { display: none !important; }
+  article #principle ~ ol { break-inside: avoid; page-break-inside: avoid; }
+  article ol.bib li { break-inside: avoid; page-break-inside: avoid; }
+  article ol.bib a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; color: #2B2A26; overflow-wrap: anywhere; }
+}
