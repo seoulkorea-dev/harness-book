@@ -24,4 +24,8 @@ jobs:
             assets/
             src/
             index.html
+            research/bibliography.json
+            docs/BOOK_SPEC.md
+            docs/revision/COPYRIGHT_REVIEW.md
+            docs/revision/EDITORIAL_STANDARD.md
           retention-days: 7
