@@ -379,3 +379,9 @@ pre.prompt-input { background: #f7f7f7; border: 1px solid #d1d5db; }
   article .example-label { font-size: 10pt; }
   article figure.fig figcaption, article figure.fig[id^="tbl-"] .table-note { font-size: 9pt; }
 }
+
+/* Keep section openings and copyable short inputs with their labels in print. */
+@media print {
+  article h2, article h3 { break-after: avoid; page-break-after: avoid; }
+  article pre.prompt-input, article .example-label + pre { break-inside: avoid; page-break-inside: avoid; }
+}
