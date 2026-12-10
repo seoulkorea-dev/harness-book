@@ -366,11 +366,11 @@ pre.prompt-input { background: #f7f7f7; border: 1px solid #d1d5db; }
   pre.prompt-input { font-size: 9pt; }
 }
 
-/* Review proof typography: preserve the existing interior specification.
+/* Review proof typography: apply author-approved 10.5pt body size.
    Final publisher margins and binding are determined separately. */
 @media print {
-  body { font-size: 10pt; line-height: 17pt; }
-  article .lead, article .claim { font-size: 10pt; line-height: 17pt; }
+  body { font-size: 10.5pt; line-height: 17pt; }
+  article .lead, article .claim { font-size: 10.5pt; line-height: 17pt; }
   article h2, article h3 { font-size: 12pt; }
   article table { font-size: 9pt; }
   article pre { font-size: 8.5pt; }
