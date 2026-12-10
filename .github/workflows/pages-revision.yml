@@ -71,7 +71,7 @@ jobs:
               records.append({'path': str(rel), 'figures': len(figures), 'tables': len(tables)})
           # Verify practice 7/8 cross-references point to the intended sections.
           practice = (target / 'appendix/practice.html').read_text(encoding='utf-8')
-          expected_practice = {'ch07': '실행 결과를 검증하는 자동 검사', 'ch08': '상태 관리와 체크포인트', 'ch09': '가드레일을 실행 경계에 배치하기'}
+          expected_practice = {'ch08': '상태 관리와 체크포인트', 'ch09': '가드레일을 실행 경계에 배치하기'}
           for chapter, heading in expected_practice.items():
               href = f'../chapters/{chapter}.html#revision-practice'
               if practice.count(f'href="{href}"') != 1:
@@ -81,6 +81,11 @@ jobs:
                   raise SystemExit(f'Missing or duplicate practice anchor: {chapter}')
               if not re.search(r'<h2 id="revision-application">' + re.escape(heading) + r'</h2>\s*<span id="revision-practice"></span>', page):
                   raise SystemExit(f'Wrong practice anchor location: {chapter}')
+          ch7 = (target / 'chapters/ch07.html').read_text(encoding='utf-8')
+          if practice.count('href="../chapters/ch07.html#revision-practice"') != 1 or not re.search(r'<h2 id="check">설정과 결과의 확인 방법</h2>\s*<span id="revision-application"></span><span id="revision-practice"></span>', ch7):
+              raise SystemExit('Practice 7 must reference the common project verification section.')
+          if 'verify_count.py' in practice or 'harness_loop.py' in ch7 or '실행 제어의 평가 조건' in ch7:
+              raise SystemExit('Removed independent verification exercise still referenced.')
           print('Practice 7/8: all three cross-reference anchors verified.')
           bibliography = (target / 'appendix/references.html').read_text(encoding='utf-8')
           bib_ids = [int(n) for n in re.findall(r'id="bib-(\d+)"', bibliography)]
@@ -102,7 +107,6 @@ jobs:
           PY
       - name: Run independent revision exercise
         run: |
-          python3 revised/examples/revision-labs/verify_count.py
           python3 revised/examples/revision-labs/harness_loop.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
