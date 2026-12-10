@@ -356,3 +356,12 @@ figure.fig[id^="tbl-"] .table-note .capnote li { margin: .1rem 0; }
 
 /* Keep only reviewed short sentence openings together; no forced breaks. */
 .sentence-lead { white-space: nowrap; }
+
+/* Distinguish prompts from recorded, expected and illustrative results. */
+.example-label { color: #000; font-weight: 700; margin: 1rem 0 0.35rem; }
+.example-label + pre { margin-top: 0; }
+pre.prompt-input { background: #f7f7f7; border: 1px solid #d1d5db; }
+@media print {
+  .example-label { color: #000; break-after: avoid; }
+  pre.prompt-input { font-size: 9pt; }
+}
