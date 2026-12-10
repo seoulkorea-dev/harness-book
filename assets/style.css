@@ -273,7 +273,7 @@ ol.bib li:target { background: #e0f2fe; }
 
 .book-cover-sub { margin: 12px 0 0; padding-right: 8px; font-size: 15px; font-weight: 400; line-height: 1.375; color: #625D52; }
 
-.book-cover-edition { margin: 0; padding-top: 14px; border-top: 1px solid #EAEAE6; letter-spacing: 0.05em; color: #625D52; }
+.book-cover-edition { font-family: var(--font); margin: 0; padding-top: 14px; border-top: 1px solid #EAEAE6; letter-spacing: 0.05em; color: #625D52; }
 
 .book-cover-band { display: block; width: 100%; height: 28px; flex-shrink: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

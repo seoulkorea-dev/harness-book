@@ -56,6 +56,15 @@ def expected_svg_source(old, path):
     for before, after in APPROVED_SVG_STYLE_CHANGES.get(path, []):
         need(old.count(before) == 1, f"approved SVG style baseline mismatch: {path}")
         old = old.replace(before, after)
+    if path == "chapters/ch05.html":
+        # F-021/F-022: use the book font for fig-5-1; only 33 exact font attributes.
+        pattern = r'(<figure\b[^>]*id="fig-5-1"[^>]*>[\s\S]*?</figure>)'
+        matches = re.findall(pattern, old)
+        need(len(matches) == 1, "fig-5-1 baseline missing or duplicated")
+        before = 'font-family="Noto Sans CJK KR"'
+        after = 'font-family="Pretendard, Malgun Gothic, Noto Sans CJK KR, sans-serif"'
+        need(matches[0].count(before) == 33, "fig-5-1 baseline font attribute count mismatch")
+        old = old.replace(matches[0], matches[0].replace(before, after), 1)
     return old
 
 def pre(s):
@@ -133,7 +142,7 @@ for issue in sorted(new_problems):
     print("LOCAL_REVIEW", *issue)
 need(not (new_problems - old_problems), f"new local link/anchor problems: {new_problems-old_problems}")
 print(f"LOCAL_LINK_REVIEW: {len(new_problems)} existing findings; 0 newly introduced")
-print(f"MANUSCRIPT_INVARIANTS: {len(paths)} source pages, {sections} chapter sections, {tables} numbered tables, {figures} numbered figures, original pre/citation keys preserved; SVG exact baseline plus two approved F3 style corrections")
+print(f"MANUSCRIPT_INVARIANTS: {len(paths)} source pages, {sections} chapter sections, {tables} numbered tables, {figures} numbered figures, original pre/citation keys preserved; SVG exact baseline plus two F3 style corrections and fig-5-1 font correction")
 
 # Actual baseline and controlled checker failure/restoration test, not product-driven lab completion.
 source = ROOT / "examples/expense-app"
