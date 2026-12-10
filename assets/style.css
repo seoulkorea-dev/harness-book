@@ -393,3 +393,6 @@ pre.prompt-input { background: #f7f7f7; border: 1px solid #d1d5db; }
   article ol.bib li { break-inside: avoid; page-break-inside: avoid; }
   article ol.bib a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; color: #2B2A26; overflow-wrap: anywhere; }
 }
+
+/* Remove web-only trailing main spacing from paginated proof. */
+@media print { main { padding-bottom: 0 !important; } }
