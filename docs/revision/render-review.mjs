@@ -101,6 +101,9 @@ async function inspectSentenceStarts(page,mode){
 
 try {
   for(const path of paths){
+    // Reset the web environment for every page; the previous page ends in B5 print mode.
+    await page.setViewportSize({width:1440,height:1000});
+    await page.emulateMedia({media:'screen'});
     await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'networkidle'});
     await page.evaluate(async()=>{await document.fonts.ready; window.layoutBookTables?.();});
     const webTables=await inspectTables(page,'web');
