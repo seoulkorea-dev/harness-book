@@ -232,20 +232,12 @@
 </tbody></table></div><div class="table-note"><ul class="capnote"><li>설정 파일만으로는 알 수 없어 화면과 실행 결과로 구성 요소를 확인함</li></ul></div></figure>
 <p>도구가 컨텍스트를 차지하는 크기는 /context의 System tools 항목에서 볼 수 있고, MCP 서버를 연결했다면 MCP 도구의 크기는 MCP tools 항목에 표시됩니다<sup class="cite" data-ref="debug-config"></sup>.</p>
 <p>훅 목록에 있다는 것과 훅이 실행되었다는 것은 다릅니다. /hooks는 등록된 훅을 보여 주는 읽기 전용 목록이므로<sup class="cite" data-ref="hooks"></sup>, 실행 여부는 일부러 테스트가 실패하는 편집을 해서 대화 기록 보기(Ctrl+O)의 훅 오류 메시지로 확인합니다. 성공한 훅의 출력은 대화에 나타나지 않으므로, 실행 기록을 자세히 보려면 claude --debug로 실행합니다<sup class="cite" data-ref="hooks-guide"></sup>.</p>
-<h2 id="revision-application">독립 교육용 조회 예제: 도구 등록과 실행 권한 구현</h2>
+<h2 id="revision-application">도구 실행 조건의 설계</h2>
 <span id="revision-practice"></span><span id="revision-deep-dive"></span>
-<p>앞 절까지는 경비 정산 시스템 개편을 대상으로 다섯 구성 요소의 설정과 확인 방법을 살펴봤습니다. 이 절에서는 공통 프로젝트와 별개로 Chapter 1의 독립 교육용 조회 예제를 사용해 도구 등록과 권한 검사를 실행 장치에 어떻게 구현하는지 확인합니다. 모델 API나 외부 시스템을 호출하지 않는 모의 실행이며, 도구 요청은 이름과 인자로 구성합니다. 요청이 들어오면 먼저 등록된 기능과 권한을 확인하고, 그다음 인자의 형식을 검사합니다. 조회 기능이 외부 시스템에 연결되더라도 이 순서는 유지할 수 있습니다.</p><pre><code>def dispatch(call, allowed):
-    if call.name != "lookup" or call.name not in allowed:
-        return {"status": "denied"}
-    code = call.code
-    if not isinstance(code, str) or len(code) != 3:
-        return {"status": "invalid"}
-    if code not in PROJECTS:
-        return {"status": "not_found"}
-    return {"status": "ok", "code": code, "value": PROJECTS[code]}</code></pre><p>이 코드는 예제의 고정된 프로젝트 목록만 조회합니다. 이 예제에서는 lookup만 등록된 기능으로 처리합니다. 모델이 lookup을 요청하더라도 허용 목록에 없으면 실행하지 않으며, 다른 이름의 요청도 거부합니다. 운영 연동에서는 인자의 길이뿐 아니라 자료형, 허용 값, 접근 대상과 사용자 권한까지 검사해야 합니다. 서비스가 반환한 문자열은 다음 판단에 참고하는 자료입니다. 이 자료와 실행 권한을 부여하는 설정은 구분하여 다룹니다.</p><figure class="fig" id="tbl-2-6"><figcaption class="table-title"><b class="caption-number">표 2-6.</b> <span class="caption-title">도구 실행 조건의 판정 위치</span></figcaption><div class="table-wrap"><table class="fit-1"><thead><tr><th>검사</th><th>판정 위치</th><th>실패 시 동작</th></tr></thead><tbody><tr><td>등록 여부</td><td>하네스의 도구 목록</td><td>미등록 기능 실행 금지</td></tr>
+<p>경비 정산 프로젝트에서 프로젝트 코드 목록을 조회하거나 파일을 수정하는 작업에는 각각 다른 실행 조건이 필요합니다. 하네스는 사용할 도구가 등록되어 있는지, 해당 작업에 권한이 있는지 확인합니다. 입력의 자료형과 허용 값, 대상 서비스의 접근 권한도 검사합니다. 조회 결과를 다음 판단에 사용할 때는 필요한 항목이 포함되어 있는지 확인합니다. 표 2-6은 이 조건을 어느 지점에서 확인할지 정리한 것입니다.</p><figure class="fig" id="tbl-2-6"><figcaption class="table-title"><b class="caption-number">표 2-6.</b> <span class="caption-title">도구 실행 조건의 판정 위치</span></figcaption><div class="table-wrap"><table class="fit-1"><thead><tr><th>검사</th><th>판정 위치</th><th>실패 시 동작</th></tr></thead><tbody><tr><td>등록 여부</td><td>하네스의 도구 목록</td><td>미등록 기능 실행 금지</td></tr>
 <tr><td>권한</td><td>실행 장치와 대상 서비스</td><td>거부 결과 반환</td></tr>
 <tr><td>입력 형식</td><td>호출 직전</td><td>잘못된 인자 거부</td></tr>
-<tr><td>결과 형식</td><td>호출 직후</td><td>확인되지 않은 결과 사용 금지</td></tr></tbody></table></div><div class="table-note"><ul class="capnote"><li>운영 연동을 위한 일반 설계 기준이며, 앞의 모의 예제에는 결과 형식 검사가 구현되어 있지 않음</li></ul></div></figure><p>권한 제어를 설계할 때에는 모델이 읽는 규칙 문서와 실행 장치가 적용하는 허용 목록을 구분합니다. 예제는 읽기 기능만 구현하므로 쓰기 요청이 외부 상태를 바꾸지 않습니다. 고정된 형식으로 조회 결과를 반환하지만, 외부 서비스 응답의 형식을 별도로 검사하지는 않습니다. <span class="sentence-lead">운영 연동에서는</span> 결과의 자료형과 필수 항목을 검증하는 장치를 추가해야 합니다.</p>
+<tr><td>결과 형식</td><td>호출 직후</td><td>확인되지 않은 결과 사용 금지</td></tr></tbody></table></div><div class="table-note"><ul class="capnote"><li>운영 연동의 일반 설계 기준이며, 사용하는 제품과 대상 서비스에 따라 적용 장치를 선택함</li></ul></div></figure><p>이 프로젝트에서는 인사팀에서 갱신한 data/projects.csv를 읽고 승인된 범위의 파일만 수정하도록 설계합니다. 모델에 전달하는 규칙 문서와 실행 장치에 적용하는 권한 설정을 구분하고, 프로젝트 코드 값의 유효성은 정산 앱의 입력 검증과 수용 시험으로 확인합니다. 제품이 적용하는 권한과 업무 데이터의 유효성을 검사하는 기능은 역할이 다릅니다. Chapter 3에서 명세를 설정 파일로 옮기고 Chapter 7에서 검사 결과를 판정합니다.</p>
 <h2 id="publishing-case">실무 사례: 집필 실패에서 찾은 하네스 개선 장치</h2>
 <p>하네스는 작업을 거치며 점진적으로 보완하고 발전시키는 체계입니다. 반복되는 실패의 원인을 찾아 구성 요소에 방지 장치를 추가하며 개선합니다. 장치는 자동 검사 규칙이나 규칙 문서의 지침처럼 같은 실패가 되풀이되지 않도록 하네스에 추가한 설정입니다.</p><p>실패 유형마다 원인이 된 구성 요소를 찾아 방지 장치를 정했습니다. OpenAI의 "Harness engineering: leveraging Codex in an agent-first world" 글도 부족한 능력을 찾아 에이전트가 활용하고 실행 과정에서 강제할 수 있는 형태로 추가하는 접근을 설명합니다<sup class="cite" data-ref="harness-engineering"></sup>.</p><p>설계서는 집필 목적, 대상 독자, 목차, 문체를 정한 문서입니다. 코드 상자는 검수 문서에서 원고에 반영할 내용만 구분하는 영역입니다. <span class="sentence-lead">린터(Linter)는</span> 정해진 작성 규칙을 자동 검사하는 도구입니다. 표 2-7은 실패와 방지 장치의 관계를 보여 줍니다.</p><figure class="fig" id="tbl-2-7"><figcaption class="table-title"><b class="caption-number">표 2-7.</b> <span class="caption-title">집필 과정에서 반복된 실패를 예방하는 장치</span></figcaption><div class="table-wrap"><table class="fit-1"><thead><tr><th>실패 유형</th><th>원인</th><th>방지 장치</th></tr></thead><tbody>
 <tr><td>결정 반복 변경</td><td>기록: 주요 결정과 이유가 남지 않음</td><td>집필 전 설계서 확정, 결정 기록에 대체 관계 기록</td></tr>
