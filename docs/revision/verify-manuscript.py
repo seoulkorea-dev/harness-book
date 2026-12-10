@@ -128,6 +128,42 @@ def expected_svg_source(old, path):
 def pre(s):
     return re.findall(r"<pre\b[^>]*>([\s\S]*?)</pre>", s)
 
+# Exact date-only revisions authorized for the fictional examples in chapters 4 and 8.
+# Keep the original baseline and reject any other code or prompt changes.
+APPROVED_EXAMPLE_DATE_CHANGES = {
+  "chapters/ch04.html": [
+    [
+      "2026-10-12 운영 위원회에서 아래 변경 요청 사항의 수용 여부를 결정해야 해.",
+      "운영 위원회에서 아래 변경 요청 사항의 수용 여부를 결정해야 해."
+    ],
+    [
+      "요청 부서: 재무팀, 요청일: 2026-10-05",
+      "요청 부서: 재무팀"
+    ]
+  ],
+  "chapters/ch08.html": [
+    [
+      "| 번호 | 날짜 | 결정 | 대체 | 이유 |",
+      "| 번호 | 시점 | 결정 | 대체 | 이유 |"
+    ],
+    [
+      "| D-012 | 2026-10-12 |",
+      "| D-012 | 최초 결정 |"
+    ],
+    [
+      "| D-015 | 2026-10-16 |",
+      "| D-015 | 후속 결정 |"
+    ]
+  ]
+}
+
+def expected_pre_contents(old, path):
+    blocks = pre(old)
+    for before, after in APPROVED_EXAMPLE_DATE_CHANGES.get(path, []):
+        need(sum(block.count(before) for block in blocks) == 1, f"example date baseline mismatch: {path}")
+        blocks = [block.replace(before, after) for block in blocks]
+    return blocks
+
 class Scan(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
@@ -151,7 +187,7 @@ for p in paths:
     src = (ROOT / "src" / p).read_text()
     old = baseline("src/" + p)
     # Preserve approved code / prompt content, source figure IDs, and section identifiers.
-    need(pre(src) == pre(old), f"changed pre contents: {p}")
+    need(pre(src) == expected_pre_contents(old, p), f"changed pre contents: {p}")
     source_section_ids = re.findall(r'<(?:h2|h3)\b[^>]*id="([^"]+)"', src)
     baseline_section_ids = re.findall(r'<(?:h2|h3)\b[^>]*id="([^"]+)"', old)
     if p == "chapters/ch03.html":
@@ -207,7 +243,7 @@ for issue in sorted(new_problems):
     print("LOCAL_REVIEW", *issue)
 need(not (new_problems - old_problems), f"new local link/anchor problems: {new_problems-old_problems}")
 print(f"LOCAL_LINK_REVIEW: {len(new_problems)} existing findings; 0 newly introduced")
-print(f"MANUSCRIPT_INVARIANTS: {len(paths)} source pages, {sections} chapter sections, {tables} numbered tables, {figures} numbered figures, original pre/citation keys preserved; SVG exact baseline plus prior style/font corrections and two scoped semantic corrections")
+print(f"MANUSCRIPT_INVARIANTS: {len(paths)} source pages, {sections} chapter sections, {tables} numbered tables, {figures} numbered figures, original pre contents except exact authorized fictional-date edits, citation keys preserved; SVG exact baseline plus prior style/font corrections and two scoped semantic corrections")
 
 # Actual baseline and controlled checker failure/restoration test, not product-driven lab completion.
 source = ROOT / "examples/expense-app"
