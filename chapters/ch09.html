@@ -60,7 +60,7 @@
 <p>격리는 에이전트가 실행한 명령이 접근할 수 있는 파일과 네트워크를 에이전트 프로그램 바깥의 운영 체제가 제한하는 일입니다. 격리의 수단은 Claude Code가 셸(명령을 입력해 실행하는 프로그램) 명령에 거는 샌드박스와, 에이전트 전체를 따로 막아 둔 공간에서 실행하는 격리된 실행 환경입니다. 표 9-1은 방법마다 통제 대상과 통제 수단을 보여 줍니다.</p>
 <figure class="fig" id="tbl-9-1"><figcaption class="table-title"><b class="caption-number">표 9-1.</b> <span class="caption-title">위험 관리의 세 가지 방법</span></figcaption><div class="table-wrap"><table class="fit-1"><thead><tr><th>구분</th><th>통제 대상</th><th>통제 수단</th></tr></thead><tbody>
 <tr><td>승인</td><td>되돌리기 어려운 동작의 실행 여부</td><td>확인 요청 규칙, 금지 규칙</td></tr>
-<tr><td>격리</td><td>셸 명령이 접근할 수 있는 파일과 네트워크</td><td>샌드박스, 격리된 실행 환경</td></tr>
+<tr><td>격리</td><td>실행 환경에서 접근할 수 있는 파일과 네트워크</td><td>셸 샌드박스, 에이전트 전체 격리</td></tr>
 <tr><td>비용</td><td>토큰 사용량과 지출</td><td>작업 단위, 읽힐 자료의 범위, 지출 한도</td></tr>
 </tbody></table></div></figure>
 <h2 id="approval">승인 지점 설계</h2>
@@ -121,15 +121,15 @@
 <text x="702.0" y="578" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle" id="fig-9-1-design-40">설정된 격리로 파일, 네트워크 제한</text>
 <text x="20" y="650" font-family="Pretendard, Noto Sans CJK KR, sans-serif" font-size="20" font-weight="400" fill="#625D52" text-anchor="start" id="fig-9-1-design-41">* 파일 수정 금지 경로는 격리 설정에도 반영, 격리 활성화 확인</text>
 </svg></div><figcaption><b class="caption-number">그림 9-1.</b> <span class="caption-title">권한 규칙과 격리</span></figcaption></figure>
-<p>표 9-2는 그림 9-1의 구성 요소를 설명합니다.</p>
+<p>표 9-2는 그림 9-1의 일반적인 권한 평가 흐름과 구성 요소를 설명합니다. 도구 전체를 금지하면 모델에 제공되지 않을 수 있으며, 도구별 예외와 추가 보호 조건도 별도로 확인해야 합니다.</p>
 <figure class="fig" id="tbl-9-2"><figcaption class="table-title"><b class="caption-number">표 9-2.</b> <span class="caption-title">그림 9-1의 구성 요소</span></figcaption><div class="table-wrap"><table class="fit-1"><thead><tr><th>구성 요소</th><th>주요 역할</th></tr></thead><tbody>
 <tr><td>도구 호출 요청</td><td>모델이 실행할 도구와 입력을 요청</td></tr>
 <tr><td>규칙 대조</td><td>도구 호출 요청을 금지, 확인 요청, 허용 순으로 대조해 처음 일치한 규칙이 결과를 정함</td></tr>
 <tr><td>금지</td><td>되돌리기 어렵고 담당자가 직접 수행할 동작에 두며, 일치하면 실행하지 않음</td></tr>
 <tr><td>확인 요청</td><td>되돌리기 어렵고 승인 후 진행할 동작에 두며, 일치하면 승인자가 승인해야 실행</td></tr>
-<tr><td>허용</td><td>되돌릴 수 있는 동작에 두며, 일치하면 확인 없이 실행</td></tr>
+<tr><td>허용</td><td>위험이 낮다고 확인한 동작에 적용. 추가 보호 조건은 별도 확인</td></tr>
 <tr><td>권한 모드</td><td>어느 규칙에도 없는 요청의 처리</td></tr>
-<tr><td>도구 실행</td><td>파일 도구는 격리 밖에서 실행되므로 막을 파일 경로는 규칙 대조의 금지 규칙이 맡고, 셸 명령은 격리가 접근을 제한</td></tr>
+<tr><td>도구 실행</td><td>파일 도구는 셸 샌드박스 밖에서 실행되므로 권한 규칙으로 제한, 셸 명령의 접근은 샌드박스 설정으로 제한</td></tr>
 <tr><td>격리</td><td>샌드박스로 셸 명령과 하위 프로세스의 파일, 네트워크 접근을 운영 체제가 제한(기본으로 꺼져 있음)</td></tr>
 </tbody></table></div></figure>
 <h2 id="cost">비용 관리</h2>
@@ -196,7 +196,7 @@
 <h2 id="example">변경 요청 사항의 위험 관리</h2>
 <p>승인, 격리, 비용의 세 방법을 변경 요청 사항에 적용합니다. <span class="sentence-lead">변경 요청 사항의</span> 권한 규칙은 <a class="book-ref" href="ch03.html#example">Chapter 3의 에이전트 설계를 위한 변경 요청 사항 분석</a>에서 프로젝트의 설정 파일(.claude/settings.json)에 허용, 확인 요청, 금지의 세 목록으로 옮긴 규칙입니다. 표의 data/는 원본 자료로, 인사 시스템이 갱신하는 프로젝트 코드(경비가 속한 프로젝트의 식별 번호) 목록입니다. acceptance/와 check.py는 담당자가 작성한 수용 시험과 그 시험을 실행하는 검사 스크립트로 Chapter 3에서 검증 기준이라고 한 파일입니다. CLAUDE.md, DECISIONS.md, .claude/는 규칙 문서, 결정 기록, 설정 폴더입니다. 표 9-4는 그 권한 규칙을 동작별로 정리하고, 앞의 승인 지점 설계 절의 기준에 따라 그렇게 둔 이유를 적은 것입니다. 첫 행의 단위 테스트와 검사 스크립트 실행에는 python 명령이 없는 환경에서 사용하는 python3 형식의 허용 규칙도 포함됩니다.</p>
 <figure class="fig" id="tbl-9-4"><figcaption class="table-title"><b class="caption-number">표 9-4.</b> <span class="caption-title">변경 요청 사항의 권한 규칙과 이유</span></figcaption><div class="table-wrap"><table class="fit-1"><thead><tr><th>구분</th><th>결정 사항</th><th>설정 이유</th></tr></thead><tbody>
-<tr><td>로컬 검사, 조회</td><td>단위 테스트, 검사 스크립트, git status, git diff 실행 허용</td><td>되돌릴 수 있는 로컬 동작</td></tr>
+<tr><td>로컬 검사, 조회</td><td>단위 테스트, 검사 스크립트, git status, git diff 실행 허용</td><td>이 예제에서 위험을 확인한 로컬 검사와 조회</td></tr>
 <tr><td>commit</td><td>확인 요청</td><td>반영 시점을 승인자가 정함</td></tr>
 <tr><td>push</td><td>금지(deny)</td><td>다른 사용자에게 보이는 동작이며, 담당자만 실행</td></tr>
 <tr><td>원본, 검증 기준</td><td>data/, acceptance/, check.py 수정 금지(deny)</td><td>원본 자료와 검증 기준은 에이전트가 수정할 이유가 없음</td></tr>
@@ -210,7 +210,7 @@
 <tr><td>원본 자료 수정</td><td>data/projects.csv 등 원본 자료에 수정 권한을 줌</td><td>금지 규칙 Edit(./data/**)</td></tr>
 <tr><td>push 우회</td><td>Bash 규칙이 명령 문자열을 대조하므로 git -C . push처럼 규칙에 없는 명령은 권한 모드가 처리</td><td>샌드박스를 켜고 저장소 주소를 허용 도메인에 포함하지 않음</td></tr>
 <tr><td>간접 파일 수정</td><td>파일 수정 금지 규칙이 스크립트를 통한 data/projects.csv의 간접 수정에 적용되지 않음</td><td>샌드박스를 켜서 파일 수정 금지 규칙의 경로를 스크립트에도 적용</td></tr>
-<tr><td>무검토 승인</td><td>모든 동작에 확인 요청을 두어 승인자가 요청 내용을 충분히 검토하지 않음</td><td>확인 요청 규칙은 되돌리기 어려운 동작에 두고 검사 실행처럼 되돌릴 수 있는 명령은 허용</td></tr>
+<tr><td>무검토 승인</td><td>모든 동작에 확인 요청을 두어 승인자가 요청 내용을 충분히 검토하지 않음</td><td>확인 요청 규칙은 되돌리기 어려운 동작에 두고 위험이 낮다고 확인한 검사 명령은 허용</td></tr>
 <tr><td>재수행 비용 증가</td><td>작업 단위가 커 실패한 작업을 처음부터 다시 실행</td><td>한 세션에 끝나는 작업 단위</td></tr>
 <tr><td>지출 한도 부재</td><td>지출 한도와 결정 담당자를 정하지 않음</td><td>팀이나 사용자별 지출 한도와 도달 시 결정 담당자 지정</td></tr>
 </tbody></table></div></figure>
