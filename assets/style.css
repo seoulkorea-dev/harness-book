@@ -396,3 +396,16 @@ pre.prompt-input { background: #f7f7f7; border: 1px solid #d1d5db; }
 
 /* Remove web-only trailing main spacing from paginated proof. */
 @media print { main { padding-bottom: 0 !important; } }
+
+
+/* B5 proof: eliminate question-only closing pages in Chapters 4, 5, 9 and 10.
+   Keep the approved type sizes, line height, content, and web layout. */
+@media print {
+  body:has(.sidenav a[aria-current="page"]:is([href$="/ch04.html"], [href$="/ch05.html"], [href$="/ch09.html"], [href$="/ch10.html"])) article {
+    & h2#principle { margin-top: 1rem; padding-top: .4rem; margin-bottom: .5rem; }
+    & #principle ~ p { margin-bottom: .5rem; }
+    & #principle ~ p.principle { padding-block: .4rem; }
+    & #principle ~ ol { margin-bottom: 0; }
+    & #principle ~ ol > li { margin: .1rem 0; }
+  }
+}
