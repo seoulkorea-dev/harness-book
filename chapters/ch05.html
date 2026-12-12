@@ -124,7 +124,7 @@
 <h2 id="example">변경 요청 사항 구현을 위한 컨텍스트 설계</h2>
 <p>Chapter 3에서 설계한 구현 에이전트가 읽을 정보와 읽는 시점을 앞서 정의한 네 종류의 정보와 작성 기준에 따라 정합니다.</p>
 <p>Chapter 3에서 정한 파일과 역할은 다음과 같습니다.</p><ul><li>수용 기준: 완료 기준 가운데 업무 담당자가 정한 것입니다. docs/CR.md에 다섯 가지가 있습니다.</li><li>수용 시험(acceptance/)과 검사 스크립트(check.py): 수용 시험은 수용 기준을 자동으로 확인하는 시험이고, 검사 스크립트는 단위 테스트와 수용 시험을 한 번에 실행하는 프로그램입니다. 둘 다 담당자가 작성하고 에이전트는 수정하지 않습니다.</li><li>진행 기록(tasks.json): 작업 단위(한 세션 안에 끝나고 완료 여부를 확인할 수 있는 크기로 나눈 작업)마다 확인 방법과 통과 값(true 또는 false)을 적은 파일입니다.</li><li>편집 뒤 훅: 파일을 수정할 때마다 단위 테스트(프로그램의 부품 하나가 정해진 대로 동작하는지 확인하는 시험)를 자동으로 실행하는 훅입니다.</li><li>검토 하위 에이전트: 바뀐 내용을 수용 기준과 대조해 보고만 하는 하위 에이전트로, 읽기 도구만 사용합니다.</li></ul><p>작업 단위로 나누는 방법은 <a class="book-ref" href="ch06.html#split">Chapter 6의 작업 단위 분할</a>에서 다룹니다.</p>
-<p>이 에이전트는 부록 실습 2에서 예시 규칙 문서(examples/expense-app/reference/CLAUDE.example.md)를 본떠 실습 폴더(프로젝트 루트)에 작성한 CLAUDE.md를 상시 규칙으로 읽습니다. reference/ 폴더의 예시 파일은 Claude Code가 자동으로 읽지 않습니다<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-15">15</a></sup>. 이 규칙 문서는 목적, 읽는 순서, 작업 순서, 수정 범위, 중단 규칙, 명령의 여섯 절로 이루어지며, 빈 줄을 포함해 33줄입니다. 다음은 그 가운데 이 장과 관련된 두 절의 발췌입니다.</p>
+<p>이 에이전트는 부록 실습 2에서 예시 규칙 문서(reference/CLAUDE.example.md)를 본떠 실습 폴더(프로젝트 루트)에 작성한 CLAUDE.md를 상시 규칙으로 읽습니다. reference/ 폴더의 예시 파일은 Claude Code가 자동으로 읽지 않습니다<sup class="cite"><a class="book-ref" href="../appendix/references.html#bib-15">15</a></sup>. 이 규칙 문서는 목적, 읽는 순서, 작업 순서, 수정 범위, 중단 규칙, 명령의 여섯 절로 이루어지며, 빈 줄을 포함해 33줄입니다. 다음은 그 가운데 이 장과 관련된 두 절의 발췌입니다.</p>
 <pre>## 읽는 순서
 1. docs/CR.md(수용 기준)
 2. DECISIONS.md
