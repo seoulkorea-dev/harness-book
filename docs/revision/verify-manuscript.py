@@ -162,7 +162,20 @@ def expected_pre_contents(old, path):
     for before, after in APPROVED_EXAMPLE_DATE_CHANGES.get(path, []):
         need(sum(block.count(before) for block in blocks) == 1, f"example date baseline mismatch: {path}")
         blocks = [block.replace(before, after) for block in blocks]
+    if path == "appendix/practice.html":
+        old_setup = 'git clone https://github.com/seoulkorea-dev/harness-book.git\ncp -r harness-book/examples/expense-app expense-practice\ncd expense-practice\ngit init\ngit add -A\ngit commit -m "실습 시작 상태"'
+        need(blocks.count(old_setup) == 1, "old setup block mismatch")
+        i = blocks.index(old_setup)
+        blocks[i:i+1] = ['mkdir expense-practice\ncd expense-practice\nmkdir -p expense tests acceptance data docs reference', 'git init\ngit add -A\ngit commit -m "실습 시작 상태"']
+        for rel in PRACTICE_FILES:
+            blocks.append("<code>" + html.escape(practice_source(rel).rstrip(), quote=False) + "</code>")
     return blocks
+
+PRACTICE_FILES = [".gitignore","DECISIONS.md","docs/CR.md","data/expenses.json","data/projects.csv","expense/__init__.py","expense/store.py","expense/service.py","expense/views.py","app.py","tests/test_basic.py","acceptance/test_cr07.py","check.py","reference/CLAUDE.example.md","reference/reviewer.example.md","reference/settings.example.json","reference/tasks.example.json","harness_loop.py","review-templates.md"]
+
+def practice_source(rel):
+    folder = "revision-labs" if rel in PRACTICE_FILES[-2:] else "expense-app"
+    return (ROOT / "examples" / folder / rel).read_text(encoding="utf-8")
 
 class Scan(HTMLParser):
     def __init__(self, source):
@@ -194,6 +207,10 @@ for p in paths:
         # Author-requested reading-order revision: only this exact heading move and one subsection are allowed.
         need(baseline_section_ids == ["design-overview","example","specification","spec","purpose","input","stop","approval","files","work-design","work-units","acceptance-design","criteria","completed-spec","implementation","permission-details","settings-example","reviewer-example","check","verification-limits","practical-design","revision-application","publishing-design","harness-improvement","principle"], "ch03 baseline heading IDs changed")
         need(source_section_ids == ["design-overview","example","specification","spec","purpose","input","stop","approval","work-design","work-units","acceptance-design","criteria","unit-completion","files","completed-spec","implementation","permission-details","settings-example","reviewer-example","check","verification-limits","practical-design","revision-application","publishing-design","harness-improvement","principle"], "ch03 approved heading sequence changed")
+    elif p == "appendix/practice.html":
+        ids = ["practice-files"] + ["file-" + re.sub(r"[^a-zA-Z0-9]+", "-", rel).strip("-").lower() for rel in PRACTICE_FILES]
+        i = baseline_section_ids.index("trouble")
+        need(source_section_ids == baseline_section_ids[:i] + ids + baseline_section_ids[i:], "practice file headings mismatch")
     else:
         need(source_section_ids == baseline_section_ids, f"changed section ID: {p}")
     need(re.findall(r'<svg\b[\s\S]*?</svg>', src) == re.findall(r'<svg\b[\s\S]*?</svg>', expected_svg_source(old, p)), f"changed SVG: {p}")
@@ -249,7 +266,17 @@ print(f"MANUSCRIPT_INVARIANTS: {len(paths)} source pages, {sections} chapter sec
 source = ROOT / "examples/expense-app"
 with tempfile.TemporaryDirectory() as directory:
     work = Path(directory) / "expense-practice"
-    shutil.copytree(source, work)
+    work.mkdir()
+    printed = (ROOT / "src/appendix/practice.html").read_text(encoding="utf-8")
+    embedded = re.findall(r'<h3 id="file-[^"]+">([^<]+)</h3>\s*<pre><code>([\s\S]*?)</code></pre>', printed)
+    need([rel for rel, _ in embedded] == PRACTICE_FILES, "embedded file list mismatch")
+    for rel, body in embedded:
+        code = html.unescape(body)
+        need(code == practice_source(rel).rstrip(), f"embedded source mismatch: {rel}")
+        target = (Path(directory) if rel in PRACTICE_FILES[-2:] else work) / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(code + "\n", encoding="utf-8")
+    print(run([sys.executable, str(Path(directory) / "harness_loop.py")], Path(directory)).stdout.strip())
     p = run([sys.executable, "-m", "unittest", "discover", "tests", "-q"], work)
     print("BASELINE_UNIT", p.stderr.strip())
     p = run([sys.executable, "check.py"], work, expected=1)
